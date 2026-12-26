@@ -10,6 +10,7 @@ const checks = [
   { name: "Canonical skill manifests", script: "scripts/check-skills.mjs" },
   { name: "JSON & internal Markdown links/images", script: "scripts/validate-docs.mjs" },
   { name: "Playbook prototype schema & skill refs", script: "scripts/validate-playbook.mjs" },
+  { name: "Workflow engine unit tests", args: ["--test", "packages/core/tests/workflow-engine.test.mjs"] },
 ];
 
 let failed = false;
@@ -17,7 +18,7 @@ let failed = false;
 for (const check of checks) {
   console.log(`\n=== ${check.name} ===`);
   try {
-    const { stdout, stderr } = await execFileAsync(nodeBin, [check.script]);
+    const { stdout, stderr } = await execFileAsync(nodeBin, check.args ?? [check.script]);
     if (stdout) process.stdout.write(stdout);
     if (stderr) process.stderr.write(stderr);
   } catch (err) {
