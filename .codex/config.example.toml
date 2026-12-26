@@ -1,0 +1,9 @@
+# Copy to .codex/config.toml and replace the project path with your local clone path.
+# Codex only loads project-scoped .codex/config.toml for trusted projects.
+
+[projects."/absolute/path/to/creatoros"]
+trust_level = "trusted"
+
+[mcp_servers.creatoros]
+command = "node"
+args = ["packages/mcp-server/src/stdio.mjs"]

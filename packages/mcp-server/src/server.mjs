@@ -10,6 +10,7 @@ import {
   loadAndValidatePlaybook,
   loadState,
   runWorkflow,
+  withStateLock,
 } from "../../core/src/workflow-engine.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -241,13 +242,15 @@ export function createCreatorOsMcpServer({
         if (!adapter || typeof adapter.executeStep !== "function") {
           return errorResult("PROVIDER_UNAVAILABLE", "Configured workflow adapter is unavailable.");
         }
-        const state = createInitialState(playbook, {
-          userInput: user_input,
-          creatorProfile: { mode: "draft_only" },
-          availableTools: available_tools,
-        });
         const statePath = path.join(stateDir, `${safeId}.state.json`);
-        const updated = await runWorkflow({ playbook, state, adapter, statePath });
+        const updated = await withStateLock(statePath, async () => {
+          const state = createInitialState(playbook, {
+            userInput: user_input,
+            creatorProfile: { mode: "draft_only" },
+            availableTools: available_tools,
+          });
+          return runWorkflow({ playbook, state, adapter, statePath });
+        });
         return okResult({
           status: "ok",
           state_id: safeId,
@@ -329,14 +332,16 @@ export function createCreatorOsMcpServer({
       try {
         const safeId = sanitizeStateId(state_id);
         const statePath = path.join(stateDir, `${safeId}.state.json`);
-        const state = await loadState(statePath);
         const { candidate } = await resolveSafeRepoFile(repoRoot, playbook_path, "playbook_path");
         const playbook = await loadAndValidatePlaybook(candidate, { skillsRoot });
         const adapter = adapterFactory();
         if (!adapter || typeof adapter.executeStep !== "function") {
           return errorResult("PROVIDER_UNAVAILABLE", "Configured workflow adapter is unavailable.");
         }
-        const updated = await runWorkflow({ playbook, state, adapter, statePath });
+        const updated = await withStateLock(statePath, async () => {
+          const state = await loadState(statePath);
+          return runWorkflow({ playbook, state, adapter, statePath });
+        });
         return okResult({
           status: "ok",
           state_id: safeId,

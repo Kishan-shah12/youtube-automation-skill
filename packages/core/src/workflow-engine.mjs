@@ -1,4 +1,4 @@
-import { access, mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { access, mkdir, open, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
   createApprovalRecord,
@@ -120,6 +120,37 @@ export function createInitialState(playbook, { userInput, creatorProfile = {}, a
   return state;
 }
 
+export async function withStateLock(statePath, fn, { timeoutMs = 3000, retryMs = 25 } = {}) {
+  const lockPath = `${statePath}.lock`;
+  await mkdir(path.dirname(statePath), { recursive: true });
+  const deadline = Date.now() + timeoutMs;
+  let handle = null;
+
+  while (Date.now() < deadline) {
+    try {
+      handle = await open(lockPath, "wx");
+      await handle.writeFile(JSON.stringify({ pid: process.pid, acquired_at: new Date().toISOString() }));
+      break;
+    } catch (err) {
+      if (err.code !== "EEXIST") throw err;
+      await new Promise((resolve) => setTimeout(resolve, retryMs));
+    }
+  }
+
+  if (!handle) {
+    const err = new Error(`Could not acquire lock for workflow state '${path.basename(statePath)}'. Another operation is in progress.`);
+    err.code = "STATE_LOCKED";
+    throw err;
+  }
+
+  try {
+    return await fn();
+  } finally {
+    await handle.close().catch(() => {});
+    await unlink(lockPath).catch(() => {});
+  }
+}
+
 export async function saveState(statePath, state) {
   if (containsSecretPattern(state)) {
     const err = new Error("Refusing to persist workflow state containing a potential secret/API key.");
@@ -128,14 +159,61 @@ export async function saveState(statePath, state) {
   }
   state.updated_at = new Date().toISOString();
   await mkdir(path.dirname(statePath), { recursive: true });
-  const tmpPath = `${statePath}.tmp`;
+  const tmpPath = `${statePath}.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2)}.tmp`;
   await writeFile(tmpPath, JSON.stringify(state, null, 2) + "\n", "utf8");
   await rename(tmpPath, statePath);
 }
 
+export function validateStateShape(state) {
+  if (!state || typeof state !== "object" || Array.isArray(state)) {
+    const err = new Error("Workflow state must be a JSON object.");
+    err.code = "INVALID_STATE_SCHEMA";
+    throw err;
+  }
+  if (typeof state.playbook_id !== "string" || !state.playbook_id.trim()) {
+    const err = new Error("Workflow state missing valid 'playbook_id'.");
+    err.code = "INVALID_STATE_SCHEMA";
+    throw err;
+  }
+  if (typeof state.status !== "string" || !state.status.trim()) {
+    const err = new Error("Workflow state missing valid 'status'.");
+    err.code = "INVALID_STATE_SCHEMA";
+    throw err;
+  }
+  if (!Number.isInteger(state.current_step_index) || state.current_step_index < 0) {
+    const err = new Error("Workflow state has invalid 'current_step_index'.");
+    err.code = "INVALID_STATE_SCHEMA";
+    throw err;
+  }
+  if (!state.artifacts || typeof state.artifacts !== "object") {
+    const err = new Error("Workflow state missing 'artifacts' object.");
+    err.code = "INVALID_STATE_SCHEMA";
+    throw err;
+  }
+  if (!state.human_approvals || typeof state.human_approvals !== "object") {
+    const err = new Error("Workflow state missing 'human_approvals' object.");
+    err.code = "INVALID_STATE_SCHEMA";
+    throw err;
+  }
+  if (!Array.isArray(state.evidence_ledger)) {
+    const err = new Error("Workflow state missing 'evidence_ledger' array.");
+    err.code = "INVALID_STATE_SCHEMA";
+    throw err;
+  }
+  return state;
+}
+
 export async function loadState(statePath) {
   const raw = await readFile(statePath, "utf8");
-  return JSON.parse(raw);
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (cause) {
+    const err = new Error(`Workflow state file is corrupted JSON: ${cause.message}`);
+    err.code = "STATE_CORRUPTED";
+    throw err;
+  }
+  return validateStateShape(parsed);
 }
 
 function validateStepResult(result, step) {
@@ -186,6 +264,18 @@ export function decideApproval(playbook, state, { stepId, decision, reviewer, no
 
   const consumed = selectConsumedArtifacts(state.artifacts, step.consumes);
   const artifactHash = hashArtifactBundle(consumed);
+  const existing = state.human_approvals[stepId];
+  if (
+    existing &&
+    (existing.status === "approved" || existing.status === "rejected") &&
+    existing.artifact_hash === artifactHash &&
+    existing.status === decision
+  ) {
+    const err = new Error(`Duplicate approval decision '${decision}' already recorded for gate '${stepId}' on this artifact hash.`);
+    err.code = "DUPLICATE_APPROVAL";
+    throw err;
+  }
+
   const record = createApprovalRecord({
     stepId,
     decision,

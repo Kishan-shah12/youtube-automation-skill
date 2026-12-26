@@ -52,9 +52,12 @@ See [docs/evaluation.md](../evaluation.md) for the full reproducibility record f
 
 ## Project-Scoped MCP Server Configuration
 
-To connect the local CreatorOS stdio MCP server (7 tools; see [docs/mcp-server.md](../mcp-server.md)), add a project-scoped entry in your Codex MCP config (`.codex/config.toml`) rather than modifying global settings:
+Codex only loads project-local `.codex/config.toml` files for **trusted projects**. Copy [`.codex/config.example.toml`](../../.codex/config.example.toml) to `.codex/config.toml` (gitignored so personal absolute paths are not committed):
 
 ```toml
+[projects."/absolute/path/to/creatoros"]
+trust_level = "trusted"
+
 [mcp_servers.creatoros]
 command = "node"
 args = ["packages/mcp-server/src/stdio.mjs"]

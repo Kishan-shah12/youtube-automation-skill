@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "creatoros": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "packages/mcp-server/src/stdio.mjs"
+      ]
+    }
+  }
+}
