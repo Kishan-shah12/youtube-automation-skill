@@ -422,4 +422,4 @@ Yes. Create `.agents/skills/<skill-name>/SKILL.md`, follow [docs/skill-developme
 
 ## License
 
-Released under the [MIT License](LICENSE). Copyright (c) 2026 CreatorOS contributors.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Kishan Sah (@Kishan-shah12).
