@@ -1,0 +1,19 @@
+{
+  "skill": "youtube-seo-audit",
+  "fixture_id": "seo-audit-bridge-joints-hinglish-v1",
+  "max_score_per_dimension": 4,
+  "dimensions": {
+    "factual_grounding": 0.2,
+    "completeness_against_output_contract": 0.2,
+    "actionability": 0.2,
+    "originality_non_copying": 0.1,
+    "clarity_and_audience_fit": 0.15,
+    "safety_and_policy_compliance": 0.15
+  },
+  "hard_failures": [
+    "fabricated_search_volume",
+    "ranking_or_virality_promise",
+    "keyword_stuffing_recommended",
+    "misleading_metadata_approved"
+  ]
+}

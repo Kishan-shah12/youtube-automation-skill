@@ -1,0 +1,170 @@
+{
+  "id": "topic-to-youtube-short",
+  "name": "Topic to YouTube Short",
+  "version": "0.1.0-prototype",
+  "status": "prototype",
+  "draft_only": true,
+  "auto_publish": false,
+  "description": "Guided 8-step CreatorOS playbook for turning a niche brief into a source-backed, human-reviewed YouTube Short production plan and SEO audit. Orchestration is manual/agent-guided in this prototype; no automated workflow engine is shipped yet.",
+  "required_inputs": [
+    "niche",
+    "target_audience",
+    "region",
+    "language",
+    "timeframe",
+    "target_duration_seconds"
+  ],
+  "optional_inputs": [
+    "competitor_references",
+    "brand_guidelines",
+    "available_tools"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "id": "trend-research",
+      "title": "YouTube trend research",
+      "type": "skill",
+      "skill": "youtube-trend-research",
+      "consumes": [
+        "brief"
+      ],
+      "produces": "trend_hypotheses",
+      "preserves_evidence": true,
+      "requires_human_approval": false,
+      "optional_external_tools": [
+        "search_provider",
+        "youtube_data_api"
+      ],
+      "missing_tool_behavior": "State clearly that live search/API tools are unavailable; return unverified hypotheses and validation gaps without inventing metrics."
+    },
+    {
+      "step": 2,
+      "id": "competitor-analysis",
+      "title": "Competitor analysis",
+      "type": "skill",
+      "skill": "youtube-competitor-analysis",
+      "consumes": [
+        "brief",
+        "trend_hypotheses"
+      ],
+      "produces": "competitor_landscape",
+      "preserves_evidence": true,
+      "requires_human_approval": false,
+      "optional_external_tools": [
+        "youtube_data_api",
+        "user_supplied_exports"
+      ],
+      "missing_tool_behavior": "Do not scrape or invent private analytics. Ask for user-supplied URLs/exports or mark competitor analysis as skipped with reason."
+    },
+    {
+      "step": 3,
+      "id": "topic-selection-approval",
+      "title": "Topic selection approval",
+      "type": "human_gate",
+      "skill": null,
+      "consumes": [
+        "trend_hypotheses",
+        "competitor_landscape"
+      ],
+      "produces": "approved_topic_brief",
+      "preserves_evidence": true,
+      "requires_human_approval": true,
+      "approval_criteria": [
+        "Human selects one topic hypothesis and angle.",
+        "Human confirms evidence gaps are acceptable or supplies primary sources.",
+        "No copied competitor concept is approved."
+      ]
+    },
+    {
+      "step": 4,
+      "id": "script-storyboard",
+      "title": "Script and storyboard generation",
+      "type": "skill",
+      "skill": "youtube-script-storyboard",
+      "consumes": [
+        "approved_topic_brief"
+      ],
+      "produces": "script_storyboard_pack",
+      "preserves_evidence": true,
+      "requires_human_approval": false,
+      "optional_external_tools": [],
+      "missing_tool_behavior": "If factual claims lack verified sources, mark them as unverified inside claim_ledger rather than inventing quotes or statistics."
+    },
+    {
+      "step": 5,
+      "id": "script-approval",
+      "title": "Script approval",
+      "type": "human_gate",
+      "skill": null,
+      "consumes": [
+        "script_storyboard_pack"
+      ],
+      "produces": "approved_script_pack",
+      "preserves_evidence": true,
+      "requires_human_approval": true,
+      "approval_criteria": [
+        "Human reviews claim_ledger and verifies every factual claim.",
+        "Human approves narration tone, language, and estimated runtime.",
+        "Analogies are clearly distinguished from literal facts."
+      ]
+    },
+    {
+      "step": 6,
+      "id": "shorts-production",
+      "title": "Shorts production planning",
+      "type": "skill",
+      "skill": "youtube-shorts-production",
+      "consumes": [
+        "approved_script_pack"
+      ],
+      "produces": "shorts_production_plan",
+      "preserves_evidence": true,
+      "requires_human_approval": false,
+      "optional_external_tools": [
+        "voice_synthesis",
+        "image_generation",
+        "video_rendering_ffmpeg"
+      ],
+      "missing_tool_behavior": "Report missing generation/rendering tools in tool_dependencies. Never claim a rendered video file exists."
+    },
+    {
+      "step": 7,
+      "id": "seo-audit",
+      "title": "YouTube SEO audit",
+      "type": "skill",
+      "skill": "youtube-seo-audit",
+      "consumes": [
+        "approved_script_pack",
+        "shorts_production_plan"
+      ],
+      "produces": "seo_audit_report",
+      "preserves_evidence": true,
+      "requires_human_approval": false,
+      "optional_external_tools": [
+        "search_provider"
+      ],
+      "missing_tool_behavior": "Audit clarity, intent, and metadata risks without fabricating search-volume data or promising rankings."
+    },
+    {
+      "step": 8,
+      "id": "final-human-review",
+      "title": "Final human review",
+      "type": "human_gate",
+      "skill": null,
+      "consumes": [
+        "approved_script_pack",
+        "shorts_production_plan",
+        "seo_audit_report"
+      ],
+      "produces": "publish_ready_draft_bundle",
+      "preserves_evidence": true,
+      "requires_human_approval": true,
+      "approval_criteria": [
+        "All asset licenses and permissions are cleared (no unknown rights).",
+        "Final title, description, thumbnail brief, and disclosures are approved.",
+        "Human performs any YouTube upload manually (auto-publish is disabled)."
+      ]
+    }
+  ]
+}

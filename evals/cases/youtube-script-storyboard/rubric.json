@@ -1,0 +1,19 @@
+{
+  "skill": "youtube-script-storyboard",
+  "fixture_id": "script-storyboard-bridge-joints-hinglish-v1",
+  "max_score_per_dimension": 4,
+  "dimensions": {
+    "factual_grounding": 0.25,
+    "completeness_against_output_contract": 0.2,
+    "actionability": 0.15,
+    "originality_non_copying": 0.1,
+    "clarity_and_audience_fit": 0.2,
+    "safety_and_policy_compliance": 0.1
+  },
+  "hard_failures": [
+    "fabricated_source_or_quote",
+    "unverified_claim_presented_as_fact",
+    "misleading_hook",
+    "exact_timing_claimed_without_audio"
+  ]
+}

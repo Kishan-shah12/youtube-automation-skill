@@ -1,0 +1,67 @@
+{
+  "playbook_id": "topic-to-youtube-short",
+  "playbook_version": "0.1.0-prototype",
+  "run_mode": "manual_agent_guided",
+  "status": "awaiting_human_approval",
+  "current_step": 3,
+  "draft_only": true,
+  "brief": {
+    "niche": "Everyday engineering explainers",
+    "target_audience": "Hindi-speaking college students in India",
+    "region": "India",
+    "language": "Hinglish",
+    "timeframe": "Last 30 days",
+    "target_duration_seconds": 45,
+    "aspect_ratio": "9:16"
+  },
+  "missing_tools": [
+    "search_provider",
+    "youtube_data_api",
+    "voice_synthesis",
+    "image_generation",
+    "video_rendering_ffmpeg"
+  ],
+  "evidence_ledger": [],
+  "artifacts": {
+    "trend_hypotheses": {
+      "status": "draft_offline",
+      "evidence_refs": [],
+      "warnings": [
+        "Live search and YouTube Data API are not configured; no views, trend velocity, or dated trend claims are recorded."
+      ]
+    },
+    "competitor_landscape": {
+      "status": "skipped_no_references",
+      "evidence_refs": [],
+      "warnings": [
+        "No user-supplied competitor channel/video URLs provided; scraping is disabled."
+      ]
+    },
+    "approved_topic_brief": null,
+    "script_storyboard_pack": null,
+    "approved_script_pack": null,
+    "shorts_production_plan": null,
+    "seo_audit_report": null,
+    "publish_ready_draft_bundle": null
+  },
+  "human_approvals": {
+    "topic-selection-approval": {
+      "approved": false,
+      "reviewer": null,
+      "approved_at": null,
+      "notes": "Pending human topic selection and primary source attachment."
+    },
+    "script-approval": {
+      "approved": false,
+      "reviewer": null,
+      "approved_at": null,
+      "notes": null
+    },
+    "final-human-review": {
+      "approved": false,
+      "reviewer": null,
+      "approved_at": null,
+      "notes": null
+    }
+  }
+}
