@@ -53,3 +53,20 @@ When contributing a compatibility report, include:
 - Known limitations or friction points
 
 See [docs/evaluation.md](../evaluation.md) for the reproducibility record format.
+
+## Local Workspace MCP Configuration (`.agents/mcp_config.json`)
+
+To attach the local CreatorOS stdio MCP server inside an Antigravity workspace without modifying global configuration, place the following in `.agents/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "creatoros": {
+      "command": "node",
+      "args": ["packages/mcp-server/src/stdio.mjs"]
+    }
+  }
+}
+```
+
+> **Compatibility status:** Skill discovery (5/5 skills) was observed inside Antigravity. **MCP host connection inside Antigravity is NOT YET VERIFIED** in a live reloaded session; the server itself passes 11/11 tests via `InMemoryTransport` and `StdioClientTransport`. See [docs/mcp-server.md](../mcp-server.md).

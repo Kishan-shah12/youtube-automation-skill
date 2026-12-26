@@ -192,7 +192,12 @@ Read the full design in [docs/architecture.md](docs/architecture.md).
 
 ## MCP architecture and tools
 
-CreatorOS plans to expose read-only, schema-validated tools via the **Model Context Protocol (MCP)** using the official TypeScript SDK and local `stdio` transport.
+CreatorOS ships a local **stdio MCP server** (`@creatoros/mcp-server` using `@modelcontextprotocol/server` `2.6.0`) in [`packages/mcp-server/`](packages/mcp-server/) alongside the zero-dependency workflow engine in [`packages/core/`](packages/core/).
+
+- **Implemented & Tested (7 tools):** `creatoros.list_skills`, `creatoros.read_skill`, `creatoros.validate_playbook`, `creatoros.workflow.start`, `creatoros.workflow.status`, `creatoros.workflow.resume`, and `creatoros.evidence.validate`.
+- **Approval security:** Approval/rejection decisions are intentionally **not** exposed via MCP; they remain local-CLI-only (`packages/core/src/cli.mjs`).
+- **Fixture mode:** Workflow MCP tools currently run with the explicit offline fixture adapter (`is_live_data: false`).
+- **Full guide:** [docs/mcp-server.md](docs/mcp-server.md) · **Proposed future read-only tools:** [docs/mcp-tools.md](docs/mcp-tools.md).
 
 <details>
 <summary><strong>View proposed MVP read-only MCP tool contracts (planned, not yet implemented)</strong></summary>

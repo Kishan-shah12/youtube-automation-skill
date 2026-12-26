@@ -73,3 +73,20 @@ Description: "Quick explainer on thermal expansion in bridges for students."
 ```
 
 Record your Claude Code version, OS, date, and findings if you share feedback with the project.
+
+## Project-Scoped MCP Server Configuration (`.mcp.json`)
+
+Create a project-level `.mcp.json` at the repository root (do not modify global Claude Code config without explicit intent):
+
+```json
+{
+  "mcpServers": {
+    "creatoros": {
+      "command": "node",
+      "args": ["packages/mcp-server/src/stdio.mjs"]
+    }
+  }
+}
+```
+
+> **Compatibility status:** **NOT TESTED** in Claude Code (`claude` CLI is not installed in the verification environment). Human approval actions remain local-CLI-only; see [docs/mcp-server.md](../mcp-server.md).

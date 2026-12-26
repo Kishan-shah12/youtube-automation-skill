@@ -49,3 +49,15 @@ If you test CreatorOS in OpenAI Codex, consider opening an issue or PR recording
 - Any formatting or workflow issues observed
 
 See [docs/evaluation.md](../evaluation.md) for the full reproducibility record format.
+
+## Project-Scoped MCP Server Configuration
+
+To connect the local CreatorOS stdio MCP server (7 tools; see [docs/mcp-server.md](../mcp-server.md)), add a project-scoped entry in your Codex MCP config (`.codex/config.toml`) rather than modifying global settings:
+
+```toml
+[mcp_servers.creatoros]
+command = "node"
+args = ["packages/mcp-server/src/stdio.mjs"]
+```
+
+> **Compatibility status:** **NOT TESTED** in OpenAI Codex (`codex` CLI is not installed in the verification environment). Validate server startup directly with `node --test packages/mcp-server/tests/mcp-server.test.mjs`.
