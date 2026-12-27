@@ -15,16 +15,16 @@ The CreatorOS MCP server lives in [`packages/mcp-server/`](../packages/mcp-serve
 
 | Tool | Purpose | Key Input | Status |
 |---|---|---|---|
-| `creatoros.list_skills` | List canonical skills in `.agents/skills/` with frontmatter | `{}` | Implemented & Tested |
-| `creatoros.read_skill` | Read one `SKILL.md` strictly inside `.agents/skills/` (blocks path traversal & symlinks escaping root) | `{ skill }` | Implemented & Tested |
-| `creatoros.validate_playbook` | Validate `playbook.json` via the core workflow engine validator | `{ playbook_path }` | Implemented & Tested |
-| `creatoros.workflow.start` | Start a workflow run using the explicit fixture adapter; pauses at human gates | `{ state_id, playbook_path?, user_input, available_tools? }` | Implemented & Tested (fixture mode) |
-| `creatoros.workflow.status` | Inspect persisted state, `missing_tools`, evidence count, and approvals | `{ state_id }` | Implemented & Tested |
-| `creatoros.workflow.resume` | Resume a persisted workflow run (cannot bypass pending/rejected/stale gates) | `{ state_id, playbook_path? }` | Implemented & Tested (fixture mode) |
-| `creatoros.evidence.validate` | Validate one or more Evidence Ledger entries | `{ entries[] }` | Implemented & Tested |
+| `creatoros_list_skills` | List canonical skills in `.agents/skills/` with frontmatter | `{}` | Implemented & Tested |
+| `creatoros_read_skill` | Read one `SKILL.md` strictly inside `.agents/skills/` (blocks path traversal & symlinks escaping root) | `{ skill }` | Implemented & Tested |
+| `creatoros_validate_playbook` | Validate `playbook.json` via the core workflow engine validator | `{ playbook_path }` | Implemented & Tested |
+| `creatoros_workflow_start` | Start a workflow run using the explicit fixture adapter; pauses at human gates | `{ state_id, playbook_path?, user_input, available_tools? }` | Implemented & Tested (fixture mode) |
+| `creatoros_workflow_status` | Inspect persisted state, `missing_tools`, evidence count, and approvals | `{ state_id }` | Implemented & Tested |
+| `creatoros_workflow_resume` | Resume a persisted workflow run (cannot bypass pending/rejected/stale gates) | `{ state_id, playbook_path? }` | Implemented & Tested (fixture mode) |
+| `creatoros_evidence_validate` | Validate one or more Evidence Ledger entries | `{ entries[] }` | Implemented & Tested |
 
 ### Fixture Mode Transparency
-`creatoros.workflow.start` and `creatoros.workflow.resume` return:
+`creatoros_workflow_start` and `creatoros_workflow_resume` return:
 - `provider_mode: "fixture"`
 - `is_live_data: false`
 - An explicit `notice` stating output is deterministic mock data, **not** live research or real AI-generated content.
@@ -35,7 +35,7 @@ The CreatorOS MCP server lives in [`packages/mcp-server/`](../packages/mcp-serve
   ```bash
   node packages/core/src/cli.mjs approve --gate topic-selection-approval --reviewer <name> --state .tmp/mcp-workflows/<state_id>.state.json
   ```
-- **Hash-bound approvals:** Each approval stores the SHA-256 hash of the canonicalized consumed artifacts (`artifact_hash`). Any edit to those artifacts after approval causes `creatoros.workflow.resume` to return `approval_invalidated` and mark the approval `stale`.
+- **Hash-bound approvals:** Each approval stores the SHA-256 hash of the canonicalized consumed artifacts (`artifact_hash`). Any edit to those artifacts after approval causes `creatoros_workflow_resume` to return `approval_invalidated` and mark the approval `stale`.
 - **Important security limitation:** Plain SHA-256 change detection catches accidental edits and drift, but it is **not** equivalent to authenticated reviewer identity, cryptographic signing, or protection against an attacker who can edit the entire local state file (and forge both the artifact and hash). Do not treat this MVP as production-grade authentication.
 
 ## Running Locally & Testing

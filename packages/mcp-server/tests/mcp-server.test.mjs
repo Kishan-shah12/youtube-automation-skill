@@ -11,13 +11,13 @@ import { decideApproval, loadAndValidatePlaybook, loadState, saveState } from ".
 import { DEFAULT_REPO_ROOT, createCreatorOsMcpServer } from "../src/server.mjs";
 
 const EXPECTED_TOOLS = [
-  "creatoros.evidence.validate",
-  "creatoros.list_skills",
-  "creatoros.read_skill",
-  "creatoros.validate_playbook",
-  "creatoros.workflow.resume",
-  "creatoros.workflow.start",
-  "creatoros.workflow.status",
+  "creatoros_evidence_validate",
+  "creatoros_list_skills",
+  "creatoros_read_skill",
+  "creatoros_validate_playbook",
+  "creatoros_workflow_resume",
+  "creatoros_workflow_start",
+  "creatoros_workflow_status",
 ];
 
 function parseToolJson(result) {
@@ -53,8 +53,8 @@ describe("CreatorOS MCP Server (InMemoryTransport)", () => {
     assert.ok(!names.some((n) => /approve|reject|publish|upload/i.test(n)));
   });
 
-  test("2. creatoros.list_skills returns all 5 canonical skills", async () => {
-    const res = await client.callTool({ name: "creatoros.list_skills", arguments: {} });
+  test("2. creatoros_list_skills returns all 5 canonical skills", async () => {
+    const res = await client.callTool({ name: "creatoros_list_skills", arguments: {} });
     assert.equal(Boolean(res.isError), false);
     const data = parseToolJson(res);
     assert.equal(data.count, 5);
@@ -62,9 +62,9 @@ describe("CreatorOS MCP Server (InMemoryTransport)", () => {
     assert.ok(data.skills.some((s) => s.id === "youtube-trend-research"));
   });
 
-  test("3. creatoros.read_skill reads valid canonical skill", async () => {
+  test("3. creatoros_read_skill reads valid canonical skill", async () => {
     const res = await client.callTool({
-      name: "creatoros.read_skill",
+      name: "creatoros_read_skill",
       arguments: { skill: "youtube-seo-audit" },
     });
     assert.equal(Boolean(res.isError), false);
@@ -73,25 +73,25 @@ describe("CreatorOS MCP Server (InMemoryTransport)", () => {
     assert.ok(data.content.includes("YouTube SEO Audit"));
   });
 
-  test("4. creatoros.read_skill rejects invalid skill names and path traversal", async () => {
+  test("4. creatoros_read_skill rejects invalid skill names and path traversal", async () => {
     const traversal = await client.callTool({
-      name: "creatoros.read_skill",
+      name: "creatoros_read_skill",
       arguments: { skill: "../../package.json" },
     });
     assert.equal(traversal.isError, true);
     assert.equal(parseToolJson(traversal).error.code, "INVALID_SKILL_NAME");
 
     const missing = await client.callTool({
-      name: "creatoros.read_skill",
+      name: "creatoros_read_skill",
       arguments: { skill: "nonexistent-skill" },
     });
     assert.equal(missing.isError, true);
     assert.equal(parseToolJson(missing).error.code, "SKILL_NOT_FOUND");
   });
 
-  test("5. creatoros.validate_playbook validates real playbook and rejects missing/traversal paths", async () => {
+  test("5. creatoros_validate_playbook validates real playbook and rejects missing/traversal paths", async () => {
     const valid = await client.callTool({
-      name: "creatoros.validate_playbook",
+      name: "creatoros_validate_playbook",
       arguments: { playbook_path: "playbooks/topic-to-youtube-short/playbook.json" },
     });
     assert.equal(Boolean(valid.isError), false);
@@ -101,14 +101,14 @@ describe("CreatorOS MCP Server (InMemoryTransport)", () => {
     assert.equal(vData.draft_only, true);
 
     const traversal = await client.callTool({
-      name: "creatoros.validate_playbook",
+      name: "creatoros_validate_playbook",
       arguments: { playbook_path: "../outside.json" },
     });
     assert.equal(traversal.isError, true);
     assert.equal(parseToolJson(traversal).error.code, "PATH_TRAVERSAL_BLOCKED");
 
     const missing = await client.callTool({
-      name: "creatoros.validate_playbook",
+      name: "creatoros_validate_playbook",
       arguments: { playbook_path: "playbooks/does-not-exist.json" },
     });
     assert.equal(missing.isError, true);
@@ -116,7 +116,7 @@ describe("CreatorOS MCP Server (InMemoryTransport)", () => {
 
   test("6. invalid arguments are rejected by schema validation", async () => {
     const res = await client.callTool({
-      name: "creatoros.read_skill",
+      name: "creatoros_read_skill",
       arguments: {},
     });
     assert.equal(res.isError, true);
@@ -124,7 +124,7 @@ describe("CreatorOS MCP Server (InMemoryTransport)", () => {
 
   test("7. workflow start, status, and resume cannot bypass pending approval", async () => {
     const started = await client.callTool({
-      name: "creatoros.workflow.start",
+      name: "creatoros_workflow_start",
       arguments: {
         state_id: "test-run-1",
         user_input: {
@@ -141,7 +141,7 @@ describe("CreatorOS MCP Server (InMemoryTransport)", () => {
     assert.equal(sData.current_step_index, 2);
 
     const status = await client.callTool({
-      name: "creatoros.workflow.status",
+      name: "creatoros_workflow_status",
       arguments: { state_id: "test-run-1" },
     });
     assert.equal(Boolean(status.isError), false);
@@ -151,7 +151,7 @@ describe("CreatorOS MCP Server (InMemoryTransport)", () => {
 
     // Resume while approval is still pending -> MUST remain blocked at step 2
     const resumed = await client.callTool({
-      name: "creatoros.workflow.resume",
+      name: "creatoros_workflow_resume",
       arguments: { state_id: "test-run-1" },
     });
     assert.equal(Boolean(resumed.isError), false);
@@ -175,23 +175,23 @@ describe("CreatorOS MCP Server (InMemoryTransport)", () => {
     await saveState(statePath, state);
 
     const resumed = await client.callTool({
-      name: "creatoros.workflow.resume",
+      name: "creatoros_workflow_resume",
       arguments: { state_id: "test-run-1" },
     });
     assert.equal(Boolean(resumed.isError), false);
     assert.equal(parseToolJson(resumed).workflow_status, "rejected");
 
     const missing = await client.callTool({
-      name: "creatoros.workflow.status",
+      name: "creatoros_workflow_status",
       arguments: { state_id: "missing-state-id" },
     });
     assert.equal(missing.isError, true);
     assert.equal(parseToolJson(missing).error.code, "STATE_NOT_FOUND");
   });
 
-  test("9. creatoros.evidence.validate catches invalid URLs and secret patterns", async () => {
+  test("9. creatoros_evidence_validate catches invalid URLs and secret patterns", async () => {
     const res = await client.callTool({
-      name: "creatoros.evidence.validate",
+      name: "creatoros_evidence_validate",
       arguments: {
         entries: [
           {
@@ -229,7 +229,7 @@ describe("CreatorOS MCP Server (InMemoryTransport)", () => {
 
     try {
       const res = await unavailableClient.callTool({
-        name: "creatoros.workflow.start",
+        name: "creatoros_workflow_start",
         arguments: {
           state_id: "unavail-run",
           user_input: { niche: "Tech", target_audience: "Devs" },

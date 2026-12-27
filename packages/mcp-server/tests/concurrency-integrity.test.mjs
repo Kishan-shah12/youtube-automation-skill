@@ -48,7 +48,7 @@ describe("Concurrency, State Integrity & Security", () => {
     const results = await Promise.all(
       ids.map((id) =>
         client.callTool({
-          name: "creatoros.workflow.start",
+          name: "creatoros_workflow_start",
           arguments: {
             state_id: id,
             user_input: { niche: `Niche ${id}`, target_audience: "Students" },
@@ -71,7 +71,7 @@ describe("Concurrency, State Integrity & Security", () => {
     const results = await Promise.all(
       Array.from({ length: 6 }, () =>
         client.callTool({
-          name: "creatoros.workflow.status",
+          name: "creatoros_workflow_status",
           arguments: { state_id: "wf-a" },
         })
       )
@@ -84,8 +84,8 @@ describe("Concurrency, State Integrity & Security", () => {
 
   test("3. simultaneous resume attempts serialize safely under per-workflow lock", async () => {
     const [r1, r2] = await Promise.all([
-      client.callTool({ name: "creatoros.workflow.resume", arguments: { state_id: "wf-b" } }),
-      client.callTool({ name: "creatoros.workflow.resume", arguments: { state_id: "wf-b" } }),
+      client.callTool({ name: "creatoros_workflow_resume", arguments: { state_id: "wf-b" } }),
+      client.callTool({ name: "creatoros_workflow_resume", arguments: { state_id: "wf-b" } }),
     ]);
     assert.equal(Boolean(r1.isError), false);
     assert.equal(Boolean(r2.isError), false);
@@ -97,7 +97,7 @@ describe("Concurrency, State Integrity & Security", () => {
     const badPath = path.join(stateDir, "corrupt-wf.state.json");
     await writeFile(badPath, "{ not valid json !!!", "utf8");
     const res = await client.callTool({
-      name: "creatoros.workflow.status",
+      name: "creatoros_workflow_status",
       arguments: { state_id: "corrupt-wf" },
     });
     assert.equal(res.isError, true);
@@ -108,7 +108,7 @@ describe("Concurrency, State Integrity & Security", () => {
     const invalidPath = path.join(stateDir, "invalid-schema.state.json");
     await writeFile(invalidPath, JSON.stringify({ hello: "world" }), "utf8");
     const res = await client.callTool({
-      name: "creatoros.workflow.status",
+      name: "creatoros_workflow_status",
       arguments: { state_id: "invalid-schema" },
     });
     assert.equal(res.isError, true);
@@ -137,7 +137,7 @@ describe("Concurrency, State Integrity & Security", () => {
 
   test("7. unauthorized state_id path traversal is blocked", async () => {
     const res = await client.callTool({
-      name: "creatoros.workflow.status",
+      name: "creatoros_workflow_status",
       arguments: { state_id: "../../etc/passwd" },
     });
     assert.equal(res.isError, true);

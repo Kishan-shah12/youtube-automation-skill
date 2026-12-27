@@ -42,7 +42,7 @@ claude mcp list
 
 ## Security Review Summary
 
-- **Filesystem & symlink containment:** `creatoros.read_skill` resolves `realpath` and enforces containment inside `.agents/skills/`; `validate_playbook`, `workflow.start`, and `workflow.resume` reject absolute paths and `..` traversal.
+- **Filesystem & symlink containment:** `creatoros_read_skill` resolves `realpath` and enforces containment inside `.agents/skills/`; `validate_playbook`, `workflow.start`, and `workflow.resume` reject absolute paths and `..` traversal.
 - **State isolation:** Each workflow uses its own `<state_id>.state.json` validated against strict alphanumeric ID regex (`^[a-z0-9][a-z0-9_-]{0,63}$`).
 - **Concurrency:** Per-workflow exclusive lockfile (`wx` atomic open) serializes overlapping `start`/`resume` calls; `saveState` writes to unique temp files before atomic `rename`.
 - **Secret redaction:** `containsSecretPattern` blocks persisting known API key patterns in workflow state and redacts error strings returned via MCP.

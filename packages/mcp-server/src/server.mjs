@@ -113,9 +113,9 @@ export function createCreatorOsMcpServer({
 } = {}) {
   const server = new McpServer(SERVER_INFO);
 
-  // 1. creatoros.list_skills
+  // 1. creatoros_list_skills
   server.registerTool(
-    "creatoros.list_skills",
+    "creatoros_list_skills",
     {
       description: "List canonical CreatorOS Agent Skills in .agents/skills/ with their YAML frontmatter metadata.",
       inputSchema: z.object({}),
@@ -147,9 +147,9 @@ export function createCreatorOsMcpServer({
     }
   );
 
-  // 2. creatoros.read_skill
+  // 2. creatoros_read_skill
   server.registerTool(
-    "creatoros.read_skill",
+    "creatoros_read_skill",
     {
       description: "Read a single canonical CreatorOS SKILL.md strictly inside .agents/skills/. Blocks path traversal and arbitrary file reads.",
       inputSchema: z.object({
@@ -175,9 +175,9 @@ export function createCreatorOsMcpServer({
     }
   );
 
-  // 3. creatoros.validate_playbook
+  // 3. creatoros_validate_playbook
   server.registerTool(
-    "creatoros.validate_playbook",
+    "creatoros_validate_playbook",
     {
       description: "Validate a CreatorOS playbook.json file using the core workflow engine validator.",
       inputSchema: z.object({
@@ -209,9 +209,9 @@ export function createCreatorOsMcpServer({
     }
   );
 
-  // 4. creatoros.workflow.start
+  // 4. creatoros_workflow_start
   server.registerTool(
-    "creatoros.workflow.start",
+    "creatoros_workflow_start",
     {
       description:
         "Start a CreatorOS playbook workflow run. Uses the offline fixture adapter explicitly (no live AI/API research). Pauses at human approval gates.",
@@ -274,13 +274,13 @@ export function createCreatorOsMcpServer({
     }
   );
 
-  // 5. creatoros.workflow.status
+  // 5. creatoros_workflow_status
   server.registerTool(
-    "creatoros.workflow.status",
+    "creatoros_workflow_status",
     {
       description: "Inspect the persisted status, missing tools, evidence count, and approval gates of a CreatorOS workflow run.",
       inputSchema: z.object({
-        state_id: z.string().min(1).describe("Workflow run identifier created by creatoros.workflow.start"),
+        state_id: z.string().min(1).describe("Workflow run identifier created by creatoros_workflow_start"),
       }),
     },
     async ({ state_id }) => {
@@ -313,9 +313,9 @@ export function createCreatorOsMcpServer({
     }
   );
 
-  // 6. creatoros.workflow.resume
+  // 6. creatoros_workflow_resume
   server.registerTool(
-    "creatoros.workflow.resume",
+    "creatoros_workflow_resume",
     {
       description:
         "Resume a persisted CreatorOS workflow run. Cannot bypass pending, rejected, or invalidated human approval gates.",
@@ -368,9 +368,9 @@ export function createCreatorOsMcpServer({
     }
   );
 
-  // 7. creatoros.evidence.validate
+  // 7. creatoros_evidence_validate
   server.registerTool(
-    "creatoros.evidence.validate",
+    "creatoros_evidence_validate",
     {
       description: "Validate one or more Evidence Ledger entries using the CreatorOS core evidence validator.",
       inputSchema: z.object({

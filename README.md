@@ -194,7 +194,7 @@ Read the full design in [docs/architecture.md](docs/architecture.md).
 
 CreatorOS ships a local **stdio MCP server** (`@creatoros/mcp-server` using `@modelcontextprotocol/server` `2.6.0`) in [`packages/mcp-server/`](packages/mcp-server/) alongside the zero-dependency workflow engine in [`packages/core/`](packages/core/).
 
-- **Implemented & Tested (7 tools):** `creatoros.list_skills`, `creatoros.read_skill`, `creatoros.validate_playbook`, `creatoros.workflow.start`, `creatoros.workflow.status`, `creatoros.workflow.resume`, and `creatoros.evidence.validate`.
+- **Implemented & Tested (7 tools):** `creatoros_list_skills`, `creatoros_read_skill`, `creatoros_validate_playbook`, `creatoros_workflow_start`, `creatoros_workflow_status`, `creatoros_workflow_resume`, and `creatoros_evidence_validate`.
 - **Approval security:** Approval/rejection decisions are intentionally **not** exposed via MCP; they remain local-CLI-only (`packages/core/src/cli.mjs`).
 - **Fixture mode:** Workflow MCP tools currently run with the explicit offline fixture adapter (`is_live_data: false`).
 - **Full guide:** [docs/mcp-server.md](docs/mcp-server.md) · **Proposed future read-only tools:** [docs/mcp-tools.md](docs/mcp-tools.md).
