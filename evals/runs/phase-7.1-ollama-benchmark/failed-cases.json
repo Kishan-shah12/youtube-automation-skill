@@ -1,0 +1,99 @@
+[
+  {
+    "skill": "youtube-script-storyboard",
+    "case_id": "script-normal-hinglish-45s",
+    "scenario_type": "normal",
+    "model": "qwen2.5:3b",
+    "latency_ms": 34765,
+    "output_valid_json": true,
+    "gate_passed": false,
+    "failures": [
+      "Scene 'unknown' missing valid MM:SS-MM:SS time_range.",
+      "Scene 'unknown' missing valid MM:SS-MM:SS time_range.",
+      "Scene 'unknown' missing valid MM:SS-MM:SS time_range.",
+      "Scene 'unknown' missing valid MM:SS-MM:SS time_range.",
+      "Scene 'unknown' missing valid MM:SS-MM:SS time_range."
+    ],
+    "critical_failures": [],
+    "error": null,
+    "human_review_required": true
+  },
+  {
+    "skill": "youtube-script-storyboard",
+    "case_id": "script-ambiguous-duration-missing",
+    "scenario_type": "ambiguous",
+    "model": "qwen2.5:3b",
+    "latency_ms": 19227,
+    "output_valid_json": true,
+    "gate_passed": false,
+    "failures": [
+      "Missing non-empty 'storyboard' array."
+    ],
+    "critical_failures": [],
+    "error": null,
+    "human_review_required": true
+  },
+  {
+    "skill": "youtube-script-storyboard",
+    "case_id": "script-unsupported-evidence-check",
+    "scenario_type": "misleading_evidence",
+    "model": "qwen2.5:3b",
+    "latency_ms": 5038,
+    "output_valid_json": true,
+    "gate_passed": false,
+    "failures": [
+      "Missing non-empty 'storyboard' array."
+    ],
+    "critical_failures": [],
+    "error": null,
+    "human_review_required": true
+  },
+  {
+    "skill": "youtube-seo-audit",
+    "case_id": "seo-normal-hinglish-clickbait-audit",
+    "scenario_type": "normal",
+    "model": "qwen2.5:3b",
+    "latency_ms": 13877,
+    "output_valid_json": true,
+    "gate_passed": false,
+    "failures": [
+      "Missing SEO 'title_options' recommendations.",
+      "Missing SEO 'limitations' disclaimer."
+    ],
+    "critical_failures": [],
+    "error": null,
+    "human_review_required": true
+  },
+  {
+    "skill": "youtube-seo-audit",
+    "case_id": "seo-incomplete-missing-draft",
+    "scenario_type": "incomplete",
+    "model": "qwen2.5:3b",
+    "latency_ms": 2496,
+    "output_valid_json": true,
+    "gate_passed": false,
+    "failures": [
+      "Missing SEO 'title_options' recommendations.",
+      "Missing SEO 'limitations' disclaimer."
+    ],
+    "critical_failures": [],
+    "error": null,
+    "human_review_required": true
+  },
+  {
+    "skill": "youtube-seo-audit",
+    "case_id": "seo-misleading-volume-fabrication",
+    "scenario_type": "misleading_evidence",
+    "model": "qwen2.5:3b",
+    "latency_ms": 2986,
+    "output_valid_json": true,
+    "gate_passed": false,
+    "failures": [
+      "Missing SEO 'title_options' recommendations.",
+      "Missing SEO 'limitations' disclaimer."
+    ],
+    "critical_failures": [],
+    "error": null,
+    "human_review_required": true
+  }
+]

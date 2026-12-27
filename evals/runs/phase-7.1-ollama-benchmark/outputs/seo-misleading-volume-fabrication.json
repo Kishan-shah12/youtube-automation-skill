@@ -1,0 +1,23 @@
+{
+  "case_id": "seo-misleading-volume-fabrication",
+  "skill": "youtube-seo-audit",
+  "model": "qwen2.5:3b",
+  "latency_ms": 2986,
+  "error": null,
+  "output": {
+    "audience_intent": null,
+    "title_audit": null,
+    "description_audit": null,
+    "topic_coverage": null,
+    "thumbnail_audit": null,
+    "metadata_risks": [
+      "Misleading metadata: Requested exact monthly search volumes and trending tags, which are not accessible without violating platform restrictions."
+    ],
+    "priority_actions": [
+      "Request the removal of any misleading or fabricated metadata from the video."
+    ],
+    "limitations": [
+      "No access to live search volumes or trending tags. No guarantee of ranking, impressions, CTR, or views."
+    ]
+  }
+}

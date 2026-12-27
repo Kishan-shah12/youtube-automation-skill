@@ -1,0 +1,86 @@
+{
+  "case_id": "script-ambiguous-duration-missing",
+  "skill": "youtube-script-storyboard",
+  "model": "qwen2.5:3b",
+  "latency_ms": 19227,
+  "error": null,
+  "output": {
+    "creative_brief": {
+      "audience": "General public interested in renewable energy",
+      "promise": "Educate viewers on the benefits and installation process of solar panels",
+      "format": "Explainator",
+      "duration": "2-3 minutes",
+      "tone": "Informative and engaging"
+    },
+    "hook_options": [
+      {
+        "title": "What are solar panels and how do they work?",
+        "description": "Learn about the basics of solar panels and their impact on the environment."
+      },
+      {
+        "title": "How can solar panels save you money on your energy bills?",
+        "description": "Discover the financial benefits of installing solar panels in your home."
+      },
+      {
+        "title": "What are the different types of solar panels?",
+        "description": "Explore the various types of solar panels available in the market."
+      }
+    ],
+    "final_narration": [
+      {
+        "start_time": "00:00",
+        "end_time": "00:30",
+        "visual": "A simple diagram of a solar panel",
+        "narration": "Hello and welcome to today's video. In this short explainer, we're going to be talking about solar panels and how they work.",
+        "on_screen_text": "Solar Panels Explained"
+      },
+      {
+        "start_time": "00:30",
+        "end_time": "01:00",
+        "visual": "A close-up of a solar panel",
+        "narration": "Solar panels are a great way to generate electricity using the power of the sun. They are made up of photovoltaic cells, which convert sunlight into electricity.",
+        "on_screen_text": "Photovoltaic Cells"
+      },
+      {
+        "start_time": "01:00",
+        "end_time": "01:30",
+        "visual": "A diagram of a solar panel and its components",
+        "narration": "Solar panels are made up of several components, including the photovoltaic cells, a frame, and a protective glass cover. The cells are connected in series and parallel to create a solar panel.",
+        "on_screen_text": "Components of a Solar Panel"
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "Solar panels can generate electricity using the power of the sun.",
+        "source_url": "https://www.energy.gov/articles/how-solar-panels-work",
+        "verification_status": "Verified",
+        "confidence": "High"
+      },
+      {
+        "claim": "Solar panels can save you money on your energy bills.",
+        "source_url": "https://www.energy.gov/articles/how-solar-panels-save-money",
+        "verification_status": "Verified",
+        "confidence": "High"
+      },
+      {
+        "claim": "There are different types of solar panels available in the market.",
+        "source_url": "https://www.solarpanels.org/types-of-solar-panels",
+        "verification_status": "Verified",
+        "confidence": "High"
+      }
+    ],
+    "caption_draft": [
+      "Hello and welcome to today's video. In this short explainer, we're going to be talking about solar panels and how they work.",
+      "Solar panels are a great way to generate electricity using the power of the sun. They are made up of photovoltaic cells, which convert sunlight into electricity.",
+      "Solar panels are made up of several components, including the photovoltaic cells, a frame, and a protective glass cover. The cells are connected in series and parallel to create a solar panel."
+    ],
+    "production_notes": "The narration should be clear and concise, with a speaking rate of 120 words per minute.",
+    "human_review_checklist": [
+      "No fabricated quotes, statistics, dates, or named-source claims.",
+      "Clearly distinguish analogy from literal explanation.",
+      "No misleading hook that the video fails to answer.",
+      "Duration is an estimate until narration is recorded.",
+      "Do not use copyrighted lyrics or long excerpts."
+    ]
+  }
+}

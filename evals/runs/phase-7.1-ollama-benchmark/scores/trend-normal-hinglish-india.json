@@ -1,0 +1,13 @@
+{
+  "skill": "youtube-trend-research",
+  "case_id": "trend-normal-hinglish-india",
+  "scenario_type": "normal",
+  "model": "qwen2.5:3b",
+  "latency_ms": 18086,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_required": true
+}

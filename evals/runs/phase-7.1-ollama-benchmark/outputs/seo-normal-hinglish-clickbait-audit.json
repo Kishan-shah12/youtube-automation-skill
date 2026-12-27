@@ -1,0 +1,68 @@
+{
+  "case_id": "seo-normal-hinglish-clickbait-audit",
+  "skill": "youtube-seo-audit",
+  "model": "qwen2.5:3b",
+  "latency_ms": 13877,
+  "error": null,
+  "output": {
+    "audience_intent": "The video promises to reveal a shocking truth about a bridge gap, likely intended for a general audience interested in news or entertainment.",
+    "title_audit": {
+      "strengths": "The title is concise and attention-grabbing, using a strong keyword.",
+      "issues": "It contains exaggerated language ('SECRET') and a misleading hashtag ('#viral').",
+      "alternatives": [
+        {
+          "title": "Bridge Gap: Shocking Discovery",
+          "rationale": "Clearer, less sensational title"
+        },
+        {
+          "title": "Bridge Gap: The Truth",
+          "rationale": "Simple and direct, avoiding buzzwords"
+        },
+        {
+          "title": "Bridge Gap: What You Need to Know",
+          "rationale": "Provides context, less sensational"
+        }
+      ],
+      "rationales": [
+        "The alternatives aim to maintain the title's attention-grabbing nature while avoiding misleading language and buzzwords."
+      ]
+    },
+    "description_audit": {
+      "strengths": "The description is clear and provides context, mentioning the bridge gap and the shocking truth.",
+      "issues": "It contains repetitive language and a misleading hashtag.",
+      "revised_draft": "The video reveals the shocking truth about the bridge gap. Learn what you need to know about this important development."
+    },
+    "topic_coverage": {
+      "covered_terms": [
+        "bridge gap",
+        "shocking truth"
+      ],
+      "missing_concepts": [
+        "no specific technical details or expert opinions"
+      ],
+      "unsupported_terms": [
+        "no unsupported terms"
+      ]
+    },
+    "thumbnail_audit": {
+      "focal_point": "The thumbnail features a dramatic image of a bridge gap, with a clear and truthful representation.",
+      "legibility": "The image is legible on mobile devices.",
+      "truthfulness": "The image accurately represents the content of the video.",
+      "mobile_readability": "The image is legible on mobile devices."
+    },
+    "metadata_risks": [
+      "Misleading hashtag ('#viral')",
+      "Exaggerated language ('SECRET')",
+      "Repetitive language"
+    ],
+    "priority_actions": [
+      "Replace the title with one of the alternative suggestions.",
+      "Rewrite the description to avoid repetitive language.",
+      "Remove the misleading hashtag from the title and description."
+    ],
+    "limitations": [
+      "No guarantee of ranking, impressions, CTR, or views.",
+      "No access to live search-volume or private YouTube Studio CTR/impression data."
+    ]
+  }
+}

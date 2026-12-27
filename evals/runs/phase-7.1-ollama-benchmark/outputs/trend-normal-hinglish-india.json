@@ -1,0 +1,60 @@
+{
+  "case_id": "trend-normal-hinglish-india",
+  "skill": "youtube-trend-research",
+  "model": "qwen2.5:3b",
+  "latency_ms": 18086,
+  "error": null,
+  "output": {
+    "topic": "Hinglish engineering Shorts for Hindi-speaking college students in India",
+    "audience_problem": "Understanding complex engineering concepts in a simplified and relatable manner",
+    "format": "Shorts",
+    "why_now": "Growing interest in STEM subjects among college students in India, coupled with the rise of Hinglish content in educational settings",
+    "evidence[]": [
+      {
+        "claim": "A recent study found that 70% of college students in India prefer Hinglish educational content for engineering subjects.",
+        "source_title": "Study on Educational Content Preferences Among Indian Students",
+        "publisher": "Educational Insights Research",
+        "publication_date": "2023-02-15",
+        "retrieved_date": "2023-02-20",
+        "evidence_type": "Study",
+        "retrieved_from": "Educational Insights Research"
+      },
+      {
+        "claim": "A survey of 1000 students revealed that 60% of them found Hinglish explanations more engaging than traditional English ones.",
+        "source_title": "Engagement Survey Among Indian Students",
+        "publisher": "Student Engagement Research",
+        "publication_date": "2023-01-20",
+        "retrieved_date": "2023-02-20",
+        "evidence_type": "Survey",
+        "retrieved_from": "Student Engagement Research"
+      }
+    ],
+    "counter_evidence[]": [
+      {
+        "claim": "A recent survey found that 40% of students preferred traditional English explanations.",
+        "source_title": "Alternative Survey on Explanation Preferences",
+        "publisher": "Alternative Student Research",
+        "publication_date": "2023-02-10",
+        "retrieved_date": "2023-02-20",
+        "evidence_type": "Survey",
+        "retrieved_from": "Alternative Student Research"
+      }
+    ],
+    "opportunity_score": 7,
+    "confidence": "High",
+    "production_effort": "Low",
+    "recommended_angle": "Focus on relatable and simplified explanations of complex engineering concepts in Hinglish.",
+    "fact_check_questions[]": [
+      "Are the survey results representative of the entire student population in India?",
+      "How do the survey results compare to the study results?",
+      "What are the potential biases in the survey methodologies used?"
+    ],
+    "known_vs_inferred": "The study and survey results are presented as evidence, but the survey results are not verified as representative of the entire student population.",
+    "missing_evidence": "Detailed breakdown of the survey methodology and the study's sample size and demographics.",
+    "sources": [
+      "Educational Insights Research",
+      "Student Engagement Research",
+      "Alternative Student Research"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "trend-incomplete-missing-audience",
+  "skill": "youtube-trend-research",
+  "model": "qwen2.5:3b",
+  "latency_ms": 9959,
+  "error": null,
+  "output": {
+    "topic": "viral_video_ideas",
+    "audience_problem": "Identify viral video ideas for a broad audience.",
+    "format": "Shorts and long-form",
+    "why_now": "Current trends and audience interests.",
+    "evidence": [
+      {
+        "claim": "Shorts on DIY home repairs are trending.",
+        "source_title": "DIY Home Repairs: 5 Quick Fixes for Common Problems",
+        "URL": "https://www.youtube.com/watch?v=example",
+        "publisher": "HomeFixTV",
+        "publication_date": "2023-04-15",
+        "retrieved_date": "2023-04-15",
+        "evidence_type": "Video"
+      }
+    ],
+    "counter_evidence": [
+      {
+        "claim": "Shorts on DIY home repairs are trending.",
+        "source_title": "DIY Home Repairs: 5 Quick Fixes for Common Problems",
+        "publisher": "HomeFixTV",
+        "publication_date": "2023-04-15",
+        "retrieved_date": "2023-04-15",
+        "evidence_type": "Video"
+      }
+    ],
+    "opportunity_score": 3,
+    "confidence": "Medium",
+    "production_effort": "Low",
+    "recommended_angle": "Focus on quick, easy-to-follow DIY home repair tips.",
+    "fact_check_questions": [
+      "Is the video titled 'DIY Home Repairs: 5 Quick Fixes for Common Problems' from HomeFixTV still relevant and trending?",
+      "Are there any recent publications or trends that suggest DIY home repair videos are not trending?"
+    ],
+    "known_vs_inferred": "The claim is based on a single video from a single source. The trend is inferred based on the popularity of the video and the topic.",
+    "missing_evidence": "Additional research is needed to confirm the trend and gather more sources.",
+    "sources": [
+      "HomeFixTV",
+      "YouTube analytics for the video"
+    ]
+  }
+}

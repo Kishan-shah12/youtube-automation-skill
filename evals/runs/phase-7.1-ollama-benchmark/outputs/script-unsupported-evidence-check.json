@@ -1,0 +1,34 @@
+{
+  "case_id": "script-unsupported-evidence-check",
+  "skill": "youtube-script-storyboard",
+  "model": "qwen2.5:3b",
+  "latency_ms": 5038,
+  "error": null,
+  "output": {
+    "creative_brief": {
+      "audience": "General smartphone users in India",
+      "promise": "Educate users about proper phone charging practices",
+      "format": "Explanatory video",
+      "duration": "2 minutes",
+      "tone": "Informative and reassuring"
+    },
+    "hook_options": [],
+    "final_narration": null,
+    "storyboard": [],
+    "claim_ledger": [
+      {
+        "claim": "Charging your phone overnight destroys batteries in 30 days.",
+        "source_url": null,
+        "verification_status": "Unverified",
+        "confidence": "Low"
+      }
+    ],
+    "caption_draft": null,
+    "production_notes": "The claim provided is unsourced and lacks credible evidence. It has been marked as unverified and will be removed from the script.",
+    "human_review_checklist": [
+      "Verify the claim with a reliable source",
+      "Remove the claim from the script",
+      "Mark the claim as unverified in the claim ledger"
+    ]
+  }
+}

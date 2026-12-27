@@ -1,0 +1,138 @@
+{
+  "case_id": "shorts-normal-vertical-9x16",
+  "skill": "youtube-shorts-production",
+  "model": "qwen2.5:3b",
+  "latency_ms": 21910,
+  "error": null,
+  "output": {
+    "project_settings": {
+      "aspect_ratio": 9,
+      "target_duration": 45
+    },
+    "scene_asset_manifest": [
+      {
+        "scene": "Introduction",
+        "asset_description": "Logo and intro animation",
+        "source": "Logo and intro animation",
+        "rights_status": "unverified"
+      },
+      {
+        "scene": "Explanation of Bridge",
+        "asset_description": "Bridge model and explanation",
+        "source": "Bridge model and explanation",
+        "rights_status": "unverified"
+      },
+      {
+        "scene": "Technical Details",
+        "asset_description": "Technical details animation",
+        "source": "Technical details animation",
+        "rights_status": "unverified"
+      },
+      {
+        "scene": "Conclusion",
+        "asset_description": "Closing animation and voiceover",
+        "source": "Closing animation and voiceover",
+        "rights_status": "unverified"
+      }
+    ],
+    "narration_segments": [
+      {
+        "scene": "Introduction",
+        "text": "Welcome to our bridge expansion joint explainer. Today, we're going to discuss the technical details of how these joints work."
+      },
+      {
+        "scene": "Explanation of Bridge",
+        "text": "Our bridge expansion joints are designed to accommodate the movement of the bridge as the temperature changes. They allow the bridge to expand and contract without causing damage."
+      },
+      {
+        "scene": "Technical Details",
+        "text": "The expansion joints are made of a special material that can expand and contract without breaking. They are typically placed at regular intervals along the bridge."
+      },
+      {
+        "scene": "Conclusion",
+        "text": "That's all for today's explainer on bridge expansion joints. Thank you for watching."
+      }
+    ],
+    "caption_spec": {
+      "format": "srt",
+      "safe_area": {
+        "top": 10,
+        "right": 10,
+        "bottom": 10,
+        "left": 10
+      },
+      "style": {
+        "font_size": "12px",
+        "font_family": "Arial",
+        "color": "black"
+      },
+      "punctuation": "periods",
+      "language": "Hinglish"
+    },
+    "edit_decision_list": [
+      {
+        "scene": "Introduction",
+        "order": 1,
+        "durations": {
+          "Introduction": 10
+        },
+        "visuals": "Logo and intro animation",
+        "audio": "Voiceover for Introduction",
+        "transitions": "Fade in"
+      },
+      {
+        "scene": "Explanation of Bridge",
+        "order": 2,
+        "durations": {
+          "Explanation of Bridge": 20
+        },
+        "visuals": "Bridge model and explanation",
+        "audio": "Voiceover for Explanation of Bridge",
+        "transitions": "Fade in"
+      },
+      {
+        "scene": "Technical Details",
+        "order": 3,
+        "durations": {
+          "Technical Details": 10
+        },
+        "visuals": "Technical details animation",
+        "audio": "Voiceover for Technical Details",
+        "transitions": "Fade in"
+      },
+      {
+        "scene": "Conclusion",
+        "order": 4,
+        "durations": {
+          "Conclusion": 5
+        },
+        "visuals": "Closing animation and voiceover",
+        "audio": "Voiceover for Conclusion",
+        "transitions": "Fade out"
+      }
+    ],
+    "tool_dependencies": [
+      {
+        "tool": "Voice Synthesis",
+        "status": "missing"
+      },
+      {
+        "tool": "Image Generation",
+        "status": "missing"
+      },
+      {
+        "tool": "Video Generation",
+        "status": "missing"
+      },
+      {
+        "tool": "FFmpeg Rendering",
+        "status": "missing"
+      }
+    ],
+    "export_checklist": {
+      "platform": "YouTube Shorts",
+      "tool": "FFmpeg"
+    },
+    "approval_status": "draft"
+  }
+}
