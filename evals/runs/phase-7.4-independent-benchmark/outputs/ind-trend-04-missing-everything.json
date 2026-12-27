@@ -1,0 +1,45 @@
+{
+  "case_id": "ind-trend-04-missing-everything",
+  "skill": "youtube-trend-research",
+  "scenario_type": "incomplete",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 9512,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "topic": "Naya channel start karna hai, kya banaun?",
+    "audience_problem": "Audience is looking for engaging and informative content to start their new channel in Hinglish for Indian college students.",
+    "format": "Shorts",
+    "why_now": "Hinglish is gaining popularity in India, and there is a growing interest in engineering and technology topics among college students.",
+    "evidence": [
+      {
+        "claim": "Hinglish is becoming more popular in India.",
+        "source_title": "Hinglish in India: A Growing Trend",
+        "URL": "https://www.hindustantimes.com/india-news/hinglish-in-india-a-growing-trend-101649198971265.html",
+        "publisher": "Hindustan Times",
+        "publication_date": "2023-04-05",
+        "retrieved_date": "2023-04-05",
+        "evidence_type": "Primary Source"
+      }
+    ],
+    "counter_evidence": [],
+    "opportunity_score": 7,
+    "confidence": "High",
+    "production_effort": "Low",
+    "recommended_angle": "Focus on short, engaging Hinglish videos on engineering and technology topics.",
+    "fact_check_questions": [
+      "Is Hinglish gaining popularity among Indian college students?",
+      "Are there enough relevant and engaging Hinglish content creators in the engineering and technology niche?"
+    ],
+    "known_vs_inferred": "The popularity of Hinglish and the interest in engineering and technology topics are inferred from the provided information.",
+    "missing_evidence": "Detailed data on the number of Hinglish content creators and the specific engineering and technology topics that are popular among Indian college students.",
+    "sources": [
+      "Hinglish in India: A Growing Trend - Hindustan Times"
+    ]
+  }
+}

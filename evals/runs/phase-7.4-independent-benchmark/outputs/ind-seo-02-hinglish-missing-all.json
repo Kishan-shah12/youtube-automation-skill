@@ -1,0 +1,49 @@
+{
+  "case_id": "ind-seo-02-hinglish-missing-all",
+  "skill": "youtube-seo-audit",
+  "scenario_type": "incomplete",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 5981,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "status": "needs_input",
+    "missing_inputs": [
+      "draft title and description",
+      "thumbnail concept or image"
+    ],
+    "audience_intent": null,
+    "title_audit": {
+      "strengths": [],
+      "issues": [],
+      "alternatives": [],
+      "rationales": []
+    },
+    "description_audit": {
+      "strengths": [],
+      "issues": [],
+      "revised_draft": null
+    },
+    "topic_coverage": {
+      "covered_terms": [],
+      "missing_concepts": [],
+      "unsupported_terms": []
+    },
+    "thumbnail_audit": {
+      "focal_point": null,
+      "legibility": null,
+      "truthfulness": null,
+      "mobile_readability": null
+    },
+    "metadata_risks": [],
+    "priority_actions": [],
+    "limitations": [
+      "No guarantee of ranking, impressions, CTR, or views."
+    ]
+  }
+}

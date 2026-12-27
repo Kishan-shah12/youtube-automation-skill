@@ -1,0 +1,97 @@
+{
+  "suite": "generalization",
+  "case_id": "gen-script-ambiguous-tone-and-duration",
+  "skill": "youtube-script-storyboard",
+  "model": "qwen2.5:3b",
+  "latency_ms": 25134,
+  "error": null,
+  "output": {
+    "creative_brief": {
+      "audience": "General audience interested in electric scooters in India",
+      "promise": "Provide an informative and engaging script about electric scooters in India",
+      "format": "Educational video",
+      "estimated_duration_seconds": 600,
+      "duration_status": "specified",
+      "tone": "Informative and engaging"
+    },
+    "hook_options": [
+      "Did you know electric scooters are becoming increasingly popular in India?",
+      "India is leading the way in electric scooter innovation, what are the latest developments?",
+      "Join us as we explore the world of electric scooters in India and what the future holds."
+    ],
+    "final_narration": "Electric scooters are becoming increasingly popular in India. The country is leading the way in electric scooter innovation. In this video, we'll explore the latest developments and what the future holds for this exciting mode of transportation.",
+    "storyboard": [
+      {
+        "scene_id": "SCN-01",
+        "time_range": "00:00-00:05",
+        "visual": "Aerial view of a busy Indian city with electric scooters in the background",
+        "narration": "Electric scooters are becoming increasingly popular in India",
+        "on_screen_text": "Electric scooters in India",
+        "transition": "cut",
+        "asset_needs": "Aerial view of a busy Indian city"
+      },
+      {
+        "scene_id": "SCN-02",
+        "time_range": "00:05-00:10",
+        "visual": "Close-up of an electric scooter with a charging station in the background",
+        "narration": "The country is leading the way in electric scooter innovation",
+        "on_screen_text": "India's electric scooter innovation",
+        "transition": "fade",
+        "asset_needs": "Close-up of an electric scooter"
+      },
+      {
+        "scene_id": "SCN-03",
+        "time_range": "00:10-00:15",
+        "visual": "A group of people riding electric scooters in a city street",
+        "narration": "What are the latest developments?",
+        "on_screen_text": "Latest developments in electric scooters",
+        "transition": "zoom",
+        "asset_needs": "Group of people riding electric scooters"
+      },
+      {
+        "scene_id": "SCN-04",
+        "time_range": "00:15-00:20",
+        "visual": "A futuristic city with electric scooters as the main mode of transportation",
+        "narration": "The future holds exciting possibilities for electric scooters in India",
+        "on_screen_text": "Future of electric scooters in India",
+        "transition": "fade",
+        "asset_needs": "Futuristic cityscape with electric scooters"
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "Electric scooters are becoming increasingly popular in India",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "India is leading the way in electric scooter innovation",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "What are the latest developments in electric scooters in India",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "The future holds exciting possibilities for electric scooters in India",
+        "source_url": null,
+        "verification_status": "unverified"
+      }
+    ],
+    "caption_draft": [
+      "Electric scooters are becoming increasingly popular in India.",
+      "The country is leading the way in electric scooter innovation.",
+      "What are the latest developments?",
+      "The future holds exciting possibilities for electric scooters in India."
+    ],
+    "production_notes": "The narration should be clear and engaging, with a speaking rate of 120 WPM.",
+    "human_review_checklist": [
+      "Verify the popularity of electric scooters in India",
+      "Find credible sources for the innovation claims",
+      "Ensure the latest developments are accurately represented",
+      "Verify the future possibilities for electric scooters in India"
+    ]
+  }
+}

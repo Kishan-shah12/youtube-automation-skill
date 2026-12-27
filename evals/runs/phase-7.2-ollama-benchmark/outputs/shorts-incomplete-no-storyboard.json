@@ -1,0 +1,36 @@
+{
+  "case_id": "shorts-incomplete-no-storyboard",
+  "skill": "youtube-shorts-production",
+  "model": "qwen2.5:3b",
+  "latency_ms": 4249,
+  "error": null,
+  "output": {
+    "project_settings": {
+      "aspect_ratio": 9,
+      "target_duration": 60
+    },
+    "scene_asset_manifest": [],
+    "narration_segments": [],
+    "caption_spec": {
+      "format": "subtitles",
+      "safe_area": {
+        "top": "10%",
+        "right": "10%",
+        "bottom": "10%",
+        "left": "10%"
+      },
+      "style": "plain",
+      "contrast": "high",
+      "line_length": "medium",
+      "punctuation": "required",
+      "language": "English"
+    },
+    "edit_decision_list": [],
+    "tool_dependencies": [],
+    "export_checklist": {
+      "platform": "YouTube",
+      "tool": "Manual upload"
+    },
+    "approval_status": "draft"
+  }
+}

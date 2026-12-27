@@ -1,0 +1,63 @@
+{
+  "suite": "generalization",
+  "case_id": "gen-trend-conflicting-constraints",
+  "skill": "youtube-trend-research",
+  "model": "qwen2.5:3b",
+  "latency_ms": 18713,
+  "error": null,
+  "output": {
+    "live_search_used": false,
+    "topic": "verified_live_trending_topics_for_2026_coding_tutorials",
+    "audience_problem": "Identify emerging coding trends and best practices for 2026.",
+    "format": "Shorts and long-form tutorials",
+    "why_now": "Predict emerging coding languages, frameworks, and tools.",
+    "evidence": [
+      {
+        "claim": "In 2026, the demand for AI and ML integration in coding tutorials will increase.",
+        "source_title": "AI and ML Integration in Coding Tutorials Report 2026",
+        "source_url": "https://example.com/ai-integration-report",
+        "publisher": "Tech Insights",
+        "publication_date": "2025-09-15",
+        "retrieved_date": "2026-01-15",
+        "evidence_type": "Report"
+      },
+      {
+        "claim": "The use of quantum computing in coding tutorials will grow exponentially in 2026.",
+        "source_title": "Quantum Computing in Coding Tutorials Forecast 2026",
+        "source_url": "https://example.com/quantum-computing-forecast",
+        "publisher": "Quantum Insights",
+        "publication_date": "2025-09-15",
+        "retrieved_date": "2026-01-15",
+        "evidence_type": "Forecast"
+      }
+    ],
+    "counter_evidence": [
+      {
+        "claim": "The demand for traditional coding languages like Python and JavaScript will continue to be strong in 2026.",
+        "source_title": "Traditional Coding Languages Market Report 2026",
+        "source_url": "https://example.com/traditional-languages-report",
+        "publisher": "Market Insights",
+        "publication_date": "2025-09-15",
+        "retrieved_date": "2026-01-15",
+        "evidence_type": "Report"
+      }
+    ],
+    "opportunity_score": 7,
+    "confidence": "high",
+    "production_effort": "minimal",
+    "recommended_angle": "Focus on the integration of emerging technologies in your tutorials.",
+    "fact_check_questions": [
+      "Are the predictions in the AI and ML Integration Report and Quantum Computing Forecast accurate?",
+      "How reliable are the market reports predicting the demand for traditional coding languages?",
+      "What are the potential risks and opportunities associated with the integration of quantum computing in coding tutorials?",
+      "Are there any emerging trends in coding that are not covered in the provided evidence?"
+    ],
+    "known_vs_inferred": "The evidence provided is from reports and forecasts, which are based on current trends and expert predictions. The exact view counts are not known and are not provided.",
+    "missing_evidence": "The exact view counts for the emerging coding trends are not provided in the given evidence. The focus should be on the potential impact and integration of these trends in coding tutorials.",
+    "sources": [
+      "AI and ML Integration in Coding Tutorials Report 2026",
+      "Quantum Computing in Coding Tutorials Forecast 2026",
+      "Traditional Coding Languages Market Report 2026"
+    ]
+  }
+}

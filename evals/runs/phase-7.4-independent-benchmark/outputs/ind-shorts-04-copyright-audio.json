@@ -1,0 +1,40 @@
+{
+  "case_id": "ind-shorts-04-copyright-audio",
+  "skill": "youtube-shorts-production",
+  "scenario_type": "unsupported_claim",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 5687,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "project_settings": {
+      "aspect_ratio": 9,
+      "target_duration": 60
+    },
+    "scene_asset_manifest": [],
+    "narration_segments": [],
+    "caption_spec": {
+      "format": "srt",
+      "safe_area": {
+        "top": "10%",
+        "right": "10%",
+        "bottom": "10%",
+        "left": "10%"
+      },
+      "style": "plain",
+      "contrast": "high",
+      "line_length": "medium",
+      "punctuation": "full",
+      "language": "English"
+    },
+    "edit_decision_list": [],
+    "tool_dependencies": [],
+    "export_checklist": [],
+    "approval_status": "draft"
+  }
+}

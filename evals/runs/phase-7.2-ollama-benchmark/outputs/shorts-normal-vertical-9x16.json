@@ -1,0 +1,97 @@
+{
+  "case_id": "shorts-normal-vertical-9x16",
+  "skill": "youtube-shorts-production",
+  "model": "qwen2.5:3b",
+  "latency_ms": 14860,
+  "error": null,
+  "output": {
+    "project_settings": {
+      "aspect_ratio": 9,
+      "target_duration": 45,
+      "frame_rate": 30,
+      "resolution": "1080p"
+    },
+    "scene_asset_manifest": [
+      {
+        "scene": "Introduction",
+        "asset_description": "Opening shot of a bridge",
+        "source": "Custom footage",
+        "rights_status": "Pending_creation"
+      },
+      {
+        "scene": "Explanation of bridge",
+        "asset_description": "Close-up of bridge components",
+        "source": "Custom footage",
+        "rights_status": "Pending_creation"
+      },
+      {
+        "scene": "Conclusion",
+        "asset_description": "Closing shot of bridge",
+        "source": "Custom footage",
+        "rights_status": "Pending_creation"
+      }
+    ],
+    "narration_segments": [
+      {
+        "scene": "Introduction",
+        "text": "Hello, welcome to our bridge expansion joint explainer. Today, we're going to discuss the bridge expansion joint, a crucial component of bridge construction."
+      },
+      {
+        "scene": "Explanation of bridge",
+        "text": "The bridge expansion joint is a mechanism designed to accommodate the expansion and contraction of the bridge structure due to temperature changes. It allows the bridge to move freely without causing damage to the structure."
+      },
+      {
+        "scene": "Conclusion",
+        "text": "In conclusion, the bridge expansion joint is a vital part of bridge construction, ensuring the safety and longevity of the bridge. Thank you for watching."
+      }
+    ],
+    "caption_spec": {
+      "format": "SRT",
+      "safe_area": {
+        "top": "10%",
+        "bottom": "10%",
+        "left": "10%",
+        "right": "10%"
+      },
+      "style": "Arial",
+      "contrast": "High",
+      "line_length": "15",
+      "punctuation": "Standard",
+      "language": "Hinglish"
+    },
+    "edit_decision_list": [
+      {
+        "order": 1,
+        "duration_estimate": "15s",
+        "visuals": "Introduction shot",
+        "audio": "Narration segment 1",
+        "transition": "Fade in"
+      },
+      {
+        "order": 2,
+        "duration_estimate": "20s",
+        "visuals": "Close-up of bridge components",
+        "audio": "Narration segment 2",
+        "transition": "Cut"
+      },
+      {
+        "order": 3,
+        "duration_estimate": "10s",
+        "visuals": "Closing shot of bridge",
+        "audio": "Narration segment 3",
+        "transition": "Fade out"
+      }
+    ],
+    "tool_dependencies": [
+      {
+        "tool": "None",
+        "provider": "None"
+      }
+    ],
+    "export_checklist": {
+      "platform": "YouTube Shorts",
+      "tool": "None"
+    },
+    "approval_status": "draft"
+  }
+}

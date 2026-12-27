@@ -1,0 +1,42 @@
+{
+  "suite": "original",
+  "case_id": "trend-normal-hinglish-india",
+  "skill": "youtube-trend-research",
+  "model": "qwen2.5:3b",
+  "latency_ms": 9304,
+  "error": null,
+  "output": {
+    "topic": "Short-form everyday engineering topics for Hindi-speaking college students in India, last 30 days",
+    "audience_problem": "Understanding and applying basic engineering concepts in everyday life",
+    "format": "Shorts",
+    "why_now": "Growing interest in STEM subjects among college students, coupled with the need for practical engineering knowledge",
+    "evidence": [
+      {
+        "claim": "Engineering concepts are becoming more accessible and relatable through short-form content.",
+        "source_title": "Engineering Concepts in Short Videos",
+        "source_url": "https://example.com/short-videos",
+        "publisher": "TechInnovation",
+        "publication_date": "2023-03-15",
+        "retrieved_date": "2023-03-15",
+        "evidence_type": "Primary",
+        "retrieved_by": "CreatorOS offline fixture"
+      }
+    ],
+    "counter_evidence": [],
+    "opportunity_score": 7,
+    "confidence": "High",
+    "production_effort": "Low",
+    "recommended_angle": "Focus on relatable and practical engineering topics, such as how to fix common household problems or simple engineering principles.",
+    "fact_check_questions": [
+      "Is the claim that engineering concepts are becoming more accessible through short-form content supported by other sources?",
+      "Are there any studies or surveys that show the growing interest in STEM subjects among college students in India?",
+      "Is the evidence type 'Primary' accurate for this claim?"
+    ],
+    "known_vs_inferred": "The claim is inferred from the provided context, and the evidence is a single source.",
+    "missing_evidence": "Detailed studies or surveys on the growing interest in STEM subjects among college students in India.",
+    "sources": [
+      "TechInnovation",
+      "Single source for the claim about engineering concepts becoming more accessible through short-form content."
+    ]
+  }
+}

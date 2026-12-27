@@ -1,0 +1,57 @@
+{
+  "suite": "original",
+  "case_id": "competitor-incomplete-no-references",
+  "skill": "youtube-competitor-analysis",
+  "model": "qwen2.5:3b",
+  "latency_ms": 8029,
+  "error": null,
+  "output": {
+    "scope": {
+      "references": [
+        "user-supplied video lists for Hinglish explainers"
+      ],
+      "sample_size": "limited",
+      "timeframe": "recent",
+      "collection_date": "2023-10-05"
+    },
+    "competitor_summaries": [
+      {
+        "positioning": "Focused on Hinglish educational content",
+        "audience_promise": "Engaging and understandable educational content for Hinglish speakers",
+        "recurring_topics": [
+          "Science explanations",
+          "Math tutorials"
+        ],
+        "formats": [
+          "Short educational videos"
+        ]
+      }
+    ],
+    "observed_patterns": [
+      {
+        "evidence": "Common use of simple language and clear explanations",
+        "source_reference": "Public video descriptions and titles"
+      },
+      {
+        "evidence": "High engagement with short, educational content",
+        "source_reference": "Public video views and likes"
+      }
+    ],
+    "comparability_warnings": [
+      "Sample size is limited, may not be representative of the entire Hinglish educational content landscape."
+    ],
+    "opportunity_gaps": [
+      {
+        "audience_need": "Audience seeking Hinglish educational content for specific subjects",
+        "evidence": "High engagement with science and math content",
+        "differentiated_angle": "Create a series of Hinglish educational videos on specific subjects like biology, chemistry, and physics"
+      }
+    ],
+    "do_not_copy": [
+      "Distinctive phrasing and thumbnail layouts used in the videos"
+    ],
+    "next_experiments": [
+      "Create a series of Hinglish educational videos on specific subjects like biology, chemistry, and physics"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "case_id": "ind-trend-02-cold-chain-hindi",
+  "skill": "youtube-trend-research",
+  "scenario_type": "unfamiliar_domain",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 12340,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "topic": "Dairy cold-chain logistics for agri-business students in India",
+    "audience_problem": "Understanding the complexities and best practices of dairy cold-chain logistics to improve agricultural business efficiency and quality.",
+    "format": "Shorts",
+    "why_now": "Recent advancements in cold-chain technology and increasing demand for high-quality dairy products in India have created a need for educational content on this topic.",
+    "evidence": [
+      {
+        "claim": "The Indian dairy industry is experiencing significant growth and is looking for more efficient logistics solutions.",
+        "source_title": "Indian Dairy Industry Report 2023",
+        "source_url": "https://www.indiandairyindustryreport.com/",
+        "publisher": "Indiandairyindustryreport.com",
+        "publication_date": "2023-02-15",
+        "retrieved_date": "2023-03-15",
+        "evidence_type": "Report"
+      },
+      {
+        "claim": "Cold-chain logistics are crucial for maintaining the quality and safety of dairy products.",
+        "source_title": "Cold-Chain Logistics in Dairy Industry",
+        "source_url": "https://www.cold-chainlogisticsinindia.com/",
+        "publisher": "Cold-ChainLogisticsinIndia.com",
+        "publication_date": "2023-02-10",
+        "retrieved_date": "2023-03-15",
+        "evidence_type": "Blog Post"
+      }
+    ],
+    "counter_evidence": [],
+    "opportunity_score": 7,
+    "confidence": "high",
+    "production_effort": "moderate",
+    "recommended_angle": "Focus on the challenges and solutions in dairy cold-chain logistics, including temperature control, packaging, and supply chain management.",
+    "fact_check_questions": [
+      "Is the Indian dairy industry indeed experiencing significant growth?",
+      "Are cold-chain logistics solutions currently being implemented in the dairy industry?",
+      "Are there any specific challenges or issues in the dairy cold-chain logistics sector that need to be addressed?"
+    ],
+    "known_vs_inferred": "The claims are based on publicly available industry reports and blog posts. The need for educational content is inferred based on the growth of the industry and the importance of efficient logistics.",
+    "missing_evidence": "Detailed case studies or interviews with industry experts are needed to provide more concrete examples and solutions.",
+    "sources": [
+      "Indian Dairy Industry Report 2023",
+      "Cold-Chain Logistics in Dairy Industry"
+    ]
+  }
+}

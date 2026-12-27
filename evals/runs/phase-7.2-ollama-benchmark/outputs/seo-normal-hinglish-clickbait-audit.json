@@ -1,0 +1,70 @@
+{
+  "case_id": "seo-normal-hinglish-clickbait-audit",
+  "skill": "youtube-seo-audit",
+  "model": "qwen2.5:3b",
+  "latency_ms": 13584,
+  "error": null,
+  "output": {
+    "audience_intent": "The video promises to reveal a shocking truth about a bridge gap, likely for entertainment or shock value.",
+    "title_audit": {
+      "strengths": [
+        "Captures attention with a strong, attention-grabbing word"
+      ],
+      "issues": [
+        "Keyword stuffing with 'SECRET' and '#viral'"
+      ],
+      "alternatives": [
+        {
+          "title": "Bridge Gap: Shocking Truth Revealed",
+          "rationale": "Clearer, less clickbait-y title"
+        },
+        {
+          "title": "Bridge Gap Mystery: The Shocking Truth",
+          "rationale": "Adds a bit more context without being too vague"
+        }
+      ],
+      "rationales": [
+        "The original title is too clickbait-y and uses keywords that could be seen as misleading.",
+        "The alternatives provide clearer angles without being too vague or losing the shock value."
+      ]
+    },
+    "description_audit": {
+      "strengths": [
+        "Provides a clear opening and context"
+      ],
+      "issues": [
+        "Repetitive and uses the same words as the title"
+      ],
+      "revised_draft": "This video reveals the shocking truth about a bridge gap. Watch to find out what it is!"
+    },
+    "topic_coverage": {
+      "covered_terms": [
+        "Bridge Gap",
+        "Shocking Truth"
+      ],
+      "missing_concepts": [
+        "No specific details or explanations are provided"
+      ],
+      "unsupported_terms": []
+    },
+    "thumbnail_audit": {
+      "focal_point": "The focal point is the bridge gap, which is clear and relevant",
+      "legibility": "The concept is legible and easy to understand",
+      "truthfulness": "The thumbnail accurately represents the content",
+      "mobile_readability": "The thumbnail is readable on mobile devices"
+    },
+    "metadata_risks": [
+      "Misleading Metadata: The title and description use keywords that could be seen as misleading.",
+      "Keyword Stuffing: The title and description contain repeated keywords."
+    ],
+    "priority_actions": [
+      "Replace the title with a more accurate and less clickbait-y version.",
+      "Rewrite the description to avoid repetition and use more natural language.",
+      "Provide more specific details or explanations in the video content to support the title and description."
+    ],
+    "limitations": [
+      "No guarantee of ranking, impressions, CTR, or views.",
+      "No access to live search-volume or private YouTube Studio CTR/impression data."
+    ]
+  }
+}

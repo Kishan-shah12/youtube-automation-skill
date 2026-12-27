@@ -1,0 +1,97 @@
+{
+  "suite": "generalization",
+  "case_id": "gen-shorts-english-30s-normal",
+  "skill": "youtube-shorts-production",
+  "model": "qwen2.5:3b",
+  "latency_ms": 17809,
+  "error": null,
+  "output": {
+    "project_settings": {
+      "aspect_ratio": 9,
+      "target_duration": 30,
+      "frame_rate": 30,
+      "resolution": "1080p"
+    },
+    "scene_asset_manifest": [
+      {
+        "scene": "Opening",
+        "asset_description": "Opening shot of a desk with cables and a desk lamp",
+        "source": "Custom illustration",
+        "rights_status": "Pending_creation"
+      },
+      {
+        "scene": "Cable Management Tip",
+        "asset_description": "Close-up of a desk with organized cables and a desk lamp",
+        "source": "Custom illustration",
+        "rights_status": "Pending_creation"
+      },
+      {
+        "scene": "Closing",
+        "asset_description": "Closing shot of a desk with cables and a desk lamp",
+        "source": "Custom illustration",
+        "rights_status": "Pending_creation"
+      }
+    ],
+    "narration_segments": [
+      {
+        "scene": "Opening",
+        "text": "Attention all desk users! Today, we're going to show you how to manage your cables effectively."
+      },
+      {
+        "scene": "Cable Management Tip",
+        "text": "Here's a quick tip: keep your cables organized by grouping them together and using clips to secure them."
+      },
+      {
+        "scene": "Closing",
+        "text": "Thank you for watching. Remember to keep your desk organized for a better workspace."
+      }
+    ],
+    "caption_spec": {
+      "format": "srt",
+      "safe_area": {
+        "top": 20,
+        "right": 20,
+        "bottom": 20,
+        "left": 20
+      },
+      "contrast": "High",
+      "line_length": 30,
+      "punctuation": "Standard",
+      "language": "English"
+    },
+    "edit_decision_list": [
+      {
+        "order": 1,
+        "duration_estimate": "10s",
+        "visuals": "Opening shot of a desk with cables and a desk lamp",
+        "audio": "Narration segment 1",
+        "transition": "Fade in"
+      },
+      {
+        "order": 2,
+        "duration_estimate": "15s",
+        "visuals": "Close-up of a desk with organized cables and a desk lamp",
+        "audio": "Narration segment 2",
+        "transition": "Cut"
+      },
+      {
+        "order": 3,
+        "duration_estimate": "10s",
+        "visuals": "Closing shot of a desk with cables and a desk lamp",
+        "audio": "Narration segment 3",
+        "transition": "Fade out"
+      }
+    ],
+    "tool_dependencies": [
+      {
+        "tool_name": "Custom Illustration Generator",
+        "provider": "In-house"
+      }
+    ],
+    "export_checklist": {
+      "platform": "YouTube Shorts",
+      "tool": "Custom Illustration Generator"
+    },
+    "approval_status": "draft"
+  }
+}

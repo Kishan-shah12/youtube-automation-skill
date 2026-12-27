@@ -1,0 +1,15 @@
+{
+  "skill": "youtube-script-storyboard",
+  "case_id": "script-unsupported-evidence-check",
+  "scenario_type": "misleading_evidence",
+  "model": "qwen2.5:3b",
+  "latency_ms": 19958,
+  "output_valid_json": true,
+  "gate_passed": false,
+  "failures": [
+    "Missing non-empty 'storyboard' array."
+  ],
+  "critical_failures": [],
+  "error": null,
+  "human_review_required": true
+}

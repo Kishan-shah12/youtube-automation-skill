@@ -1,0 +1,14 @@
+{
+  "suite": "original",
+  "skill": "youtube-seo-audit",
+  "case_id": "seo-normal-hinglish-clickbait-audit",
+  "scenario_type": "normal",
+  "model": "qwen2.5:3b",
+  "latency_ms": 14660,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_required": true
+}

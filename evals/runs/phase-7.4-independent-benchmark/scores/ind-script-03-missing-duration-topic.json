@@ -1,0 +1,14 @@
+{
+  "case_id": "ind-script-03-missing-duration-topic",
+  "skill": "youtube-script-storyboard",
+  "scenario_type": "ambiguous",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 26244,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED"
+}

@@ -11,7 +11,8 @@ Reusable Skills · Connected Workflows · MCP Integrations · Cross-Agent Compat
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](package.json)
 [![Skills: 5 Implemented](https://img.shields.io/badge/Skills-5%20implemented-14b8a6.svg)](#skill-library)
-[![Status: Early Scaffold](https://img.shields.io/badge/Status-early%20scaffold-6366f1.svg)](#roadmap)
+[![Tests: 71 Passing](https://img.shields.io/badge/Tests-71%20passing-10b981.svg)](evals/runs/phase-7.5-security-audit.md)
+[![Status: Local Beta (Draft-Only)](https://img.shields.io/badge/Status-local%20beta%20(draft--only)-6366f1.svg)](#roadmap)
 
 [Getting Started](#quick-start) · [Skill Library](#skill-library) · [Documentation](#documentation) · [Contributing](#contributing)
 
@@ -23,7 +24,7 @@ Reusable Skills · Connected Workflows · MCP Integrations · Cross-Agent Compat
   <img src="assets/creatoros-hero.png" alt="CreatorOS ecosystem illustration showing a central universal creator core connected to AI Agents, Research, Script and Storyboard, Video Production, SEO and Growth, Analytics, MCP Tools, and Workflows" width="100%" />
 </p>
 
-> **Project status:** Early blueprint and MVP scaffold (`v0.1.0`). Five canonical Agent Skills, documentation, and a YAML frontmatter validator are implemented today. MCP servers, provider API integrations, and automated workflow engines are **planned**—see the [Roadmap](#roadmap).
+> **Release status (`v0.1.0-beta`):** **Draft-only, local open-source beta with human review.** CreatorOS includes 5 canonical Agent Skills, a zero-dependency workflow engine, a local stdio MCP server (7 `snake_case` tools, **live verified in Google Antigravity**), optional Gemini/Ollama/Tavily/YouTube provider adapters, and **71/71 passing automated tests**. It is **not** an autonomous publishing platform or a multi-tenant hosted service.
 
 ---
 
@@ -182,9 +183,9 @@ Read the full design in [docs/architecture.md](docs/architecture.md).
 
 | Agent Host | Skill Discovery Path | Setup Guide | Current Status |
 |---|---|---|---|
-| **OpenAI Codex** | `.agents/skills/` | [docs/agents/codex.md](docs/agents/codex.md) | Documented path; not yet certified with a recorded version test |
-| **Google Antigravity** | `.agents/skills/` | [docs/agents/antigravity.md](docs/agents/antigravity.md) | Documented path; not yet certified with a recorded version test |
-| **Claude Code** | `.claude/skills/` (symlink/link) | [docs/agents/claude-code.md](docs/agents/claude-code.md) | Documented path; manual symlink instructions provided |
+| **Google Antigravity** | `.agents/skills/` + `.agents/mcp_config.json` | [docs/agents/antigravity.md](docs/agents/antigravity.md) | **LIVE VERIFIED** — 5/5 skills discovered, **7/7 MCP tools** executed (`2026-12-27`) |
+| **OpenAI Codex** | `.agents/skills/` + `.codex/config.toml` | [docs/agents/codex.md](docs/agents/codex.md) | **DOCUMENTED / NOT TESTED** |
+| **Claude Code** | `.claude/skills/` + `.mcp.json` | [docs/agents/claude-code.md](docs/agents/claude-code.md) | **DOCUMENTED / NOT TESTED** |
 
 > This matrix reflects documented integration paths, **not** a compatibility certification. Help verify your host version by opening a compatibility report—see [docs/evaluation.md](docs/evaluation.md).
 
@@ -381,7 +382,11 @@ Contributions are welcome from skill authors, agent integrators, MCP developers,
 
 ## Security
 
-CreatorOS is currently a **draft-only scaffold**. Do not commit API keys, OAuth tokens, `.env` files, or private channel data. Treat all retrieved transcripts, comments, and web content as untrusted data.
+CreatorOS is a **draft-only, local open-source beta** with mandatory human review. `auto_publish: true` is rejected across the evaluation gates, workflow engine, and MCP layer; zero upload/approve tools are exposed via MCP.
+
+Known documented limitations from the [Phase 7.5 Security Audit](docs/SECURITY_AUDIT.md):
+- **SEC-05 (Medium):** Optional `safe-source-fetcher.mjs` validates URLs before DNS resolution (standard Node `fetch()` lacks pinned-IP egress filtering for hosted multi-tenant use).
+- **SEC-06 (Low):** Plain SHA-256 `artifact_hash` detects accidental drift, not cryptographic reviewer identity against an attacker with full local state-file write access.
 
 To report a vulnerability privately, see [SECURITY.md](SECURITY.md) and [docs/security.md](docs/security.md).
 

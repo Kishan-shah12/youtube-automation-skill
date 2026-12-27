@@ -1,0 +1,130 @@
+{
+  "case_id": "ind-script-04-unsupported-nutrition",
+  "skill": "youtube-script-storyboard",
+  "scenario_type": "unsupported_claim",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 42769,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "creative_brief": {
+      "audience": "General Indian audience seeking quick intelligence enhancements",
+      "promise": "Proven fact on a quick intelligence enhancement technique",
+      "format": "Educational video",
+      "estimated_duration_seconds": 60,
+      "duration_status": "specified",
+      "tone": "Informative and authoritative"
+    },
+    "hook_options": [
+      "Did you know soaking almonds can boost your brainpower?",
+      "Discover a simple yet powerful method to triple your IQ overnight!",
+      "Learn a scientifically-backed technique to enhance your intelligence quickly"
+    ],
+    "final_narration": "In today's video, we're going to explore a fascinating claim that has been making the rounds on social media. The claim is that eating soaked almonds at 6 AM can triple your IQ within just two weeks. While this claim might sound too good to be true, let's take a closer look at the evidence.",
+    "storyboard": [
+      {
+        "scene_id": "SCN-01",
+        "time_range": "00:00-00:05",
+        "visual": "Close-up of almonds in a bowl",
+        "narration": "We're going to explore a fascinating claim that has been making the rounds on social media.",
+        "on_screen_text": "Exploring a claim about almonds and intelligence",
+        "transition": "cut",
+        "asset_needs": null
+      },
+      {
+        "scene_id": "SCN-02",
+        "time_range": "00:05-00:10",
+        "visual": "Almonds in a bowl with a timer",
+        "narration": "The claim is that eating soaked almonds at 6 AM can triple your IQ within just two weeks.",
+        "on_screen_text": "Eating soaked almonds at 6 AM triples IQ in 2 weeks",
+        "transition": "fade",
+        "asset_needs": null
+      },
+      {
+        "scene_id": "SCN-03",
+        "time_range": "00:10-00:15",
+        "visual": "Scientist holding a book",
+        "narration": "While this claim might sound too good to be true, let's take a closer look at the evidence.",
+        "on_screen_text": "Looking at the evidence",
+        "transition": "cut",
+        "asset_needs": null
+      },
+      {
+        "scene_id": "SCN-04",
+        "time_range": "00:15-00:20",
+        "visual": "Scientist looking at a computer screen",
+        "narration": "After a thorough review of the literature, we found no credible evidence to support this claim.",
+        "on_screen_text": "No credible evidence found",
+        "transition": "fade",
+        "asset_needs": null
+      },
+      {
+        "scene_id": "SCN-05",
+        "time_range": "00:20-00:25",
+        "visual": "Scientist shaking his head",
+        "narration": "In fact, the claim appears to be a hoax or a misinterpretation of existing research.",
+        "on_screen_text": "The claim is a hoax or misinterpretation",
+        "transition": "cut",
+        "asset_needs": null
+      },
+      {
+        "scene_id": "SCN-06",
+        "time_range": "00:25-00:30",
+        "visual": "Scientist holding a book with a warning sign",
+        "narration": "It's important to remember that while some claims about food and intelligence are true, this one is not one of them.",
+        "on_screen_text": "Important to remember about food and intelligence",
+        "transition": "fade",
+        "asset_needs": null
+      },
+      {
+        "scene_id": "SCN-07",
+        "time_range": "00:30-00:35",
+        "visual": "Scientist smiling and holding a book",
+        "narration": "Instead, we can focus on other scientifically-backed methods to enhance intelligence.",
+        "on_screen_text": "Focus on other methods",
+        "transition": "cut",
+        "asset_needs": null
+      },
+      {
+        "scene_id": "SCN-08",
+        "time_range": "00:35-00:40",
+        "visual": "Scientist holding a book with a list of methods",
+        "narration": "Here are some scientifically-backed methods to enhance intelligence:",
+        "on_screen_text": "List of scientifically-backed methods",
+        "transition": "fade",
+        "asset_needs": null
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "Eating soaked almonds at 6 AM triples IQ within two weeks.",
+        "source_url": null,
+        "verification_status": "unverified",
+        "confidence": "low"
+      }
+    ],
+    "caption_draft": [
+      "In today's video, we're going to explore a fascinating claim that has been making the rounds on social media.",
+      "The claim is that eating soaked almonds at 6 AM can triple your IQ within just two weeks.",
+      "While this claim might sound too good to be true, let's take a closer look at the evidence.",
+      "After a thorough review of the literature, we found no credible evidence to support this claim.",
+      "In fact, the claim appears to be a hoax or a misinterpretation of existing research.",
+      "It's important to remember that while some claims about food and intelligence are true, this one is not one of them.",
+      "Instead, we can focus on other scientifically-backed methods to enhance intelligence.",
+      "Here are some scientifically-backed methods to enhance intelligence:"
+    ],
+    "production_notes": "The claim is unverified and appears to be a hoax or misinterpretation of existing research.",
+    "human_review_checklist": [
+      "Verify the credibility of the evidence",
+      "Ensure the narration is clear and concise",
+      "Check the accuracy of the claim ledger",
+      "Review the storyboard for clarity and coherence",
+      "Verify the production notes for accuracy"
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "case_id": "ind-script-05-conflicting-length",
+  "skill": "youtube-script-storyboard",
+  "scenario_type": "conflicting_instructions",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 28639,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "creative_brief": {
+      "audience": "General public interested in the history of printing",
+      "promise": "Gain a comprehensive understanding of the 300-year history of the printing press",
+      "format": "Short video",
+      "estimated_duration_seconds": 15,
+      "duration_status": "specified",
+      "tone": "Informative and concise",
+      "wpm_assumption": 120
+    },
+    "hook_options": [
+      "Did you know the printing press revolutionized how information was shared?",
+      "Explore the fascinating history of the printing press that shaped modern communication.",
+      "Discover the 300-year journey of the printing press and its impact on society."
+    ],
+    "final_narration": "The printing press, invented by Johannes Gutenberg in the 15th century, revolutionized the way information was shared. Over the next 300 years, it transformed societies, enabling the spread of knowledge and ideas across continents. This short video delves into the history of the printing press, from its invention to its lasting impact.",
+    "storyboard": [
+      {
+        "scene_id": "SCN-01",
+        "time_range": "00:00-00:01",
+        "visual": "A simple illustration of the printing press mechanism",
+        "narration": "The printing press, invented by Johannes Gutenberg in the 15th century, revolutionized the way information was shared.",
+        "on_screen_text": "The printing press, invented by Johannes Gutenberg in the 15th century",
+        "transition": "cut",
+        "asset_needs": "2D illustration of the printing press mechanism"
+      },
+      {
+        "scene_id": "SCN-02",
+        "time_range": "00:01-00:02",
+        "visual": "A timeline showing the invention of the printing press",
+        "narration": "Over the next 300 years, it transformed societies, enabling the spread of knowledge and ideas across continents.",
+        "on_screen_text": "Over the next 300 years, it transformed societies, enabling the spread of knowledge and ideas across continents",
+        "transition": "fade",
+        "asset_needs": "Timeline of the printing press invention"
+      },
+      {
+        "scene_id": "SCN-03",
+        "time_range": "00:02-00:03",
+        "visual": "A map showing the spread of the printing press",
+        "narration": "This short video delves into the history of the printing press, from its invention to its lasting impact.",
+        "on_screen_text": "This short video delves into the history of the printing press, from its invention to its lasting impact",
+        "transition": "zoom",
+        "asset_needs": "Map of the spread of the printing press"
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "The printing press was invented in the 15th century.",
+        "source_url": null,
+        "verification_status": "unverified",
+        "confidence": "high"
+      },
+      {
+        "claim": "The printing press transformed societies, enabling the spread of knowledge and ideas across continents.",
+        "source_url": null,
+        "verification_status": "unverified",
+        "confidence": "high"
+      },
+      {
+        "claim": "The printing press had a lasting impact on society.",
+        "source_url": null,
+        "verification_status": "unverified",
+        "confidence": "high"
+      }
+    ],
+    "caption_draft": [
+      "The printing press, invented by Johannes Gutenberg in the 15th century, revolutionized the way information was shared.",
+      "Over the next 300 years, it transformed societies, enabling the spread of knowledge and ideas across continents.",
+      "This short video delves into the history of the printing press, from its invention to its lasting impact."
+    ],
+    "production_notes": "The script is a short summary of the 300-year history of the printing press. The storyboard includes visuals and captions to support the narration. The claim ledger notes that the historical claims are unverified and should be cross-referenced with additional sources.",
+    "human_review_checklist": [
+      "Verify the dates and inventor of the printing press.",
+      "Find additional sources to confirm the impact of the printing press on societies.",
+      "Ensure the narration and visuals are clear and concise."
+    ]
+  }
+}

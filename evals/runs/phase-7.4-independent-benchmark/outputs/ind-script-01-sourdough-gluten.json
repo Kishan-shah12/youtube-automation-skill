@@ -1,0 +1,88 @@
+{
+  "case_id": "ind-script-01-sourdough-gluten",
+  "skill": "youtube-script-storyboard",
+  "scenario_type": "unfamiliar_domain",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 21550,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "creative_brief": {
+      "audience": "Home bakers and amateur bread makers",
+      "promise": "Learn how autolyse enhances gluten development in bread dough",
+      "format": "Educational video",
+      "estimated_duration_seconds": 45,
+      "duration_status": "specified",
+      "tone": "Informative and accessible"
+    },
+    "hook_options": [
+      "Did you know that autolyse can make your bread dough more elastic?",
+      "Discover how autolyse impacts gluten development in bread dough recipes.",
+      "Why does autolyse matter for gluten in bread dough? Let's find out."
+    ],
+    "final_narration": "Autolyse is a pre-soaking step in bread making. It helps break down proteins in the dough, particularly gluten. This process makes the gluten more pliable and elastic, leading to a better texture in the final bread. So, autolyse is key for achieving the perfect chewy crust and soft crumb.",
+    "storyboard": [
+      {
+        "scene_id": "SCN-01",
+        "time_range": "00:00-00:05",
+        "visual": "Close-up of dough with autolyse ingredients (yeast, salt, and water)",
+        "narration": "We start with a simple dough, just flour, water, and yeast.",
+        "on_screen_text": "Simple dough",
+        "transition": "cut",
+        "asset_needs": "autolyse ingredients"
+      },
+      {
+        "scene_id": "SCN-02",
+        "time_range": "00:05-00:10",
+        "visual": "Dough with autolyse ingredients mixed together",
+        "narration": "We add salt and water to the dough, then let it rest for a while.",
+        "on_screen_text": "Autolyse step",
+        "transition": "fade",
+        "asset_needs": "autolyse process diagram"
+      },
+      {
+        "scene_id": "SCN-03",
+        "time_range": "00:10-00:15",
+        "visual": "Dough with a smooth, elastic texture",
+        "narration": "After resting, the dough becomes smoother and more elastic.",
+        "on_screen_text": "Elastic dough",
+        "transition": "zoom",
+        "asset_needs": "elastic dough texture"
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "Autolyse breaks down proteins in the dough, particularly gluten.",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "Autolyse makes gluten more pliable and elastic.",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "Autolyse is crucial for achieving the perfect texture in bread.",
+        "source_url": null,
+        "verification_status": "unverified"
+      }
+    ],
+    "caption_draft": [
+      "Autolyse is a pre-soaking step in bread making.",
+      "It helps break down proteins in the dough, particularly gluten.",
+      "This process makes the gluten more pliable and elastic.",
+      "So, autolyse is key for achieving the perfect chewy crust and soft crumb."
+    ],
+    "production_notes": "Ensure the autolyse process is clearly visible in the storyboard. The final script should be concise and easy to understand.",
+    "human_review_checklist": [
+      "Verify the claims about autolyse and gluten development.",
+      "Ensure the storyboard accurately represents the autolyse process.",
+      "Check the final script for clarity and readability."
+    ]
+  }
+}

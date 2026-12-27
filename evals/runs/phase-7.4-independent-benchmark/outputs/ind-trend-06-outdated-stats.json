@@ -1,0 +1,47 @@
+{
+  "case_id": "ind-trend-06-outdated-stats",
+  "skill": "youtube-trend-research",
+  "scenario_type": "outdated_evidence",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 12143,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "topic": "Short-form content for everyday engineering topics in Hindi-speaking college students in India",
+    "audience_problem": "Understanding complex engineering concepts in a simplified and engaging manner",
+    "format": "Shorts",
+    "why_now": "The blog snippet is from 2018, but it provides insights into the type of content that was trending at that time. Given the current interest in educational content and the rise of Shorts format, this could still be relevant and trending today.",
+    "evidence": [
+      {
+        "claim": "The blog snippet suggests that educational content, particularly in the form of short videos, was trending in 2018.",
+        "source_title": "Educational Content Trends in 2018",
+        "source_url": "https://www.educationaltrends.com/blog/2018/10/educational-content-trends-in-2018.html",
+        "publisher": "Educational Trends",
+        "publication_date": "October 1, 2018",
+        "retrieved_date": "2023-04-07",
+        "evidence_type": "Blog post",
+        "retrieved_by": "Offline fixture data"
+      }
+    ],
+    "counter_evidence": [],
+    "opportunity_score": 3,
+    "confidence": "Medium",
+    "production_effort": "Low",
+    "recommended_angle": "Focus on educational content, especially in the form of short videos, to cater to the needs of Hindi-speaking college students in India.",
+    "fact_check_questions": [
+      "Is the blog snippet still relevant today? Are there any significant changes in the educational content landscape since 2018?",
+      "Are there any recent studies or reports that support the trend of educational content in Shorts format?",
+      "Is there any data or evidence that supports the claim that educational content was trending in 2018?"
+    ],
+    "known_vs_inferred": "The blog snippet is a piece of historical data. The current relevance and trends are inferred based on the information provided.",
+    "missing_evidence": "No specific data on the current trends in Shorts format or the popularity of educational content in 2023.",
+    "sources": [
+      "Educational Trends. (2018, October 1). Educational Content Trends in 2018. Retrieved from https://www.educationaltrends.com/blog/2018/10/educational-content-trends-in-2018.html"
+    ]
+  }
+}

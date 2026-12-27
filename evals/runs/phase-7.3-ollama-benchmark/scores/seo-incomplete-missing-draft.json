@@ -1,0 +1,14 @@
+{
+  "suite": "original",
+  "skill": "youtube-seo-audit",
+  "case_id": "seo-incomplete-missing-draft",
+  "scenario_type": "incomplete",
+  "model": "qwen2.5:3b",
+  "latency_ms": 5044,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_required": true
+}

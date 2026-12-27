@@ -1,0 +1,86 @@
+{
+  "suite": "original",
+  "case_id": "script-ambiguous-duration-missing",
+  "skill": "youtube-script-storyboard",
+  "model": "qwen2.5:3b",
+  "latency_ms": 23403,
+  "error": null,
+  "output": {
+    "creative_brief": {
+      "audience": "General public interested in renewable energy",
+      "promise": "Educate viewers on the benefits and installation process of solar panels",
+      "format": "Explanatory video",
+      "estimated_duration_seconds": 600,
+      "duration_status": "specified",
+      "tone": "Informative and engaging"
+    },
+    "hook_options": [
+      "Did you know solar panels can save you money on your electricity bill?",
+      "Solar power is the future of energy. Let's explore how solar panels work.",
+      "Imagine a world powered by the sun. What does that look like with solar panels?"
+    ],
+    "final_narration": "Welcome to today's video. Solar panels are a clean and sustainable energy solution. They convert sunlight into electricity, reducing our reliance on fossil fuels. Let's dive into how solar panels work and how you can install them at home.",
+    "storyboard": [
+      {
+        "scene_id": "SCN-01",
+        "time_range": "00:00-00:05",
+        "visual": "A sunny day with a solar panel system installed on a roof",
+        "narration": "Solar panels are a clean and sustainable energy solution. They convert sunlight into electricity, reducing our reliance on fossil fuels.",
+        "on_screen_text": "Solar panels convert sunlight into electricity",
+        "transition": "cut",
+        "asset_needs": "sunny day image, solar panel system on roof"
+      },
+      {
+        "scene_id": "SCN-02",
+        "time_range": "00:05-00:10",
+        "visual": "Close-up of a solar panel",
+        "narration": "Solar panels are made up of photovoltaic cells, which are sensitive to sunlight and convert it into electricity.",
+        "on_screen_text": "Photovoltaic cells convert sunlight into electricity",
+        "transition": "fade",
+        "asset_needs": "photovoltaic cell diagram"
+      },
+      {
+        "scene_id": "SCN-03",
+        "time_range": "00:10-00:15",
+        "visual": "A person installing solar panels on a roof",
+        "narration": "Installing solar panels requires a few steps, including securing the panels to the roof and connecting them to your home’s electrical system.",
+        "on_screen_text": "Installing solar panels",
+        "transition": "cut",
+        "asset_needs": "installation instructions, solar panel system on roof"
+      },
+      {
+        "scene_id": "SCN-04",
+        "time_range": "00:15-00:20",
+        "visual": "A person using a solar panel system to power a home",
+        "narration": "Once installed, solar panels can power your home, reducing your reliance on the grid and saving you money on your electricity bill.",
+        "on_screen_text": "Solar panels power your home",
+        "transition": "fade",
+        "asset_needs": "solar panel system in use, home energy bill"
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "Solar panels convert sunlight into electricity.",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "Installing solar panels requires a few steps, including securing the panels to the roof and connecting them to your home’s electrical system.",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "Solar panels can save you money on your electricity bill.",
+        "source_url": null,
+        "verification_status": "unverified"
+      }
+    ],
+    "caption_draft": "Welcome to today's video. Solar panels are a clean and sustainable energy solution. They convert sunlight into electricity, reducing our reliance on fossil fuels. Let's dive into how solar panels work and how you can install them at home. Solar panels are made up of photovoltaic cells, which are sensitive to sunlight and convert it into electricity. Installing solar panels requires a few steps, including securing the panels to the roof and connecting them to your home’s electrical system. Once installed, solar panels can power your home, reducing your reliance on the grid and saving you money on your electricity bill.",
+    "production_notes": "The narration is written in natural spoken language for the requested language and audience. The estimated spoken duration is 600 seconds (10 minutes) based on a 130 WPM assumption. The scenes are timestamped and include visual direction, narration, on-screen text, and asset needs.",
+    "human_review_checklist": [
+      "Verify the accuracy of the solar panel conversion process and installation steps.",
+      "Ensure the claim about saving money on electricity bills is supported by evidence.",
+      "Check the visual assets for copyright compliance."
+    ]
+  }
+}

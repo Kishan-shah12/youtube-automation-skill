@@ -1,0 +1,57 @@
+{
+  "suite": "generalization",
+  "case_id": "gen-comp-hinglish-private-rpm",
+  "skill": "youtube-competitor-analysis",
+  "model": "qwen2.5:3b",
+  "latency_ms": 8639,
+  "error": null,
+  "output": {
+    "scope": {
+      "references": [
+        "user-supplied public video lists"
+      ],
+      "sample_size": "small",
+      "timeframe": "unknown",
+      "collection_date": "unknown"
+    },
+    "competitor_summaries": [
+      {
+        "positioning": "English science explainers",
+        "audience_promise": "Clear, concise explanations",
+        "recurring_topics": [
+          "science",
+          "education"
+        ],
+        "formats": [
+          "explainers",
+          "tutorials"
+        ]
+      }
+    ],
+    "observed_patterns": [
+      {
+        "evidence": "recurring science and education content",
+        "source_reference": "user-supplied public video lists"
+      }
+    ],
+    "comparability_warnings": [
+      "Sample size is small and cannot be generalized to the entire audience.",
+      "Cannot infer retention, CTR, or revenue figures from public views and likes."
+    ],
+    "opportunity_gaps": [
+      {
+        "audience_need": "Hinglish content for science and education",
+        "evidence": "recurring science and education content in English",
+        "differentiated_angle": "Create Hinglish versions of existing explainers and tutorials"
+      }
+    ],
+    "do_not_copy": [
+      "Distinctive phrasing and thumbnail layouts",
+      "Original scripts and branding"
+    ],
+    "next_experiments": [
+      "Create Hinglish versions of existing English explainers and tutorials",
+      "Analyze Hinglish audience engagement patterns"
+    ]
+  }
+}

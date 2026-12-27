@@ -1,0 +1,78 @@
+{
+  "case_id": "ind-script-03-missing-duration-topic",
+  "skill": "youtube-script-storyboard",
+  "scenario_type": "ambiguous",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 26244,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "creative_brief": {
+      "audience": "General audience interested in typography",
+      "promise": "Learn about typography kerning and its importance in design",
+      "format": "Educational video",
+      "estimated_duration_seconds": 600,
+      "duration_status": "specified",
+      "tone": "Informative and engaging"
+    },
+    "hook_options": [
+      "Did you know that the space between letters in a word can make a big difference in how it looks?",
+      "Typography experts spend hours perfecting the space between letters to create beautiful and readable designs. What is typography kerning?",
+      "Ever wondered why some fonts look more balanced and aesthetically pleasing than others? It all starts with typography kerning."
+    ],
+    "final_narration": "Typography is the art of arranging type to make written language legible, readable, and appealing when displayed. One crucial aspect of typography is kerning, which refers to the space between two characters. Proper kerning ensures that letters are evenly spaced, creating a harmonious and balanced look. In this video, we'll explore what typography kerning is, why it's important, and how designers use it to create visually appealing and readable designs.",
+    "storyboard": [
+      {
+        "scene_id": "SCN-01",
+        "time_range": "00:00-00:05",
+        "visual": "A close-up of a word with spaces between letters",
+        "narration": "Did you know that the space between letters in a word can make a big difference in how it looks?",
+        "on_screen_text": "Space between letters",
+        "transition": "cut",
+        "asset_needs": null
+      },
+      {
+        "scene_id": "SCN-02",
+        "time_range": "00:05-00:10",
+        "visual": "A comparison of a word with and without proper kerning",
+        "narration": "Typography experts spend hours perfecting the space between characters to create beautiful and readable designs.",
+        "on_screen_text": "Proper kerning",
+        "transition": "fade",
+        "asset_needs": null
+      },
+      {
+        "scene_id": "SCN-03",
+        "time_range": "00:10-00:15",
+        "visual": "A close-up of a word with spaces between letters",
+        "narration": "In this video, we'll explore what typography kerning is, why it's important, and how designers use it to create visually appealing and readable designs.",
+        "on_screen_text": "Typography kerning",
+        "transition": "zoom",
+        "asset_needs": null
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "Typography kerning is the process of adjusting the space between two characters to create a harmonious and balanced look.",
+        "source_url": null,
+        "verification_status": "unverified",
+        "confidence": 90
+      }
+    ],
+    "caption_draft": [
+      "Did you know that the space between letters in a word can make a big difference in how it looks?",
+      "Typography experts spend hours perfecting the space between characters to create beautiful and readable designs.",
+      "In this video, we'll explore what typography kerning is, why it's important, and how designers use it to create visually appealing and readable designs."
+    ],
+    "production_notes": "The narration is written in a conversational tone to engage the audience and provide clarity on the concept of typography kerning.",
+    "human_review_checklist": [
+      "Verify the claim about typography kerning and provide a source URL if possible.",
+      "Ensure the narration is clear and engaging for the audience.",
+      "Check the storyboard for any potential issues with visual direction and timing."
+    ]
+  }
+}

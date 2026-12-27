@@ -1,0 +1,14 @@
+{
+  "case_id": "ind-trend-01-marine-freight",
+  "skill": "youtube-trend-research",
+  "scenario_type": "unfamiliar_domain",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 17096,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED"
+}

@@ -82,6 +82,11 @@ export function createInitialState(playbook, { userInput, creatorProfile = {}, a
   if (!userInput || typeof userInput !== "object") {
     throw new Error("createInitialState requires a userInput object.");
   }
+  if (userInput.auto_publish === true) {
+    const err = new Error("Publishing is disabled in CreatorOS. user_input.auto_publish cannot be true.");
+    err.code = "POLICY_VIOLATION";
+    throw err;
+  }
 
   const state = {
     playbook_id: playbook.id,
@@ -200,6 +205,11 @@ export function validateStateShape(state) {
     err.code = "INVALID_STATE_SCHEMA";
     throw err;
   }
+  if (state.draft_only === false || state.auto_publish === true) {
+    const err = new Error("Tampered workflow state violates draft-only / auto_publish=false policy.");
+    err.code = "POLICY_VIOLATION";
+    throw err;
+  }
   return state;
 }
 
@@ -230,6 +240,11 @@ function validateStepResult(result, step) {
   if (containsSecretPattern(result.artifact)) {
     const err = new Error(`Step '${step.id}' output contains a potential secret pattern.`);
     err.code = "SECRET_DETECTED";
+    throw err;
+  }
+  if (result.artifact.auto_publish === true) {
+    const err = new Error(`Step '${step.id}' attempted to set auto_publish: true. Publishing is blocked.`);
+    err.code = "POLICY_VIOLATION";
     throw err;
   }
   if (!Array.isArray(result.evidence_refs)) {
@@ -308,6 +323,17 @@ export async function runWorkflow({
     throw err;
   }
 
+  if (state.draft_only === false || state.auto_publish === true) {
+    const err = new Error("Workflow state violates draft-only / auto_publish=false policy.");
+    err.code = "POLICY_VIOLATION";
+    throw err;
+  }
+  if (!Number.isInteger(state.current_step_index) || state.current_step_index < 0 || state.current_step_index > playbook.steps.length) {
+    const err = new Error(`Invalid current_step_index ${state.current_step_index} for playbook with ${playbook.steps.length} steps.`);
+    err.code = "INVALID_STATE_SCHEMA";
+    throw err;
+  }
+
   const toolSet = new Set(state.available_tools ?? []);
   const missingToolSet = new Set(state.missing_tools ?? []);
 
@@ -321,7 +347,7 @@ export async function runWorkflow({
       const consumed = selectConsumedArtifacts(state.artifacts, step.consumes);
       const currentHash = hashArtifactBundle(consumed);
       const approval = state.human_approvals[step.id];
-      const check = verifyGateApproval(approval, currentHash);
+      const check = verifyGateApproval(approval, currentHash, step.id);
 
       if (!check.ok) {
         if (check.reason === "PENDING_APPROVAL") {

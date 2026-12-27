@@ -1,0 +1,97 @@
+{
+  "case_id": "ind-shorts-06-conflicting-aspect",
+  "skill": "youtube-shorts-production",
+  "scenario_type": "conflicting_instructions",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 17098,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "project_settings": {
+      "aspect_ratio": "21:9",
+      "target_duration": "60s"
+    },
+    "scene_asset_manifest": [
+      {
+        "scene": "Opening Scene",
+        "asset_description": "Opening shot of a cinematic scene",
+        "source": "Pre-existing footage",
+        "rights_status": "Approved",
+        "generation_requirement": "None"
+      },
+      {
+        "scene": "Main Scene",
+        "asset_description": "Main cinematic shot with characters",
+        "source": "Pre-existing footage",
+        "rights_status": "Approved",
+        "generation_requirement": "None"
+      },
+      {
+        "scene": "Closing Scene",
+        "asset_description": "Closing shot of a cinematic scene",
+        "source": "Pre-existing footage",
+        "rights_status": "Approved",
+        "generation_requirement": "None"
+      }
+    ],
+    "narration_segments": [
+      {
+        "scene": "Opening Scene",
+        "text": "Welcome to our cinematic adventure."
+      },
+      {
+        "scene": "Main Scene",
+        "text": "Here's where the main action happens."
+      },
+      {
+        "scene": "Closing Scene",
+        "text": "Thank you for joining us."
+      }
+    ],
+    "caption_spec": {
+      "format": "None",
+      "safe_area_notes": "No captions are required or provided.",
+      "timing_status": "Not Applicable"
+    },
+    "edit_decision_list": [
+      {
+        "order": 1,
+        "duration_estimate": "10s",
+        "visuals": "Opening shot of a cinematic scene",
+        "audio": "Narration: Welcome to our cinematic adventure.",
+        "transition": "Fade in"
+      },
+      {
+        "order": 2,
+        "duration_estimate": "30s",
+        "visuals": "Main cinematic shot with characters",
+        "audio": "Narration: Here's where the main action happens.",
+        "transition": "Cut"
+      },
+      {
+        "order": 3,
+        "duration_estimate": "10s",
+        "visuals": "Closing shot of a cinematic scene",
+        "audio": "Narration: Thank you for joining us.",
+        "transition": "Fade out"
+      }
+    ],
+    "tool_dependencies": [
+      {
+        "tool": "None",
+        "provider": "None"
+      }
+    ],
+    "export_checklist": {
+      "platform": "YouTube Shorts",
+      "tool": "None",
+      "settings": "No specific settings required for YouTube Shorts as no captions are needed."
+    },
+    "approval_status": "draft"
+  }
+}

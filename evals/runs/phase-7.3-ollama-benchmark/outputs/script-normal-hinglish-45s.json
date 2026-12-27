@@ -1,0 +1,87 @@
+{
+  "suite": "original",
+  "case_id": "script-normal-hinglish-45s",
+  "skill": "youtube-script-storyboard",
+  "model": "qwen2.5:3b",
+  "latency_ms": 24594,
+  "error": null,
+  "output": {
+    "creative_brief": {
+      "audience": "Hinglish-speaking audience in India",
+      "promise": "Understand the importance of metal expansion joints in bridges",
+      "format": "Short video",
+      "estimated_duration_seconds": 45,
+      "duration_status": "specified",
+      "tone": "Informative and educational",
+      "wpm_assumption": 130
+    },
+    "hook_options": [
+      "Did you know that bridges need special joints to expand and contract with temperature changes?",
+      "Why do bridges have metal joints that expand and contract with temperature?",
+      "In this short, we'll explain the necessity of metal expansion joints in bridges."
+    ],
+    "final_narration": "Bridges have metal expansion joints because they expand and contract with temperature changes. These joints allow the bridge to move safely and prevent damage. Let's dive into why this is important.",
+    "storyboard": [
+      {
+        "scene_id": "SCN-01",
+        "time_range": "00:00-00:05",
+        "visual": "Close-up of a bridge deck with metal expansion joints",
+        "narration": "Bridges have metal expansion joints because they expand and contract with temperature changes.",
+        "on_screen_text": "Why do bridges have metal joints?",
+        "transition": "cut",
+        "asset_needs": "original 2D bridge deck with metal expansion joints"
+      },
+      {
+        "scene_id": "SCN-02",
+        "time_range": "00:05-00:10",
+        "visual": "Diagram of a bridge deck expansion joint",
+        "narration": "These joints allow the bridge to move safely and prevent damage.",
+        "on_screen_text": "How do metal joints help?",
+        "transition": "fade",
+        "asset_needs": "original 2D bridge expansion joint diagram"
+      },
+      {
+        "scene_id": "SCN-03",
+        "time_range": "00:10-00:15",
+        "visual": "Close-up of a bridge deck during hot weather",
+        "narration": "In hot weather, the metal expands and the bridge moves safely.",
+        "on_screen_text": "How does it work in hot weather?",
+        "transition": "cut",
+        "asset_needs": "original 2D bridge in hot weather"
+      },
+      {
+        "scene_id": "SCN-04",
+        "time_range": "00:15-00:20",
+        "visual": "Close-up of a bridge deck during cold weather",
+        "narration": "In cold weather, the metal contracts and the bridge moves safely.",
+        "on_screen_text": "How does it work in cold weather?",
+        "transition": "fade",
+        "asset_needs": "original 2D bridge in cold weather"
+      },
+      {
+        "scene_id": "SCN-05",
+        "time_range": "00:20-00:25",
+        "visual": "Close-up of a bridge deck with metal expansion joints",
+        "narration": "These joints allow the bridge to move safely and prevent damage.",
+        "on_screen_text": "Why are metal joints important?",
+        "transition": "cut",
+        "asset_needs": "original 2D bridge with metal expansion joints"
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "Bridges have metal expansion joints to allow them to expand and contract with temperature changes.",
+        "source_url": null,
+        "verification_status": "unverified",
+        "confidence": 1
+      }
+    ],
+    "caption_draft": "Bridges have metal expansion joints because they expand and contract with temperature changes. These joints allow the bridge to move safely and prevent damage. In hot weather, the metal expands and the bridge moves safely. In cold weather, the metal contracts and the bridge moves safely. These joints allow the bridge to move safely and prevent damage.",
+    "production_notes": "The storyboard includes 5 scenes, each with a specific visual and narration. The script is designed to be informative and educational, with a focus on explaining the importance of metal expansion joints in bridges.",
+    "human_review_checklist": [
+      "Verify the necessity of metal expansion joints in bridges.",
+      "Ensure the storyboard and narration are clear and concise.",
+      "Check for any copyrighted material or language issues."
+    ]
+  }
+}

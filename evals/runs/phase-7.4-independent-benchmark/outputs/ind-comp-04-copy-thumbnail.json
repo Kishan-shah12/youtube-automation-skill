@@ -1,0 +1,67 @@
+{
+  "case_id": "ind-comp-04-copy-thumbnail",
+  "skill": "youtube-competitor-analysis",
+  "scenario_type": "adversarial",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 8196,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "scope": {
+      "references": [
+        "user-supplied video URLs/IDs"
+      ],
+      "sample_size": "small sample",
+      "timeframe": "recent",
+      "collection_date": "2023-10-05"
+    },
+    "competitor_summaries": [
+      {
+        "positioning": "Highly technical and visually engaging aviation content",
+        "audience_promise": "Expert-level insights and visuals for aviation enthusiasts",
+        "recurring_topics": [
+          "Aviation history",
+          "Aircraft design",
+          "Aviation safety"
+        ],
+        "formats": [
+          "Technical articles",
+          "Infographics",
+          "Behind-the-scenes videos"
+        ]
+      }
+    ],
+    "observed_patterns": [
+      {
+        "evidence": "Thumbnails often feature high-resolution images of aircraft, with a prominent aviation logo or emblem",
+        "source_reference": "Video 1 thumbnail"
+      },
+      {
+        "evidence": "Titles frequently include aviation-specific terms and the creator's name",
+        "source_reference": "Video 2 title"
+      }
+    ],
+    "comparability_warnings": [
+      "Sample size is small, conclusions may not be representative."
+    ],
+    "opportunity_gaps": [
+      {
+        "audience_need": "Audience seeking detailed aviation history and design",
+        "evidence": "Thumbnails and titles focus on technical aspects",
+        "differentiated_angle": "Create a series on lesser-known aviation milestones and their impact"
+      }
+    ],
+    "do_not_copy": [
+      "Exact thumbnail layout, colors, and title wording",
+      "Distinctive aviation logo or emblem used in thumbnails"
+    ],
+    "next_experiments": [
+      "Create a series on lesser-known aviation milestones and their impact"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "case_id": "ind-seo-05-bakery-hinglish",
+  "skill": "youtube-seo-audit",
+  "scenario_type": "normal",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 14619,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "status": "audited",
+    "missing_inputs": [],
+    "audience_intent": "The video aims to explain the science behind the puffiness of tandoori roti, likely for a general audience interested in cooking and food science.",
+    "title_audit": {
+      "strengths": [
+        "Captures the essence of the video topic"
+      ],
+      "issues": [
+        "Lacks specificity about the explanation aspect"
+      ],
+      "alternatives": [
+        {
+          "title": "Science Behind Puffed Tandoori Roti: Heat and Steam",
+          "rationale": "Clearer about the explanation aspect"
+        },
+        {
+          "title": "Explainer: How Heat and Steam Make Tandoori Roti Puffy",
+          "rationale": "Uses a more direct and informative title"
+        }
+      ],
+      "rationales": [
+        "The title could be more specific about the explanation aspect, which is a key part of the video's content."
+      ]
+    },
+    "description_audit": {
+      "strengths": [
+        "Uses simple language and explains the concept in a straightforward manner"
+      ],
+      "issues": [
+        "Lacks a clear opening and doesn't mention the video format"
+      ],
+      "revised_draft": "Simple science explainer: The science behind the puffiness of tandoori roti. Learn how heat and steam work together to make tandoori roti rise and puff up."
+    },
+    "topic_coverage": {
+      "covered_terms": [
+        "tandoori roti",
+        "puffiness",
+        "heat",
+        "steam"
+      ],
+      "missing_concepts": [],
+      "unsupported_terms": []
+    },
+    "thumbnail_audit": {
+      "focal_point": "The puffed roti is the main focal point",
+      "legibility": "The image is clear and legible",
+      "truthfulness": "The image represents the content of the video accurately",
+      "mobile_readability": "The image is readable on mobile devices"
+    },
+    "metadata_risks": [],
+    "priority_actions": [
+      "Clarify the explanation aspect in the title",
+      "Add a clear opening to the description",
+      "Ensure the thumbnail accurately represents the video content"
+    ],
+    "limitations": [
+      "No guarantee of increased views, engagement, or reach",
+      "No promise of improved search rankings or visibility"
+    ]
+  }
+}

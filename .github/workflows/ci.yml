@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -14,15 +17,17 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Set up Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
         with:
           node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: packages/mcp-server/package-lock.json
 
-      - name: Validate canonical skills
-        run: npm test
+      - name: Install isolated MCP server dependencies
+        run: npm ci --prefix packages/mcp-server
 
-      - name: Validate JSON and internal Markdown links
-        run: node scripts/validate-docs.mjs
+      - name: Run full CreatorOS validation suite (71 tests + links + security)
+        run: node scripts/validate-all.mjs

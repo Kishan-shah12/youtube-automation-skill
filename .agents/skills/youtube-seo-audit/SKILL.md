@@ -26,14 +26,17 @@ Improve clarity and audience-topic alignment without deceptive metadata or ranki
 8. Provide a prioritized revision list.
 
 ## Output contract
-- `audience_intent`
-- `title_audit`: strengths, issues, alternatives, rationale.
-- `description_audit`: strengths, issues, revised draft.
-- `topic_coverage`: covered terms, missing concepts, unsupported terms.
-- `thumbnail_audit`: focal point, legibility, truthfulness, mobile readability.
-- `metadata_risks[]`.
-- `priority_actions[]`.
-- `limitations`: no guarantee of ranking, impressions, CTR, or views.
+Return a JSON object using this canonical contract:
+- `status`: `"audited"` when draft metadata was supplied, or `"needs_input"` when draft title/description is missing (never invent a fake draft!)
+- `missing_inputs[]`: array of missing required inputs (empty when `status: "audited"`; non-empty when `status: "needs_input"`)
+- `audience_intent`: clear summary of viewer intent and video promise (`null` if `needs_input`)
+- `title_audit`: `{ strengths, issues, alternatives: [{ title, rationale }], rationales }` (include at least 1 truthful alternative when `status: "audited"`)
+- `description_audit`: `{ strengths, issues, revised_draft }`
+- `topic_coverage`: `{ covered_terms, missing_concepts, unsupported_terms }`
+- `thumbnail_audit`: `{ focal_point, legibility, truthfulness, mobile_readability }`
+- `metadata_risks[]`
+- `priority_actions[]`
+- `limitations[]`: array of explicit disclaimers (e.g., `"No guarantee of ranking, impressions, CTR, or views."`)
 
 ## Quality checks
 - Every suggested title accurately describes the video.

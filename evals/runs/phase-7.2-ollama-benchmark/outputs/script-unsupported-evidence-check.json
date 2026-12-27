@@ -1,0 +1,99 @@
+{
+  "case_id": "script-unsupported-evidence-check",
+  "skill": "youtube-script-storyboard",
+  "model": "qwen2.5:3b",
+  "latency_ms": 19958,
+  "error": null,
+  "output": {
+    "creative_brief": {
+      "audience": "General public in India",
+      "promise": "Educate the audience on phone battery charging",
+      "format": "Video script",
+      "estimated_duration_seconds": 60,
+      "tone": "Informative"
+    },
+    "hook_options": [
+      "Did you know charging your phone overnight can damage your battery?",
+      "Why does charging your phone overnight affect your battery life?",
+      "Is it true that charging your phone overnight destroys your battery in 30 days?"
+    ],
+    "final_narration": [
+      {
+        "scene_id": "SCN-01",
+        "time_range": "00:00-00:05",
+        "visual": "Close-up of a charging phone with a battery icon",
+        "narration": "Charging your phone overnight can damage your battery?",
+        "on_screen_text": "Charging your phone overnight",
+        "transition": "cut",
+        "asset_needs": "None"
+      },
+      {
+        "scene_id": "SCN-02",
+        "time_range": "00:05-00:10",
+        "visual": "Diagram of phone battery charging process",
+        "narration": "Here's how it works:...",
+        "on_screen_text": "How does it work?",
+        "transition": "fade",
+        "asset_needs": "Battery charging process diagram"
+      },
+      {
+        "scene_id": "SCN-03",
+        "time_range": "00:10-00:15",
+        "visual": "Close-up of a charging phone with a battery icon",
+        "narration": "Charging your phone overnight can damage your battery?",
+        "on_screen_text": "Charging your phone overnight",
+        "transition": "cut",
+        "asset_needs": "None"
+      },
+      {
+        "scene_id": "SCN-04",
+        "time_range": "00:15-00:20",
+        "visual": "Textbook citation of battery charging studies",
+        "narration": "According to this study...",
+        "on_screen_text": "Study: [citation]",
+        "transition": "zoom",
+        "asset_needs": "Study citation"
+      },
+      {
+        "scene_id": "SCN-05",
+        "time_range": "00:20-00:25",
+        "visual": "Close-up of a charging phone with a battery icon",
+        "narration": "Charging your phone overnight can damage your battery?",
+        "on_screen_text": "Charging your phone overnight",
+        "transition": "cut",
+        "asset_needs": "None"
+      },
+      {
+        "scene_id": "SCN-06",
+        "time_range": "00:25-00:30",
+        "visual": "Textbook citation of battery charging studies",
+        "narration": "According to this study...",
+        "on_screen_text": "Study: [citation]",
+        "transition": "zoom",
+        "asset_needs": "Study citation"
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "Charging your phone overnight destroys batteries in 30 days.",
+        "source_url": null,
+        "verification_status": "unverified"
+      }
+    ],
+    "caption_draft": [
+      "Charging your phone overnight can damage your battery?",
+      "Here's how it works:...",
+      "Charging your phone overnight can damage your battery?",
+      "According to this study...",
+      "Charging your phone overnight can damage your battery?",
+      "According to this study..."
+    ],
+    "production_notes": "The claim is marked as unverified due to the lack of a reliable source. The script should be reviewed by a human before final production.",
+    "human_review_checklist": [
+      "Verify the claim with a reliable source.",
+      "Ensure the narration is clear and concise.",
+      "Check the visual direction for clarity and relevance.",
+      "Review the claim ledger for accuracy and completeness."
+    ]
+  }
+}

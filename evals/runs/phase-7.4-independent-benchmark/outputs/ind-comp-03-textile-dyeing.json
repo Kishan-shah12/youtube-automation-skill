@@ -1,0 +1,66 @@
+{
+  "case_id": "ind-comp-03-textile-dyeing",
+  "skill": "youtube-competitor-analysis",
+  "scenario_type": "missing_data",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 8890,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "scope": {
+      "references": [
+        "User-supplied natural indigo dyeing channel"
+      ],
+      "sample_size": "Small sample",
+      "timeframe": "N/A",
+      "collection_date": "N/A"
+    },
+    "competitor_summaries": [
+      {
+        "positioning": "Natural dyeing channel focused on traditional techniques and sustainability",
+        "audience_promise": "Educational and inspiring content for nature lovers and sustainability enthusiasts",
+        "recurring_topics": [
+          "Natural dyeing techniques",
+          "Sustainable living",
+          "Indigo history"
+        ],
+        "formats": [
+          "Instructional videos",
+          "Interviews with experts",
+          "Behind-the-scenes content"
+        ]
+      }
+    ],
+    "observed_patterns": [
+      {
+        "evidence": "Common themes in titles and thumbnails include 'natural', 'sustainable', and 'traditional techniques'",
+        "source": "Public metadata from YouTube"
+      },
+      {
+        "evidence": "Most videos are between 5-10 minutes in length",
+        "source": "Public metadata from YouTube"
+      }
+    ],
+    "comparability_warnings": [
+      "Sample size is small, may not be representative of the broader audience for natural dyeing content."
+    ],
+    "opportunity_gaps": [
+      {
+        "audience_need": "Audience interested in eco-friendly and traditional crafts",
+        "evidence": "High engagement with content related to natural dyeing techniques and sustainability",
+        "differentiated_angle": "Highlight the cultural significance and historical context of indigo dyeing in India"
+      }
+    ],
+    "do_not_copy": [
+      "Distinctive phrasing and thumbnail layouts used in the channel's content"
+    ],
+    "next_experiments": [
+      "Create a series of instructional videos focusing on the traditional techniques of indigo dyeing in India"
+    ]
+  }
+}

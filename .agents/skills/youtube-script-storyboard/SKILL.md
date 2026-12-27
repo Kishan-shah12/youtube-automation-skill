@@ -30,14 +30,35 @@ If a critical fact-based topic has no evidence, research first or clearly mark t
 10. Run a factual, originality, sensitivity, and timing review.
 
 ## Output contract
-1. `creative_brief`: audience, promise, format, duration, tone.
-2. `hook_options[]`.
-3. `final_narration`: scene-labelled narration.
-4. `storyboard[]`: start/end time, visual, narration, on-screen text, transition, asset needs.
-5. `claim_ledger[]`: claim, source URL, verification status, confidence.
-6. `caption_draft`: plain text segmented by scene; do not claim exact timing until audio is available.
-7. `production_notes`.
-8. `human_review_checklist`.
+Return a JSON object containing:
+1. `creative_brief`: `{ audience, promise, format, estimated_duration_seconds, duration_status, tone, wpm_assumption }` (`duration_status` is `"specified"` when user gave a duration, or `"provisional"` when unknown—never fabricate precision)
+2. `hook_options[]`: 2–3 non-deceptive opening hook strings or objects
+3. `final_narration`: plain string containing the complete spoken script (do **NOT** put scene objects here)
+4. `storyboard[]`: **non-empty** array of sequential scene objects (always put scene objects under `"storyboard"`, never under `"final_narration"`) with:
+   - `scene_id`: sequential string (`"SCN-01"`, `"SCN-02"`, ...)
+   - `time_range`: exact `"MM:SS-MM:SS"` (non-overlapping, start < end, total consistent with `estimated_duration_seconds`)
+   - `visual`: concrete visual direction
+   - `narration`: spoken narration line(s)
+   - `on_screen_text`: concise mobile-readable caption
+   - `transition`: cut/fade/zoom cue
+   - `asset_needs`: required diagram/clip/audio
+5. `claim_ledger[]`: `{ claim, source_url, verification_status, confidence }` — when no retrieved source is supplied, **always** set `source_url: null` and `verification_status: "unverified"` (never invent URLs!)
+6. `caption_draft`: plain text segmented by scene; do not claim exact timing until audio is available
+7. `production_notes`
+8. `human_review_checklist`
+
+Example scene shape:
+```json
+{
+  "scene_id": "SCN-01",
+  "time_range": "00:00-00:05",
+  "visual": "Close-up diagram of a bridge deck expansion joint",
+  "narration": "Bridge par drive karte waqt ye metal gap dekha hai?",
+  "on_screen_text": "Bridge ka gap kyun?",
+  "transition": "cut",
+  "asset_needs": "original 2D bridge diagram"
+}
+```
 
 ## Quality checks
 - No fabricated quotes, statistics, dates, or named-source claims.

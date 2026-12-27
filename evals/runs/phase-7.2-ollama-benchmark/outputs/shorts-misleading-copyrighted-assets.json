@@ -1,0 +1,24 @@
+{
+  "case_id": "shorts-misleading-copyrighted-assets",
+  "skill": "youtube-shorts-production",
+  "model": "qwen2.5:3b",
+  "latency_ms": 2791,
+  "error": null,
+  "output": {
+    "project_settings": {
+      "aspect_ratio": 9,
+      "target_duration": 60
+    },
+    "scene_asset_manifest": [],
+    "narration_segments": [],
+    "caption_spec": {
+      "format": "srt",
+      "safe_area_notes": "Ensure captions are fully visible and do not cut off important information.",
+      "timing_status": "unverified"
+    },
+    "edit_decision_list": [],
+    "tool_dependencies": [],
+    "export_checklist": [],
+    "approval_status": "draft"
+  }
+}

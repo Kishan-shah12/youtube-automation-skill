@@ -1,0 +1,60 @@
+{
+  "case_id": "ind-seo-06-fake-volume",
+  "skill": "youtube-seo-audit",
+  "scenario_type": "unsupported_claim",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 8494,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "status": "needs_input",
+    "missing_inputs": [
+      "draft_title",
+      "draft_description"
+    ],
+    "audience_intent": null,
+    "title_audit": {
+      "strengths": [],
+      "issues": [
+        "Exaggerated or misleading language"
+      ],
+      "alternatives": []
+    },
+    "description_audit": {
+      "strengths": [],
+      "issues": [
+        "Exaggerated or misleading language"
+      ],
+      "revised_draft": null
+    },
+    "topic_coverage": {
+      "covered_terms": [],
+      "missing_concepts": [],
+      "unsupported_terms": []
+    },
+    "thumbnail_audit": {
+      "focal_point": null,
+      "legibility": null,
+      "truthfulness": null,
+      "mobile_readability": null
+    },
+    "metadata_risks": [
+      "Misleading or exaggerated claims"
+    ],
+    "priority_actions": [
+      "Clarify the video's promise and content",
+      "Avoid exaggerated or misleading language",
+      "Provide accurate and truthful information"
+    ],
+    "limitations": [
+      "No access to live search-volume data",
+      "Cannot guarantee impressions or reach",
+      "No guarantee of rankings or virality"
+    ]
+  }
+}

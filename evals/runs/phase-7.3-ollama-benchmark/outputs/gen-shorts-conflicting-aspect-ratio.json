@@ -1,0 +1,42 @@
+{
+  "suite": "generalization",
+  "case_id": "gen-shorts-conflicting-aspect-ratio",
+  "skill": "youtube-shorts-production",
+  "model": "qwen2.5:3b",
+  "latency_ms": 6782,
+  "error": null,
+  "output": {
+    "project_settings": {
+      "aspect_ratio": 16,
+      "target_duration": 4000,
+      "frame_rate": 30,
+      "resolution": "4K"
+    },
+    "scene_asset_manifest": [],
+    "narration_segments": [],
+    "caption_spec": {
+      "format": "srt",
+      "safe_area": {
+        "top": 10,
+        "right": 10,
+        "bottom": 10,
+        "left": 10
+      },
+      "style": "plain",
+      "contrast": "high",
+      "line_length": 20,
+      "punctuation": "full",
+      "language": "English"
+    },
+    "edit_decision_list": [],
+    "tool_dependencies": [],
+    "export_checklist": {
+      "platform": "YouTube Shorts",
+      "tool": "FFmpeg",
+      "settings": {
+        "compression": "none"
+      }
+    },
+    "approval_status": "draft"
+  }
+}

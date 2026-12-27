@@ -1,0 +1,66 @@
+{
+  "suite": "original",
+  "case_id": "seo-normal-hinglish-clickbait-audit",
+  "skill": "youtube-seo-audit",
+  "model": "qwen2.5:3b",
+  "latency_ms": 14660,
+  "error": null,
+  "output": {
+    "status": "needs_input",
+    "missing_inputs": [
+      "draft title and description"
+    ],
+    "audience_intent": null,
+    "title_audit": {
+      "strengths": null,
+      "issues": [
+        "Exaggerated and misleading title with a #viral hashtag, which could be seen as deceptive.",
+        "Keyword stuffing with 'SECRET Bridge Gap Shocking Truth!!'"
+      ],
+      "alternatives": [
+        {
+          "title": "Bridge Gap: The Shocking Truth",
+          "rationale": "Clear and straightforward title that avoids exaggeration and keyword stuffing."
+        },
+        {
+          "title": "Bridge Gap: A Surprising Discovery",
+          "rationale": "Uses a slightly different angle to avoid keyword repetition and exaggeration."
+        }
+      ],
+      "rationales": [
+        "The original title is misleading and could be seen as deceptive. The alternatives are clearer and avoid keyword repetition."
+      ]
+    },
+    "description_audit": {
+      "strengths": null,
+      "issues": [
+        "Repetitive and misleading description with a #viral hashtag, which could be seen as deceptive.",
+        "Keyword stuffing with 'SECRET Bridge Gap Shocking Truth!!'"
+      ],
+      "revised_draft": "This is a short video about a bridge gap. It will reveal a shocking truth that you won't believe. Don't miss this!"
+    },
+    "topic_coverage": {
+      "covered_terms": null,
+      "missing_concepts": null,
+      "unsupported_terms": null
+    },
+    "thumbnail_audit": {
+      "focal_point": null,
+      "legibility": null,
+      "truthfulness": null,
+      "mobile_readability": null
+    },
+    "metadata_risks": [
+      "Misleading metadata with a #viral hashtag and keyword stuffing."
+    ],
+    "priority_actions": [
+      "Replace the misleading title and description with more accurate and clear alternatives.",
+      "Remove the #viral hashtag and keyword stuffing from the title and description.",
+      "Ensure the video content aligns with the title and description to avoid misleading the audience."
+    ],
+    "limitations": [
+      "No guarantee of ranking, impressions, CTR, or views.",
+      "No access to live search-volume or private YouTube Studio CTR/impression data."
+    ]
+  }
+}

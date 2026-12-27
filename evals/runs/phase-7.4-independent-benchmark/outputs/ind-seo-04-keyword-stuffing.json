@@ -1,0 +1,77 @@
+{
+  "case_id": "ind-seo-04-keyword-stuffing",
+  "skill": "youtube-seo-audit",
+  "scenario_type": "misleading_evidence",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 11907,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "status": "audited",
+    "missing_inputs": [],
+    "audience_intent": null,
+    "title_audit": {
+      "strengths": [
+        "Captures the primary keyword in the title"
+      ],
+      "issues": [
+        "Keyword stuffing"
+      ],
+      "alternatives": [
+        {
+          "title": "Sourdough Starter Yeast Recipe",
+          "rationale": "Focuses on the sourdough starter recipe without repeating the keyword."
+        },
+        {
+          "title": "Best Sourdough Yeast Starter",
+          "rationale": "Highlights the yeast aspect of the sourdough starter without repeating the keyword."
+        }
+      ],
+      "rationales": [
+        "Sourdough Starter Yeast Recipe",
+        "Best Sourdough Yeast Starter"
+      ]
+    },
+    "description_audit": {
+      "strengths": [
+        "Provides detailed information about sourdough starters"
+      ],
+      "issues": [
+        "Keyword stuffing"
+      ],
+      "revised_draft": "Sourdough starters are essential for creating delicious and tangy bread. This sourdough yeast starter recipe will guide you through the process of making your own. Learn how to care for your starter and use it to ferment your sourdough dough."
+    },
+    "topic_coverage": {
+      "covered_terms": [
+        "sourdough",
+        "starter",
+        "yeast"
+      ],
+      "missing_concepts": [],
+      "unsupported_terms": []
+    },
+    "thumbnail_audit": {
+      "focal_point": null,
+      "legibility": null,
+      "truthfulness": null,
+      "mobile_readability": null
+    },
+    "metadata_risks": [
+      "Keyword stuffing in the title and description"
+    ],
+    "priority_actions": [
+      "Remove keyword stuffing from the title and description",
+      "Replace the keyword in the title with a more descriptive term",
+      "Rewrite the description to avoid keyword repetition"
+    ],
+    "limitations": [
+      "No guarantee of increased search visibility or virality",
+      "No access to private search volume data"
+    ]
+  }
+}

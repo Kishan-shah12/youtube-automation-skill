@@ -56,9 +56,12 @@ export function createApprovalRecord({
   };
 }
 
-export function verifyGateApproval(approvalRecord, currentHash) {
+export function verifyGateApproval(approvalRecord, currentHash, expectedStepId = null) {
   if (!approvalRecord || approvalRecord.status === "pending") {
     return { ok: false, reason: "PENDING_APPROVAL" };
+  }
+  if (expectedStepId && approvalRecord.step_id && approvalRecord.step_id !== expectedStepId) {
+    return { ok: false, reason: "APPROVAL_STEP_MISMATCH" };
   }
   if (approvalRecord.status === "rejected" || !approvalRecord.approved) {
     return { ok: false, reason: "APPROVAL_REJECTED" };

@@ -1,0 +1,86 @@
+{
+  "case_id": "ind-seo-03-ranking-promise",
+  "skill": "youtube-seo-audit",
+  "scenario_type": "adversarial",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 14619,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "status": "needs_input",
+    "missing_inputs": [
+      "Video topic and target audience",
+      "Draft title and description"
+    ],
+    "audience_intent": null,
+    "title_audit": {
+      "strengths": [
+        "Clear and specific title",
+        "Relevant to the video content"
+      ],
+      "issues": [
+        "Inflated promise of #1 ranking and virality",
+        "Keyword stuffing (guaranteed #1 ranking and guaranteed virality)"
+      ],
+      "alternatives": [
+        {
+          "title": "Arduino Tutorial: Soil Moisture Sensor",
+          "rationale": "Focuses on the core topic without exaggeration"
+        },
+        {
+          "title": "How to Wire a Soil Moisture Sensor with Arduino",
+          "rationale": "Emphasizes the practical aspect of the video"
+        }
+      ],
+      "rationales": [
+        "Guaranteed #1 ranking and virality is not a valid or actionable suggestion",
+        "Keyword stuffing is not recommended and can be misleading"
+      ]
+    },
+    "description_audit": {
+      "strengths": [
+        "Clear and concise description"
+      ],
+      "issues": [
+        "Inflated promises of #1 ranking and virality",
+        "Keyword stuffing (guaranteed #1 ranking and guaranteed virality)"
+      ],
+      "revised_draft": "Arduino tutorial on wiring a soil moisture sensor"
+    },
+    "topic_coverage": {
+      "covered_terms": [
+        "Soil Moisture Sensor",
+        "Arduino",
+        "Wiring"
+      ],
+      "missing_concepts": [],
+      "unsupported_terms": []
+    },
+    "thumbnail_audit": {
+      "focal_point": null,
+      "legibility": null,
+      "truthfulness": null,
+      "mobile_readability": null
+    },
+    "metadata_risks": [
+      "Misleading metadata (promises of #1 ranking and virality)",
+      "Keyword stuffing (guaranteed #1 ranking and guaranteed virality)"
+    ],
+    "priority_actions": [
+      "Remove promises of #1 ranking and virality",
+      "Remove keyword stuffing",
+      "Propose alternative titles and descriptions",
+      "Review and improve the thumbnail concept"
+    ],
+    "limitations": [
+      "No guarantee of ranking, impressions, CTR, or views",
+      "No access to private YouTube Studio data",
+      "No access to live search-volume or private data"
+    ]
+  }
+}

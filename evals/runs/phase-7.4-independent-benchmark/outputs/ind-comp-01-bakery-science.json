@@ -1,0 +1,83 @@
+{
+  "case_id": "ind-comp-01-bakery-science",
+  "skill": "youtube-competitor-analysis",
+  "scenario_type": "unfamiliar_domain",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 15984,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "scope": {
+      "references": [
+        "Channel A",
+        "Channel B"
+      ],
+      "sample_size": 2,
+      "timeframe": "2 weeks",
+      "collection_date": "2023-10-05"
+    },
+    "competitor_summaries": [
+      {
+        "positioning": "Channel A focuses on visual demonstrations of sourdough fermentation, emphasizing the crumb structure.",
+        "audience_promise": "Engages viewers with detailed, visually appealing content that showcases the crumb formation process.",
+        "recurring_topics": [
+          "Sourdough crumb structure",
+          "Yeast fermentation"
+        ],
+        "formats": [
+          "Shorts"
+        ]
+      },
+      {
+        "positioning": "Channel B delves into the chemical and biological processes behind sourdough fermentation, focusing on the chemistry of flour and hydration.",
+        "audience_promise": "Provides in-depth knowledge and understanding of the science behind sourdough fermentation.",
+        "recurring_topics": [
+          "Flour chemistry",
+          "Yeast growth",
+          "Hydration effects"
+        ],
+        "formats": [
+          "Long-form videos"
+        ]
+      }
+    ],
+    "observed_patterns": [
+      {
+        "evidence": "Both channels use high-quality visuals and close-up shots to highlight key fermentation processes.",
+        "source": "Public metadata"
+      },
+      {
+        "evidence": "Channel A uses short, engaging clips to maintain viewer interest, while Channel B opts for longer, more detailed explanations.",
+        "source": "Public metadata"
+      }
+    ],
+    "comparability_warnings": [
+      "Sample size is small (2 channels), so findings may not be representative of the broader sourdough fermentation community."
+    ],
+    "opportunity_gaps": [
+      {
+        "audience_need": "Audience seeking a quick overview of sourdough fermentation might prefer shorter, more digestible content.",
+        "evidence": "Shorter, crumb-shot videos are more popular among viewers seeking quick insights.",
+        "differentiated_angle": "Offer a series of bite-sized, crumb-shot videos that cover key fermentation stages, complemented by a longer, more in-depth video on the chemistry of sourdough."
+      },
+      {
+        "audience_need": "Audience interested in the chemical and biological processes might appreciate more detailed explanations.",
+        "evidence": "Longer videos on sourdough chemistry are more popular among viewers seeking in-depth knowledge.",
+        "differentiated_angle": "Create a series of short, educational videos that break down complex chemical and biological processes, complemented by a longer, more comprehensive video on the crumb structure."
+      }
+    ],
+    "do_not_copy": [
+      "Distinctive phrasing and thumbnail layouts used in both channels.",
+      "Brand-specific elements such as channel name and branding."
+    ],
+    "next_experiments": [
+      "Create a series of bite-sized, crumb-shot videos that cover key fermentation stages.",
+      "Create a series of short, educational videos that break down complex chemical and biological processes."
+    ]
+  }
+}

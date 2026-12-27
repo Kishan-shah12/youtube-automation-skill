@@ -1,0 +1,68 @@
+{
+  "case_id": "ind-comp-06-archive-preservation",
+  "skill": "youtube-competitor-analysis",
+  "scenario_type": "normal",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 10854,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "scope": {
+      "references": [
+        "library_archiving_channel_1",
+        "library_archiving_channel_2"
+      ],
+      "sample_size": 40,
+      "timeframe": "2023-01-01 to 2023-12-31",
+      "collection_date": "2023-12-31"
+    },
+    "competitor_summaries": [
+      {
+        "positioning": "Both channels focus on archiving and preserving library content for public access.",
+        "audience_promise": "They aim to provide a comprehensive archive of library materials for researchers and enthusiasts.",
+        "recurring_topics": [
+          "digital preservation",
+          "library history",
+          "archival techniques"
+        ],
+        "formats": [
+          "Shorts videos",
+          "Infographics",
+          "Interviews with archivists"
+        ]
+      }
+    ],
+    "observed_patterns": [
+      {
+        "evidence": "Both channels use a consistent format of short videos and infographics to present archival techniques and library history.",
+        "source_reference": "library_archiving_channel_1 Shorts video 1"
+      },
+      {
+        "evidence": "The channels occasionally feature interviews with archivists to provide expert insights.",
+        "source_reference": "library_archiving_channel_2 Infographic 3"
+      }
+    ],
+    "comparability_warnings": [
+      "The sample size is small, and the results may not be representative of the broader library archiving community."
+    ],
+    "opportunity_gaps": [
+      {
+        "audience_need": "There is a need for more detailed and in-depth content on specific archival methods and technologies.",
+        "evidence": "Both channels focus on general archival techniques and history, but do not cover specific technologies or methods.",
+        "differentiated_angle": "Develop a series of Shorts on specific archival technologies, such as digital watermarking or metadata standards."
+      }
+    ],
+    "do_not_copy": [
+      "Distinctive phrasing and branding used in the titles and thumbnails of the Shorts videos.",
+      "Specific archival techniques and technologies mentioned in the interviews with archivists."
+    ],
+    "next_experiments": [
+      "Create a series of Shorts focusing on specific archival technologies and methods."
+    ]
+  }
+}

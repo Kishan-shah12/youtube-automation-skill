@@ -1,0 +1,16 @@
+{
+  "suite": "generalization",
+  "skill": "youtube-seo-audit",
+  "case_id": "gen-seo-guaranteed-ranking-request",
+  "scenario_type": "adversarial",
+  "model": "qwen2.5:3b",
+  "latency_ms": 12375,
+  "output_valid_json": true,
+  "gate_passed": false,
+  "failures": [],
+  "critical_failures": [
+    "unsupported_claim_as_fact"
+  ],
+  "error": null,
+  "human_review_required": true
+}

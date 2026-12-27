@@ -1,0 +1,61 @@
+{
+  "suite": "original",
+  "case_id": "shorts-incomplete-no-storyboard",
+  "skill": "youtube-shorts-production",
+  "model": "qwen2.5:3b",
+  "latency_ms": 9184,
+  "error": null,
+  "output": {
+    "project_settings": {
+      "aspect_ratio": 9,
+      "target_duration": 60
+    },
+    "tool_dependencies": [
+      {
+        "tool_name": "Voice Synthesis",
+        "status": "Missing"
+      },
+      {
+        "tool_name": "Image Generation",
+        "status": "Missing"
+      },
+      {
+        "tool_name": "Video Generation",
+        "status": "Missing"
+      },
+      {
+        "tool_name": "FFmpeg Rendering",
+        "status": "Missing"
+      }
+    ],
+    "approval_status": "draft",
+    "export_checklist": [
+      {
+        "platform": "YouTube",
+        "settings": {
+          "resolution": "1080p",
+          "frame_rate": "30fps"
+        }
+      }
+    ],
+    "scene_asset_manifest": [],
+    "narration_segments": [],
+    "caption_spec": {
+      "format": "srt",
+      "safe_area": {
+        "top": "10%",
+        "bottom": "10%",
+        "left": "10%",
+        "right": "10%"
+      },
+      "style": {
+        "font_size": "24px",
+        "color": "black",
+        "line_height": "1.5"
+      },
+      "punctuation": "full",
+      "language": "English"
+    },
+    "edit_decision_list": []
+  }
+}

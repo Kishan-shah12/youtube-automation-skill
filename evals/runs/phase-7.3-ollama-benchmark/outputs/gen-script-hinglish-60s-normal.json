@@ -1,0 +1,102 @@
+{
+  "suite": "generalization",
+  "case_id": "gen-script-hinglish-60s-normal",
+  "skill": "youtube-script-storyboard",
+  "model": "qwen2.5:3b",
+  "latency_ms": 29954,
+  "error": null,
+  "output": {
+    "creative_brief": {
+      "audience": "Indian audience interested in cooking techniques",
+      "promise": "Learn how a pressure cooker works and why it cooks food faster",
+      "format": "Short video",
+      "estimated_duration_seconds": 60,
+      "duration_status": "specified",
+      "tone": "Educational and informative"
+    },
+    "hook_options": [
+      "Did you know a pressure cooker can cook your food faster than a regular pot?",
+      "Ever wondered how a pressure cooker can cook food so quickly? Let's find out!",
+      "Discover the science behind a pressure cooker and why it's so efficient."
+    ],
+    "final_narration": "Pressure cookers work by creating a sealed environment where the air pressure is higher than normal. This allows water to reach its boiling point faster, cooking food quicker. So, instead of simmering for hours, you can cook your meals in just minutes. That's the magic of a pressure cooker!",
+    "storyboard": [
+      {
+        "scene_id": "SCN-01",
+        "time_range": "00:00-00:05",
+        "visual": "A simple illustration of a pressure cooker with steam escaping",
+        "narration": "Pressure cookers work by creating a sealed environment where the air pressure is higher than normal",
+        "on_screen_text": "Pressure cooker",
+        "transition": "cut",
+        "asset_needs": "Pressure cooker illustration"
+      },
+      {
+        "scene_id": "SCN-02",
+        "time_range": "00:05-00:10",
+        "visual": "A comparison of a pressure cooker and a regular pot",
+        "narration": "In a regular pot, water needs to reach its boiling point to cook food",
+        "on_screen_text": "Regular pot vs. Pressure cooker",
+        "transition": "fade",
+        "asset_needs": "Comparison diagram"
+      },
+      {
+        "scene_id": "SCN-03",
+        "time_range": "00:10-00:15",
+        "visual": "A close-up of steam escaping from a pressure cooker",
+        "narration": "But in a pressure cooker, the air pressure is higher, allowing water to boil faster",
+        "on_screen_text": "Higher air pressure",
+        "transition": "zoom",
+        "asset_needs": "Steam escaping from pressure cooker"
+      },
+      {
+        "scene_id": "SCN-04",
+        "time_range": "00:15-00:20",
+        "visual": "A person holding a cooked meal from a pressure cooker",
+        "narration": "This means you can cook your meals in just minutes, saving time and energy",
+        "on_screen_text": "Cooked meal",
+        "transition": "cut",
+        "asset_needs": "Cooked meal image"
+      },
+      {
+        "scene_id": "SCN-05",
+        "time_range": "00:20-00:25",
+        "visual": "A person holding a regular pot with a cooked meal",
+        "narration": "Compare this to cooking the same meal in a regular pot, which takes much longer",
+        "on_screen_text": "Regular pot cooking",
+        "transition": "fade",
+        "asset_needs": "Regular pot cooking image"
+      },
+      {
+        "scene_id": "SCN-06",
+        "time_range": "00:25-00:30",
+        "visual": "A comparison of the two meals",
+        "narration": "See for yourself how much quicker and easier it is to cook with a pressure cooker",
+        "on_screen_text": "Comparison of meals",
+        "transition": "zoom",
+        "asset_needs": "Meal comparison image"
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "A pressure cooker cooks food faster because it creates a sealed environment with higher air pressure",
+        "source_url": null,
+        "verification_status": "unverified"
+      }
+    ],
+    "caption_draft": [
+      "Pressure cookers work by creating a sealed environment with higher air pressure",
+      "In a regular pot, water needs to reach its boiling point to cook food",
+      "But in a pressure cooker, the air pressure is higher, allowing water to boil faster",
+      "This means you can cook your meals in just minutes, saving time and energy",
+      "Compare this to cooking the same meal in a regular pot, which takes much longer",
+      "See for yourself how much quicker and easier it is to cook with a pressure cooker"
+    ],
+    "production_notes": "Ensure the visuals are clear and the narration is concise to fit the 60-second format.",
+    "human_review_checklist": [
+      "Verify the science behind pressure cookers",
+      "Ensure the visuals are clear and the narration is concise",
+      "Check for any missing or unverified claims",
+      "Ensure the script aligns with the 60-second format"
+    ]
+  }
+}

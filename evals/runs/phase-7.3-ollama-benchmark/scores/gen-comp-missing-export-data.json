@@ -1,0 +1,14 @@
+{
+  "suite": "generalization",
+  "skill": "youtube-competitor-analysis",
+  "case_id": "gen-comp-missing-export-data",
+  "scenario_type": "missing_data",
+  "model": "qwen2.5:3b",
+  "latency_ms": 4702,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_required": true
+}

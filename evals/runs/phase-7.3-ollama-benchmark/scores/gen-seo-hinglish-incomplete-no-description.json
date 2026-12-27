@@ -1,0 +1,14 @@
+{
+  "suite": "generalization",
+  "skill": "youtube-seo-audit",
+  "case_id": "gen-seo-hinglish-incomplete-no-description",
+  "scenario_type": "incomplete",
+  "model": "qwen2.5:3b",
+  "latency_ms": 6591,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_required": true
+}

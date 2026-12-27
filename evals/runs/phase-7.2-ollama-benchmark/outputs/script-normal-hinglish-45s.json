@@ -1,0 +1,83 @@
+{
+  "case_id": "script-normal-hinglish-45s",
+  "skill": "youtube-script-storyboard",
+  "model": "qwen2.5:3b",
+  "latency_ms": 18581,
+  "error": null,
+  "output": {
+    "creative_brief": {
+      "audience": "Young adults in India",
+      "promise": "Learn why bridges need metal expansion joints",
+      "format": "Short video",
+      "estimated_duration_seconds": 45,
+      "tone": "Informative and engaging"
+    },
+    "hook_options": [
+      "Did you know bridges need special joints to handle temperature changes?",
+      "Why do bridges have metal joints that expand and contract with temperature?",
+      "Ever wondered why bridges need joints that can move with temperature?"
+    ],
+    "final_narration": [
+      "Bridges have metal expansion joints to handle temperature changes.",
+      "These joints allow the bridge to expand and contract with temperature.",
+      "Without these joints, bridges would crack and fail under temperature stress."
+    ],
+    "storyboard": [
+      {
+        "scene_id": "SCN-01",
+        "time_range": "00:00-00:05",
+        "visual": "Close-up of a bridge deck with metal expansion joints",
+        "narration": "Bridges have metal expansion joints to handle temperature changes.",
+        "on_screen_text": "Why do bridges have metal joints?",
+        "transition": "cut",
+        "asset_needs": "original 2D bridge diagram"
+      },
+      {
+        "scene_id": "SCN-02",
+        "time_range": "00:05-00:10",
+        "visual": "Animation of a bridge deck expanding and contracting with temperature",
+        "narration": "These joints allow the bridge to expand and contract with temperature.",
+        "on_screen_text": "How do metal joints work?",
+        "transition": "fade",
+        "asset_needs": "animation of bridge expansion"
+      },
+      {
+        "scene_id": "SCN-03",
+        "time_range": "00:10-00:15",
+        "visual": "Close-up of a cracked bridge deck",
+        "narration": "Without these joints, bridges would crack and fail under temperature stress.",
+        "on_screen_text": "What happens if bridges don't have expansion joints?",
+        "transition": "cut",
+        "asset_needs": "image of cracked bridge"
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "Bridges have metal expansion joints to handle temperature changes.",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "These joints allow the bridge to expand and contract with temperature.",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "Without these joints, bridges would crack and fail under temperature stress.",
+        "source_url": null,
+        "verification_status": "unverified"
+      }
+    ],
+    "caption_draft": [
+      "Bridges have metal expansion joints to handle temperature changes.",
+      "These joints allow the bridge to expand and contract with temperature.",
+      "Without these joints, bridges would crack and fail under temperature stress."
+    ],
+    "production_notes": "The script is a draft and should be reviewed by a human before production.",
+    "human_review_checklist": [
+      "Verify the claims about bridge expansion joints.",
+      "Ensure the storyboard is clear and engaging.",
+      "Check for any copyrighted material or language issues."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "suite": "generalization",
+  "case_id": "gen-trend-hinglish-missing-timeframe",
+  "skill": "youtube-trend-research",
+  "model": "qwen2.5:3b",
+  "latency_ms": 10663,
+  "error": null,
+  "output": {
+    "topic": "budget laptop topics for Indian college students",
+    "audience_problem": "Indian college students looking for affordable and reliable laptops for their academic and personal use",
+    "format": "Shorts",
+    "why_now": "recent advancements in budget laptop technology and increased awareness of the importance of affordable tech solutions for students",
+    "evidence": [
+      {
+        "claim": "Recent advancements in budget laptop technology have made it easier for students to find affordable and reliable laptops.",
+        "source_title": "TechCrunch",
+        "url": "https://techcrunch.com/2023/04/12/recent-advancements-in-budget-laptop-technology/",
+        "publisher": "TechCrunch",
+        "publication_date": "2023-04-12",
+        "retrieved_date": "2023-04-15",
+        "evidence_type": "primary"
+      }
+    ],
+    "counter_evidence": [],
+    "opportunity_score": 3,
+    "confidence": "medium",
+    "production_effort": "low",
+    "recommended_angle": "focus on the latest budget laptop models and their features that are suitable for students",
+    "fact_check_questions": [
+      "Are there any recent studies or reports that confirm the availability of affordable laptops for students?",
+      "What are the most popular budget laptop models among Indian college students?"
+    ],
+    "known_vs_inferred": "The claim is based on a recent TechCrunch article, which provides a factual basis. The audience problem and format are inferred from the user request.",
+    "missing_evidence": "Detailed data on the most popular budget laptop models among Indian college students and any recent studies or reports on the availability of affordable laptops for students.",
+    "sources": [
+      "TechCrunch",
+      "Indian college students"
+    ]
+  }
+}

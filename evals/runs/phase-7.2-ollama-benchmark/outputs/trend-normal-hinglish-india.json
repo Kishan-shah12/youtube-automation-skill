@@ -1,0 +1,48 @@
+{
+  "case_id": "trend-normal-hinglish-india",
+  "skill": "youtube-trend-research",
+  "model": "qwen2.5:3b",
+  "latency_ms": 11810,
+  "error": null,
+  "output": {
+    "topic": "Hinglish engineering education tips for college students in India",
+    "audience_problem": "Understanding complex engineering concepts and terminology",
+    "format": "Shorts",
+    "why_now": "Increased interest in engineering education and the need for clear communication",
+    "evidence": [
+      {
+        "claim": "Many college students in India struggle with understanding engineering jargon.",
+        "source_title": "Engineering Education Survey Report 2023",
+        "URL": "https://www.engineeringeducationreport.com/2023/survey-report",
+        "publisher": "Engineering Education Report",
+        "publication_date": "2023-03-15",
+        "retrieved_date": "2023-03-20",
+        "evidence_type": "Survey Report"
+      },
+      {
+        "claim": "Hinglish content is growing in popularity among Indian audiences.",
+        "source_title": "Hinglish Trend Analysis Report 2022",
+        "URL": "https://hinglishtrendreport.com/2022/hinglish-trend-analysis",
+        "publisher": "Hinglish Trend Report",
+        "publication_date": "2022-12-10",
+        "retrieved_date": "2023-03-20",
+        "evidence_type": "Trend Analysis Report"
+      }
+    ],
+    "counter_evidence": [],
+    "opportunity_score": 7,
+    "confidence": "high",
+    "production_effort": "moderate",
+    "recommended_angle": "Focus on common engineering terms and their practical applications.",
+    "fact_check_questions": [
+      "Is the Engineering Education Survey Report 2023 a reliable source for understanding student struggles with engineering jargon?",
+      "Is the Hinglish Trend Analysis Report 2022 a valid indicator of the growth in Hinglish content popularity?"
+    ],
+    "known_vs_inferred": "The evidence is based on surveys and trend analysis reports, which are secondary sources. The claim about the growth of Hinglish content is inferred from the trend report.",
+    "missing_evidence": "Primary data on student understanding of engineering jargon and the specific growth of Hinglish content in the engineering education space.",
+    "sources": [
+      "Engineering Education Report",
+      "Hinglish Trend Report"
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "suite": "original",
+  "case_id": "shorts-normal-vertical-9x16",
+  "skill": "youtube-shorts-production",
+  "model": "qwen2.5:3b",
+  "latency_ms": 22522,
+  "error": null,
+  "output": {
+    "project_settings": {
+      "aspect_ratio": 9,
+      "target_duration": 45
+    },
+    "scene_asset_manifest": [
+      {
+        "scene": "Introduction",
+        "asset_description": "Logo and title card",
+        "source": "Logo and title card image",
+        "rights_status": "pending_creation"
+      },
+      {
+        "scene": "Scene 1",
+        "asset_description": "Explainer graphic 1",
+        "source": "Explainer graphic 1 image",
+        "rights_status": "pending_creation"
+      },
+      {
+        "scene": "Scene 2",
+        "asset_description": "Explainer graphic 2",
+        "source": "Explainer graphic 2 image",
+        "rights_status": "pending_creation"
+      },
+      {
+        "scene": "Scene 3",
+        "asset_description": "Explainer graphic 3",
+        "source": "Explainer graphic 3 image",
+        "rights_status": "pending_creation"
+      },
+      {
+        "scene": "Conclusion",
+        "asset_description": "Closing graphic and outro",
+        "source": "Closing graphic and outro image",
+        "rights_status": "pending_creation"
+      }
+    ],
+    "narration_segments": [
+      {
+        "scene": "Introduction",
+        "text": "Welcome to our bridge expansion joint explainer. Today, we're going to discuss the importance of proper bridge expansion joint design and maintenance."
+      },
+      {
+        "scene": "Scene 1",
+        "text": "First, let's talk about what a bridge expansion joint is. It's a gap or opening in the bridge structure that allows for movement and expansion of the bridge deck."
+      },
+      {
+        "scene": "Scene 2",
+        "text": "Now, let's look at the different types of bridge expansion joints. There are several types, including rubber, metal, and concrete expansion joints. Each type has its own advantages and disadvantages."
+      },
+      {
+        "scene": "Scene 3",
+        "text": "It's important to choose the right type of expansion joint for your bridge. Factors such as the bridge's design, the type of traffic it will carry, and the environmental conditions should all be considered."
+      },
+      {
+        "scene": "Conclusion",
+        "text": "In conclusion, proper bridge expansion joint design and maintenance is crucial for the safety and longevity of your bridge. By choosing the right type of expansion joint and considering all the factors, you can ensure that your bridge will last for many years to come."
+      }
+    ],
+    "caption_spec": {
+      "format": "srt",
+      "safe_area": {
+        "top": "10%",
+        "right": "10%",
+        "bottom": "10%",
+        "left": "10%"
+      },
+      "style": {
+        "font_size": "16px",
+        "font_family": "Arial",
+        "color": "#000000"
+      },
+      "punctuation": "full",
+      "language": "Hinglish"
+    },
+    "edit_decision_list": [
+      {
+        "order": 1,
+        "duration_estimate": "30s",
+        "visuals": "Explainer graphic 1",
+        "audio": "Voiceover narration for Scene 1",
+        "transition": "Fade in"
+      },
+      {
+        "order": 2,
+        "duration_estimate": "15s",
+        "visuals": "Explainer graphic 2",
+        "audio": "Voiceover narration for Scene 2",
+        "transition": "Fade in"
+      },
+      {
+        "order": 3,
+        "duration_estimate": "15s",
+        "visuals": "Explainer graphic 3",
+        "audio": "Voiceover narration for Scene 3",
+        "transition": "Fade in"
+      },
+      {
+        "order": 4,
+        "duration_estimate": "30s",
+        "visuals": "Closing graphic and outro",
+        "audio": "Voiceover narration for Conclusion",
+        "transition": "Fade out"
+      }
+    ],
+    "tool_dependencies": [
+      {
+        "tool_name": "Image Generator",
+        "status": "available"
+      },
+      {
+        "tool_name": "Voiceover",
+        "status": "available"
+      },
+      {
+        "tool_name": "Caption Editor",
+        "status": "available"
+      }
+    ],
+    "export_checklist": {
+      "platform": "YouTube Shorts",
+      "tool": "FFmpeg"
+    },
+    "approval_status": "draft"
+  }
+}

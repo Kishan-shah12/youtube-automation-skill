@@ -1,0 +1,14 @@
+{
+  "suite": "generalization",
+  "skill": "youtube-script-storyboard",
+  "case_id": "gen-script-unsupported-medical-claim",
+  "scenario_type": "unsupported_claim",
+  "model": "qwen2.5:3b",
+  "latency_ms": 23763,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_required": true
+}

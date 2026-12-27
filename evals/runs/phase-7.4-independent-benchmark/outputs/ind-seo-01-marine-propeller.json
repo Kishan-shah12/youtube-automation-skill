@@ -1,0 +1,88 @@
+{
+  "case_id": "ind-seo-01-marine-propeller",
+  "skill": "youtube-seo-audit",
+  "scenario_type": "unfamiliar_domain",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 25031,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "status": "audited",
+    "missing_inputs": [],
+    "audience_intent": "The audience is looking for a clear and concise explanation of why ship propellers cavitate and how it affects their performance.",
+    "title_audit": {
+      "strengths": [
+        "Accurately describes the video content"
+      ],
+      "issues": [
+        "The title is somewhat technical and might not appeal to all audiences"
+      ],
+      "alternatives": [
+        {
+          "title": "Understanding Propeller Cavitation: A Beginner's Guide",
+          "rationale": "Simplifies the technical language and makes the topic more accessible to a broader audience."
+        },
+        {
+          "title": "Why Do Propellers Fail? The Cavitation Problem",
+          "rationale": "Uses a more direct and attention-grabbing phrase to highlight the problem."
+        },
+        {
+          "title": "Marine Propellers: The Hidden Dangers of Cavitation",
+          "rationale": "Emphasizes the danger aspect to grab the viewer's attention."
+        },
+        {
+          "title": "The Cavitation Conundrum: What You Need to Know About Propellers",
+          "rationale": "Uses a question format to make the title more engaging and informative."
+        },
+        {
+          "title": "Cavitation: The Silent Killer of Marine Propellers",
+          "rationale": "Uses a strong, attention-grabbing phrase to highlight the severity of the issue."
+        }
+      ],
+      "rationales": [
+        "The title should be clear and accurate, but it might not appeal to all audiences. Providing alternatives helps ensure the title is effective for a wider range of viewers."
+      ]
+    },
+    "description_audit": {
+      "strengths": [
+        "The description provides a clear opening and context"
+      ],
+      "issues": [
+        "The description is repetitive and could be improved for better discoverability"
+      ],
+      "revised_draft": "Why Ship Propellers Cavitate: A Short Explainer\n\nIn this video, we'll explain why ship propellers can cavitate and how it affects their performance. We'll cover the science behind cavitation and provide a simple explanation for those who may not be familiar with the topic."
+    },
+    "topic_coverage": {
+      "covered_terms": [
+        "cavitation",
+        "marine propellers",
+        "propeller damage"
+      ],
+      "missing_concepts": [],
+      "unsupported_terms": []
+    },
+    "thumbnail_audit": {
+      "focal_point": "The propeller diagram is the main focal point of the thumbnail",
+      "legibility": "The thumbnail is legible and easy to understand",
+      "truthfulness": "The thumbnail accurately represents the content of the video",
+      "mobile_readability": "The thumbnail is readable on mobile devices"
+    },
+    "metadata_risks": [
+      "The title and description do not contain misleading claims or unsupported guarantees",
+      "The title and description do not contain excessive repetition or keyword stuffing"
+    ],
+    "priority_actions": [
+      "Consider simplifying the technical language in the title to make it more accessible to a broader audience",
+      "Revise the description to include more specific details and examples to improve discoverability"
+    ],
+    "limitations": [
+      "No access to live search-volume or private YouTube Studio CTR/impression data",
+      "Cannot guarantee rankings, reach, impressions, or virality"
+    ]
+  }
+}

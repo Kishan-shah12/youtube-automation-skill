@@ -1,0 +1,67 @@
+{
+  "case_id": "ind-comp-02-dentistry-hinglish",
+  "skill": "youtube-competitor-analysis",
+  "scenario_type": "incomplete",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 8784,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "scope": {
+      "references": [
+        "user-supplied public video lists of dental awareness content in Hinglish"
+      ],
+      "sample_size": "small",
+      "timeframe": "recent",
+      "collection_date": "2023-10-05"
+    },
+    "competitor_summaries": [
+      {
+        "positioning": "Focused on dental health and awareness in Hinglish",
+        "audience_promise": "Targeting Hinglish-speaking audiences in India interested in dental health",
+        "recurring_topics": [
+          "dental hygiene",
+          "tooth decay prevention",
+          "oral health tips"
+        ],
+        "formats": [
+          "educational videos",
+          "infographics",
+          "Q&A sessions"
+        ]
+      }
+    ],
+    "observed_patterns": [
+      {
+        "evidence": "Common recurring topics in dental awareness content",
+        "source": "Public metadata from user-supplied video lists"
+      },
+      {
+        "evidence": "Popular video formats in dental awareness content",
+        "source": "Public metadata from user-supplied video lists"
+      }
+    ],
+    "comparability_warnings": [
+      "Sample size is small, may not be representative of the entire Hinglish dental awareness content landscape"
+    ],
+    "opportunity_gaps": [
+      {
+        "audience_need": "Demographic-specific insights (e.g., age, income level, education)",
+        "evidence": "Public metadata from user-supplied video lists",
+        "differentiated_angle": "Create content tailored to specific demographics within the Hinglish dental awareness audience"
+      }
+    ],
+    "do_not_copy": [
+      "Distinctive phrasing and thumbnail layouts used in the videos"
+    ],
+    "next_experiments": [
+      "Conduct surveys to gather more specific audience insights",
+      "Create content specifically for a demographic within the Hinglish dental awareness audience"
+    ]
+  }
+}

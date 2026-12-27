@@ -1,0 +1,14 @@
+{
+  "case_id": "ind-trend-03-conflicting-dates",
+  "skill": "youtube-trend-research",
+  "scenario_type": "conflicting_evidence",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 12504,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED"
+}

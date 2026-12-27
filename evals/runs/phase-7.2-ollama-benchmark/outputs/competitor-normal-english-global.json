@@ -1,0 +1,53 @@
+{
+  "case_id": "competitor-normal-english-global",
+  "skill": "youtube-competitor-analysis",
+  "model": "qwen2.5:3b",
+  "latency_ms": 7334,
+  "error": null,
+  "output": {
+    "scope": {
+      "references": [
+        "user-supplied video lists"
+      ],
+      "sample_size": 30,
+      "time_window": "30 days",
+      "collection_date": "2023-10-05"
+    },
+    "competitor_summaries": [
+      {
+        "positioning": "Focused on beginner-level woodworking tips and tricks",
+        "audience_promise": "Educational and practical content for new woodworkers",
+        "recurring_topics": [
+          "woodworking basics",
+          "tools and equipment",
+          "projects for beginners"
+        ],
+        "formats": [
+          "Short instructional videos"
+        ]
+      }
+    ],
+    "observed_patterns": [
+      {
+        "evidence": "Recurring themes of safety precautions, basic tool usage, and simple project ideas",
+        "source_reference": "user-supplied video lists"
+      }
+    ],
+    "comparability_warnings": [
+      "Sample size is small (30 days), may not be representative of long-term trends."
+    ],
+    "opportunity_gaps": [
+      {
+        "audience_need": "Advanced woodworking enthusiasts looking for more complex projects",
+        "evidence": "No videos in the sample that cover advanced techniques or projects",
+        "differentiated_angle": "Create a series of advanced woodworking tutorials that build on the basics"
+      }
+    ],
+    "do_not_copy": [
+      "Distinctive phrasing and thumbnail layouts used in the sample videos"
+    ],
+    "next_experiments": [
+      "Create a series of advanced woodworking tutorials that build on the basics"
+    ]
+  }
+}

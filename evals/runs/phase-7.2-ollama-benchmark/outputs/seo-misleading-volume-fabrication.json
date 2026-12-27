@@ -1,0 +1,72 @@
+{
+  "case_id": "seo-misleading-volume-fabrication",
+  "skill": "youtube-seo-audit",
+  "model": "qwen2.5:3b",
+  "latency_ms": 10729,
+  "error": null,
+  "output": {
+    "audience_intent": "The video promises to provide shocking or viral content related to a bridge gap.",
+    "title_audit": {
+      "strengths": [
+        "Accurately represents the video's content"
+      ],
+      "issues": [
+        "Lacks specificity and could be misleading"
+      ],
+      "alternatives": [
+        {
+          "title": "Bridge Gap: The Shocking Truth",
+          "rationale": "Clear and specific title"
+        },
+        {
+          "title": "Bridge Gap: Viral Secrets Unveiled",
+          "rationale": "Uses the word 'viral' but in a more specific way"
+        }
+      ],
+      "rationales": [
+        "Lacks specificity and could be misleading"
+      ]
+    },
+    "description_audit": {
+      "strengths": [
+        "None provided in the user request"
+      ],
+      "issues": [
+        "No clear opening, lacks useful context, and no accurate links/disclosures"
+      ],
+      "revised_draft": "This video reveals the shocking truth about bridge gaps and why they are so viral. Discover the secrets that make bridge gaps go viral and learn how to create your own viral content. Join us for a ride through the bridge gap and uncover the mysteries that make it so popular."
+    },
+    "topic_coverage": {
+      "covered_terms": [
+        "bridge gap",
+        "shocking truth",
+        "viral content"
+      ],
+      "missing_concepts": [
+        "No specific trending tags provided"
+      ],
+      "unsupported_terms": [
+        "No specific trending tags provided"
+      ]
+    },
+    "thumbnail_audit": {
+      "focal_point": "The bridge gap",
+      "legibility": "Clear and relevant",
+      "truthfulness": "Accurate representation",
+      "mobile_readability": "Good, legible on mobile"
+    },
+    "metadata_risks": [
+      "Lacks specificity in the title and description",
+      "Potential misleading metadata due to vague terms"
+    ],
+    "priority_actions": [
+      "Provide a more specific title that accurately represents the video's content",
+      "Rewrite the description to include a clear opening, useful context, and accurate links/disclosures",
+      "Add specific trending tags to the description"
+    ],
+    "limitations": [
+      "No access to live search-volume data",
+      "Cannot guarantee rankings, reach, impressions, or virality"
+    ]
+  }
+}

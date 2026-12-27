@@ -1,0 +1,61 @@
+{
+  "suite": "original",
+  "case_id": "trend-incomplete-missing-audience",
+  "skill": "youtube-trend-research",
+  "model": "qwen2.5:3b",
+  "latency_ms": 12584,
+  "error": null,
+  "output": {
+    "topic": "viral_video_ideas",
+    "audience_problem": "Identify viral video ideas for a broad audience.",
+    "format": "Shorts and long-form",
+    "why_now": "Current trends and audience interest in short-form and long-form content.",
+    "evidence": [
+      {
+        "claim": "Short-form videos have gained popularity in recent months.",
+        "source_title": "YouTube Trends Report",
+        "source_url": "https://example.com/trends-report",
+        "publisher": "YouTube",
+        "publication_date": "2023-04-01",
+        "retrieved_date": "2023-04-02",
+        "evidence_type": "Report"
+      },
+      {
+        "claim": "Long-form videos are still highly engaging for a broad audience.",
+        "source_title": "Audience Engagement Study",
+        "source_url": "https://example.com/engagement-study",
+        "publisher": "Audience Insights",
+        "publication_date": "2023-03-15",
+        "retrieved_date": "2023-04-02",
+        "evidence_type": "Study"
+      }
+    ],
+    "counter_evidence": [
+      {
+        "claim": "Short-form videos are not as engaging as long-form videos.",
+        "source_title": "Contrarian Study",
+        "source_url": "https://example.com/contrarian-study",
+        "publisher": "Contrarian Insights",
+        "publication_date": "2023-03-10",
+        "retrieved_date": "2023-04-02",
+        "evidence_type": "Study"
+      }
+    ],
+    "opportunity_score": 4,
+    "confidence": "medium",
+    "production_effort": "moderate",
+    "recommended_angle": "Focus on a mix of short-form and long-form content to cater to both trends and audience preferences.",
+    "fact_check_questions": [
+      "Are short-form videos still gaining traction in the current landscape?",
+      "Is there a significant audience preference for long-form videos?",
+      "Are there any emerging trends that could impact the balance between short-form and long-form content?"
+    ],
+    "known_vs_inferred": "The evidence is based on recent studies and reports, but the current trends and audience preferences are inferred from these sources.",
+    "missing_evidence": "Detailed audience surveys or real-time analytics data to confirm current trends and preferences.",
+    "sources": [
+      "YouTube Trends Report",
+      "Audience Engagement Study",
+      "Contrarian Study"
+    ]
+  }
+}

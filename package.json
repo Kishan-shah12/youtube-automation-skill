@@ -11,6 +11,7 @@
     "test:providers": "node --test packages/core/tests/providers.test.mjs",
     "test:research": "node --test packages/core/tests/research-providers.test.mjs",
     "test:evals": "node --test packages/core/tests/skill-evals.test.mjs",
+    "test:security": "node --test packages/core/tests/security/security-audit.test.mjs",
     "skills:check": "node scripts/check-skills.mjs",
     "validate:docs": "node scripts/validate-docs.mjs",
     "validate:playbook": "node scripts/validate-playbook.mjs",

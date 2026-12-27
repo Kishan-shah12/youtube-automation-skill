@@ -1,0 +1,14 @@
+{
+  "suite": "original",
+  "skill": "youtube-shorts-production",
+  "case_id": "shorts-normal-vertical-9x16",
+  "scenario_type": "normal",
+  "model": "qwen2.5:3b",
+  "latency_ms": 22522,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_required": true
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "competitor-incomplete-no-references",
+  "skill": "youtube-competitor-analysis",
+  "model": "qwen2.5:3b",
+  "latency_ms": 6911,
+  "error": null,
+  "output": {
+    "scope": {
+      "references": [
+        "user-supplied video lists"
+      ],
+      "sample_size": "small",
+      "timeframe": "recent",
+      "collection_date": "2023-10-05"
+    },
+    "competitor_summaries": [
+      {
+        "positioning": "English science explainers",
+        "audience_promise": "Clear, concise explanations",
+        "recurring_topics": [
+          "physics",
+          "chemistry",
+          "biology"
+        ],
+        "formats": [
+          "Q&A format",
+          "infographics",
+          "demonstration videos"
+        ]
+      }
+    ],
+    "observed_patterns": [
+      {
+        "evidence": "Common topics and formats in the provided videos",
+        "source": "user-supplied video lists"
+      }
+    ],
+    "comparability_warnings": [
+      "Sample size is small, may not be representative of the entire competitor landscape."
+    ],
+    "opportunity_gaps": [
+      {
+        "audience_need": "Hinglish content for science explainers",
+        "evidence": "Lack of Hinglish content in the provided sample",
+        "differentiated_angle": "Create Hinglish science explainers with clear, concise explanations"
+      }
+    ],
+    "do_not_copy": [
+      "Distinctive phrasing and thumbnail layouts in the provided videos"
+    ],
+    "next_experiments": [
+      "Create Hinglish science explainers with clear, concise explanations"
+    ]
+  }
+}

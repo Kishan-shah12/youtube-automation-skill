@@ -1,0 +1,56 @@
+{
+  "case_id": "ind-trend-01-marine-freight",
+  "skill": "youtube-trend-research",
+  "scenario_type": "unfamiliar_domain",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 17096,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "topic": "container ship ballast water regulations",
+    "audience_problem": "Maritime engineering students need to understand the environmental impact and legal requirements of ballast water in container ships.",
+    "format": "Shorts",
+    "why_now": "Recent developments in environmental regulations and the increasing awareness of marine pollution have made this topic timely.",
+    "evidence": [
+      {
+        "claim": "A recent study by the International Maritime Organization (IMO) highlighted the environmental risks associated with ballast water in container ships.",
+        "source_title": "IMO Study on Ballast Water",
+        "source_url": "https://www.imo.org/en/OurWork/Environment/PollutionPrevention/Pollutants/BallastWater/Documents/IMO-BW-STUDY.pdf",
+        "publisher": "International Maritime Organization (IMO)",
+        "publication_date": "2023-02-15",
+        "retrieved_date": "2023-03-15",
+        "evidence_type": "Study"
+      },
+      {
+        "claim": "A new regulation by the IMO requires all container ships to treat ballast water before discharge.",
+        "source_title": "IMO Ballast Water Treatment Regulation",
+        "source_url": "https://www.imo.org/en/OurWork/Environment/PollutionPrevention/Pollutants/BallastWater/Documents/IMO-BW-REGULATION.pdf",
+        "publisher": "International Maritime Organization (IMO)",
+        "publication_date": "2023-01-15",
+        "retrieved_date": "2023-03-15",
+        "evidence_type": "Regulation"
+      }
+    ],
+    "counter_evidence": [],
+    "opportunity_score": 7,
+    "confidence": "high",
+    "production_effort": "low",
+    "recommended_angle": "Focus on the environmental impact and the new regulation.",
+    "fact_check_questions": [
+      "Is the IMO study peer-reviewed and widely cited in the maritime engineering community?",
+      "Are all container ships in compliance with the new IMO regulation?",
+      "Are there any alternative solutions to treating ballast water that are gaining traction in the industry?"
+    ],
+    "known_vs_inferred": "The study and regulation are based on official IMO documents and are widely recognized in the maritime engineering community.",
+    "missing_evidence": "Detailed case studies or real-world examples of ships implementing the new regulation.",
+    "sources": [
+      "IMO Study on Ballast Water",
+      "IMO Ballast Water Treatment Regulation"
+    ]
+  }
+}

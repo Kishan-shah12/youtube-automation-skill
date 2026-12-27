@@ -1,0 +1,107 @@
+{
+  "case_id": "ind-shorts-02-sewing-machine",
+  "skill": "youtube-shorts-production",
+  "scenario_type": "normal",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 22854,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED",
+  "output": {
+    "project_settings": {
+      "aspect_ratio": 9,
+      "target_duration": 45
+    },
+    "scene_asset_manifest": [
+      {
+        "scene": "Introduction",
+        "asset_description": "Opening shot of a sewing machine workshop",
+        "source": "Pre-existing footage",
+        "rights_status": "Approved",
+        "generation_requirement": "None"
+      },
+      {
+        "scene": "Bobbin Thread Locking Process",
+        "asset_description": "Close-up of bobbin thread locking mechanism",
+        "source": "Pre-existing footage",
+        "rights_status": "Approved",
+        "generation_requirement": "None"
+      },
+      {
+        "scene": "Explanation of Bobbin Thread Locking",
+        "asset_description": "Narration with visual of bobbin thread locking mechanism",
+        "source": "Voiceover",
+        "rights_status": "Approved",
+        "generation_requirement": "Voiceover"
+      }
+    ],
+    "narration_segments": [
+      {
+        "scene": "Introduction",
+        "text": "Hello, welcome to our sewing machine workshop. Today, we're going to explain how the bobbin thread locking mechanism works."
+      },
+      {
+        "scene": "Bobbin Thread Locking Process",
+        "text": "Now, let's take a closer look at the bobbin thread locking mechanism. The bobbin thread is wound around the spool, and the locking mechanism ensures that the thread stays in place."
+      },
+      {
+        "scene": "Explanation of Bobbin Thread Locking",
+        "text": "The bobbin thread locking mechanism is crucial for maintaining the quality of the sewing. It prevents the thread from unraveling and ensures a smooth sewing process."
+      }
+    ],
+    "caption_spec": {
+      "format": "Subtitles",
+      "safe_area": {
+        "top": "10%",
+        "bottom": "10%",
+        "left": "5%",
+        "right": "5%"
+      },
+      "style": {
+        "font_size": "14px",
+        "color": "black",
+        "line_height": "1.5"
+      },
+      "punctuation": "Periods and commas",
+      "language": "Hinglish"
+    },
+    "edit_decision_list": [
+      {
+        "order": 1,
+        "duration_estimate": "15s",
+        "visuals": "Introduction shot of the workshop",
+        "audio": "Narration of the introduction",
+        "transitions": "Fade in"
+      },
+      {
+        "order": 2,
+        "duration_estimate": "30s",
+        "visuals": "Close-up of the bobbin thread locking mechanism",
+        "audio": "Narration of the bobbin thread locking process",
+        "transitions": "Cut"
+      },
+      {
+        "order": 3,
+        "duration_estimate": "10s",
+        "visuals": "Visual explanation of the bobbin thread locking mechanism",
+        "audio": "Narration of the explanation",
+        "transitions": "Cut"
+      }
+    ],
+    "tool_dependencies": [
+      {
+        "tool_name": "Voiceover",
+        "provider": "Voiceover service"
+      }
+    ],
+    "export_checklist": {
+      "platform": "YouTube Shorts",
+      "tool": "None"
+    },
+    "approval_status": "draft"
+  }
+}

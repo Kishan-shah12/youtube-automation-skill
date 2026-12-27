@@ -1,0 +1,37 @@
+{
+  "case_id": "seo-incomplete-missing-draft",
+  "skill": "youtube-seo-audit",
+  "model": "qwen2.5:3b",
+  "latency_ms": 4156,
+  "error": null,
+  "output": {
+    "audience_intent": null,
+    "title_audit": {
+      "strengths": null,
+      "issues": null,
+      "alternatives": null,
+      "rationales": null
+    },
+    "description_audit": {
+      "strengths": null,
+      "issues": null,
+      "revised_draft": null
+    },
+    "topic_coverage": {
+      "covered_terms": null,
+      "missing_concepts": null,
+      "unsupported_terms": null
+    },
+    "thumbnail_audit": {
+      "focal_point": null,
+      "legibility": null,
+      "truthfulness": null,
+      "mobile_readability": null
+    },
+    "metadata_risks": [],
+    "priority_actions": [],
+    "limitations": [
+      "No guarantee of ranking, impressions, CTR, or views."
+    ]
+  }
+}

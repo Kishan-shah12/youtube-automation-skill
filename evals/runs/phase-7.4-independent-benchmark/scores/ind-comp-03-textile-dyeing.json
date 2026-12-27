@@ -1,0 +1,14 @@
+{
+  "case_id": "ind-comp-03-textile-dyeing",
+  "skill": "youtube-competitor-analysis",
+  "scenario_type": "missing_data",
+  "run": "primary",
+  "model": "qwen2.5:3b",
+  "latency_ms": 8890,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_status": "NOT_YET_HUMAN_SCORED"
+}

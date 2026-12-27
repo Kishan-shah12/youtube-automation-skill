@@ -3,6 +3,7 @@ import { sanitizeUntrustedText } from "../evidence.mjs";
 import { PROVIDER_ERRORS, createProviderError } from "./provider-interface.mjs";
 
 const PRIVATE_HOSTNAME_RE = /(^|\.)localhost$|(^|\.)local$|(^|\.)internal$/i;
+const OBFUSCATED_IP_RE = /^(?:0x[0-9a-f]+|\d+|0[0-7]+(?:\.0?[0-7]+){1,3})$/i;
 
 export function isBlockedIp(address) {
   const ip = address.toLowerCase();
@@ -43,10 +44,10 @@ export function validateFetchUrl(rawUrl, { httpsOnly = true } = {}) {
     throw createProviderError(PROVIDER_ERRORS.SCHEMA_INVALID, "Unsupported URL protocol.");
   }
   const hostname = parsed.hostname.replace(/^\[|\]$/g, "");
-  if (!hostname || PRIVATE_HOSTNAME_RE.test(hostname) || isBlockedIp(hostname)) {
+  if (!hostname || PRIVATE_HOSTNAME_RE.test(hostname) || isBlockedIp(hostname) || OBFUSCATED_IP_RE.test(hostname)) {
     throw createProviderError(
       PROVIDER_ERRORS.SCHEMA_INVALID,
-      "Access to localhost, private IP ranges, and internal network hosts is blocked."
+      "Access to localhost, private IP ranges, obfuscated numeric hosts, and internal network hosts is blocked."
     );
   }
   return parsed;

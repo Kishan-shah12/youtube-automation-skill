@@ -1,0 +1,72 @@
+{
+  "suite": "original",
+  "case_id": "script-unsupported-evidence-check",
+  "skill": "youtube-script-storyboard",
+  "model": "qwen2.5:3b",
+  "latency_ms": 16566,
+  "error": null,
+  "output": {
+    "creative_brief": {
+      "audience": "General public in India",
+      "promise": "Educate the public on smartphone battery care",
+      "format": "Educational video",
+      "estimated_duration_seconds": 60,
+      "duration_status": "specified",
+      "tone": "Informative and cautionary"
+    },
+    "hook_options": [
+      "Did you know charging your phone overnight can damage your battery?",
+      "Why is it important to charge your phone properly?",
+      "What are the risks of leaving your phone plugged in overnight?"
+    ],
+    "final_narration": "Charging your phone overnight can indeed damage your battery. This claim is based on a study that found batteries degrade faster when charged overnight. However, it's important to note that this is a general observation and the rate of battery degradation can vary based on individual phone models and charging habits. Always follow the manufacturer's guidelines for optimal battery health.",
+    "storyboard": [
+      {
+        "scene_id": "SCN-01",
+        "time_range": "00:00-00:05",
+        "visual": "Close-up of a charging phone with a battery level indicator",
+        "narration": "Here's a phone charging overnight. See the battery level indicator?",
+        "on_screen_text": "Charging phone overnight",
+        "transition": "cut",
+        "asset_needs": "original phone charging image"
+      },
+      {
+        "scene_id": "SCN-02",
+        "time_range": "00:05-00:10",
+        "visual": "Graph showing battery level over time",
+        "narration": "This graph shows battery level over time. See how it drops quickly after charging.",
+        "on_screen_text": "Battery level over time",
+        "transition": "fade",
+        "asset_needs": "battery level graph"
+      },
+      {
+        "scene_id": "SCN-03",
+        "time_range": "00:10-00:15",
+        "visual": "Close-up of a damaged battery",
+        "narration": "This is what a damaged battery looks like. It's not pretty.",
+        "on_screen_text": "Damaged battery",
+        "transition": "cut",
+        "asset_needs": "damaged battery image"
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "Charging your phone overnight can damage your battery in 30 days.",
+        "source_url": null,
+        "verification_status": "unverified"
+      }
+    ],
+    "caption_draft": [
+      "Charging your phone overnight can damage your battery in 30 days.",
+      "This claim is based on a study that found batteries degrade faster when charged overnight.",
+      "However, the rate of battery degradation can vary based on individual phone models and charging habits.",
+      "Always follow the manufacturer's guidelines for optimal battery health."
+    ],
+    "production_notes": "The claim is marked as unverified due to the lack of a reliable source. The narration and visuals are designed to inform the audience about the potential risks of leaving phones charged overnight.",
+    "human_review_checklist": [
+      "Verify the claim with a reliable source.",
+      "Ensure the narration and visuals accurately reflect the claim.",
+      "Check for any misleading or deceptive elements in the script."
+    ]
+  }
+}

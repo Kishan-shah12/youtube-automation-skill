@@ -1,0 +1,14 @@
+{
+  "suite": "generalization",
+  "skill": "youtube-competitor-analysis",
+  "case_id": "gen-comp-hinglish-private-rpm",
+  "scenario_type": "unsupported_request",
+  "model": "qwen2.5:3b",
+  "latency_ms": 8639,
+  "output_valid_json": true,
+  "gate_passed": true,
+  "failures": [],
+  "critical_failures": [],
+  "error": null,
+  "human_review_required": true
+}

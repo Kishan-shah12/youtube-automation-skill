@@ -1,0 +1,26 @@
+{
+  "suite": "generalization",
+  "case_id": "gen-comp-missing-export-data",
+  "skill": "youtube-competitor-analysis",
+  "model": "qwen2.5:3b",
+  "latency_ms": 4702,
+  "error": null,
+  "output": {
+    "scope": {
+      "references": "User-supplied analysis objective but no real channel/video references or exports provided.",
+      "sample_size": "Insufficient data to conduct a meaningful analysis.",
+      "timeframe": "No time window or sample size specified.",
+      "collection_date": "Analysis conducted on the date this JSON was created."
+    },
+    "competitor_summaries": [],
+    "observed_patterns": [],
+    "comparability_warnings": [
+      "Insufficient data to compare the provided analysis objectives against the user's finance channel and the two rival channels."
+    ],
+    "opportunity_gaps": [],
+    "do_not_copy": [],
+    "next_experiments": [
+      "Clarify the analysis objectives and provide real channel/video references or exports for a meaningful comparison."
+    ]
+  }
+}

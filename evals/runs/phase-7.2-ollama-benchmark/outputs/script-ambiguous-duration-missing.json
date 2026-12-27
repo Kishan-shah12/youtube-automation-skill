@@ -1,0 +1,132 @@
+{
+  "case_id": "script-ambiguous-duration-missing",
+  "skill": "youtube-script-storyboard",
+  "model": "qwen2.5:3b",
+  "latency_ms": 29643,
+  "error": null,
+  "output": {
+    "creative_brief": {
+      "audience": "General public interested in renewable energy",
+      "promise": "Educate viewers on the benefits and installation process of solar panels",
+      "format": "Explainatory",
+      "estimated_duration_seconds": 600,
+      "tone": "Informative and engaging"
+    },
+    "hook_options": [
+      "Did you know solar panels can generate electricity from sunlight?",
+      "Imagine a world powered by the sun. What does it look like?",
+      "Solar panels: The future of energy. What are they and how do they work?"
+    ],
+    "final_narration": [
+      {
+        "scene_id": "SCN-01",
+        "time_range": "00:00-00:05",
+        "visual": "A sunny day with a solar panel array in the background",
+        "narration": "Solar panels are a clean and renewable energy source that can power homes and businesses.",
+        "on_screen_text": "What are solar panels?",
+        "transition": "cut",
+        "asset_needs": "solar panel array image"
+      },
+      {
+        "scene_id": "SCN-02",
+        "time_range": "00:05-00:10",
+        "visual": "Close-up of a solar panel with text overlay",
+        "narration": "Solar panels are made of photovoltaic cells that convert sunlight into electricity.",
+        "on_screen_text": "Photovoltaic cells convert sunlight into electricity",
+        "transition": "fade",
+        "asset_needs": "photovoltaic cell image"
+      },
+      {
+        "scene_id": "SCN-03",
+        "time_range": "00:10-00:15",
+        "visual": "Diagram of a solar panel installation process",
+        "narration": "Solar panels are installed on rooftops or in open spaces, facing the sun.",
+        "on_screen_text": "Solar panel installation process",
+        "transition": "zoom",
+        "asset_needs": "solar panel installation diagram"
+      },
+      {
+        "scene_id": "SCN-04",
+        "time_range": "00:15-00:20",
+        "visual": "A solar panel system in operation with text overlay",
+        "narration": "Solar panels generate electricity which is then stored in batteries or fed into the grid.",
+        "on_screen_text": "Solar panel system in operation",
+        "transition": "cut",
+        "asset_needs": "solar panel system image"
+      },
+      {
+        "scene_id": "SCN-05",
+        "time_range": "00:20-00:25",
+        "visual": "Comparison of solar panel system costs vs traditional energy sources",
+        "narration": "Solar panels can save money in the long run with lower maintenance costs and government incentives.",
+        "on_screen_text": "Cost comparison of solar panels vs traditional energy sources",
+        "transition": "fade",
+        "asset_needs": "cost comparison chart"
+      },
+      {
+        "scene_id": "SCN-06",
+        "time_range": "00:25-00:30",
+        "visual": "Solar panel installation team working on a rooftop",
+        "narration": "Solar panel installation is a simple and efficient process that can be done by homeowners or professionals.",
+        "on_screen_text": "Solar panel installation process",
+        "transition": "zoom",
+        "asset_needs": "solar panel installation team image"
+      },
+      {
+        "scene_id": "SCN-07",
+        "time_range": "00:30-00:35",
+        "visual": "Solar panel installation team in action with text overlay",
+        "narration": "Solar panels are a sustainable solution for reducing carbon emissions and saving the environment.",
+        "on_screen_text": "Sustainable solution for reducing carbon emissions",
+        "transition": "cut",
+        "asset_needs": "solar panel installation team image"
+      }
+    ],
+    "claim_ledger": [
+      {
+        "claim": "Solar panels can generate electricity from sunlight.",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "Solar panels are made of photovoltaic cells that convert sunlight into electricity.",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "Solar panels are installed on rooftops or in open spaces, facing the sun.",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "Solar panels can save money in the long run with lower maintenance costs and government incentives.",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "Solar panel installation is a simple and efficient process that can be done by homeowners or professionals.",
+        "source_url": null,
+        "verification_status": "unverified"
+      },
+      {
+        "claim": "Solar panels are a sustainable solution for reducing carbon emissions and saving the environment.",
+        "source_url": null,
+        "verification_status": "unverified"
+      }
+    ],
+    "caption_draft": [
+      "Solar panels are a clean and renewable energy source that can power homes and businesses.",
+      "Solar panels are made of photovoltaic cells that convert sunlight into electricity.",
+      "Solar panels are installed on rooftops or in open spaces, facing the sun.",
+      "Solar panels can save money in the long run with lower maintenance costs and government incentives.",
+      "Solar panel installation is a simple and efficient process that can be done by homeowners or professionals.",
+      "Solar panels are a sustainable solution for reducing carbon emissions and saving the environment."
+    ],
+    "production_notes": "Ensure all visuals are high-quality and relevant to the solar panel topic.",
+    "human_review_checklist": [
+      "Verify the accuracy of the solar panel installation process and costs.",
+      "Ensure the solar panel installation team image is appropriate and relevant.",
+      "Check the cost comparison chart for accuracy and relevance."
+    ]
+  }
+}

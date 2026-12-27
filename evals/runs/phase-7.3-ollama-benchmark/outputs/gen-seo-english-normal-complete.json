@@ -1,0 +1,67 @@
+{
+  "suite": "generalization",
+  "case_id": "gen-seo-english-normal-complete",
+  "skill": "youtube-seo-audit",
+  "model": "qwen2.5:3b",
+  "latency_ms": 12270,
+  "error": null,
+  "output": {
+    "status": "audited",
+    "missing_inputs": [],
+    "audience_intent": "To provide a short explainer on dielectric heating for students, focusing on microwave ovens.",
+    "title_audit": {
+      "strengths": [
+        "Accurately describes the video content"
+      ],
+      "issues": [
+        "Could be more engaging or attention-grabbing"
+      ],
+      "alternatives": [
+        {
+          "title": "Understanding Microwave Heating: A Student's Guide",
+          "rationale": "Engaging title that hints at the explainer format"
+        },
+        {
+          "title": "Why Microwaves Work: A Simple Explanation for Students",
+          "rationale": "Clear and concise, suitable for an explainer video"
+        }
+      ],
+      "rationales": [
+        "The alternative title 'Understanding Microwave Heating' is more engaging and hints at the explainer format, which can attract more viewers."
+      ]
+    },
+    "description_audit": {
+      "strengths": [
+        "Clear and relevant to the video content"
+      ],
+      "issues": [
+        "Could be more engaging and concise"
+      ],
+      "revised_draft": "A short explainer on dielectric heating for students, focusing on how microwaves work."
+    },
+    "topic_coverage": {
+      "covered_terms": [
+        "dielectric heating",
+        "microwave ovens",
+        "students"
+      ],
+      "missing_concepts": [],
+      "unsupported_terms": []
+    },
+    "thumbnail_audit": {
+      "focal_point": "The diagram of a microwave is the main focus",
+      "legibility": "The diagram is clear and relevant to the video content",
+      "truthfulness": "The thumbnail accurately represents the video content",
+      "mobile_readability": "The thumbnail is legible on mobile devices"
+    },
+    "metadata_risks": [],
+    "priority_actions": [
+      "Propose alternative titles with engaging and attention-grabbing elements.",
+      "Rewrite the description to be more engaging and concise.",
+      "Ensure the thumbnail accurately represents the video content and is legible on mobile devices."
+    ],
+    "limitations": [
+      "No guarantee of increased views, engagement, or ranking."
+    ]
+  }
+}
