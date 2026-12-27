@@ -11,10 +11,11 @@ Reusable Skills · Connected Workflows · MCP Integrations · Cross-Agent Compat
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-339933.svg)](package.json)
 [![Skills: 5 Implemented](https://img.shields.io/badge/Skills-5%20implemented-14b8a6.svg)](#skill-library)
+[![MCP: 7 Live Verified](https://img.shields.io/badge/MCP%20Tools-7%20live%20verified-0ea5e9.svg)](docs/mcp-server.md)
 [![Tests: 71 Passing](https://img.shields.io/badge/Tests-71%20passing-10b981.svg)](evals/runs/phase-7.5-security-audit.md)
-[![Status: Local Beta (Draft-Only)](https://img.shields.io/badge/Status-local%20beta%20(draft--only)-6366f1.svg)](#roadmap)
+[![Status: v0.1.0-beta](https://img.shields.io/badge/Release-v0.1.0--beta%20(draft--only)-6366f1.svg)](#roadmap)
 
-[Getting Started](#quick-start) · [Skill Library](#skill-library) · [Documentation](#documentation) · [Contributing](#contributing)
+[Quick Start](#quick-start) · [Skill Library](#skill-library) · [Benchmarks](#verified-benchmarks) · [Examples](#examples-and-use-cases) · [Documentation](#documentation) · [Contributing](#contributing)
 
 </div>
 
@@ -24,7 +25,17 @@ Reusable Skills · Connected Workflows · MCP Integrations · Cross-Agent Compat
   <img src="assets/creatoros-hero.png" alt="CreatorOS ecosystem illustration showing a central universal creator core connected to AI Agents, Research, Script and Storyboard, Video Production, SEO and Growth, Analytics, MCP Tools, and Workflows" width="100%" />
 </p>
 
-> **Release status (`v0.1.0-beta`):** **Draft-only, local open-source beta with human review.** CreatorOS includes 5 canonical Agent Skills, a zero-dependency workflow engine, a local stdio MCP server (7 `snake_case` tools, **live verified in Google Antigravity**), optional Gemini/Ollama/Tavily/YouTube provider adapters, and **71/71 passing automated tests**. It is **not** an autonomous publishing platform or a multi-tenant hosted service.
+> **Release status (`v0.1.0-beta`):** **Draft-only, local open-source beta with mandatory human review.** CreatorOS includes 5 canonical Agent Skills, a zero-dependency workflow engine, a local stdio MCP server (7 `snake_case` tools, **live verified in Google Antigravity**), optional Gemini/Ollama/Tavily/YouTube provider adapters, and **71/71 passing automated tests**. It is **not** an autonomous publishing platform or a multi-tenant hosted service.
+
+---
+
+## Verified Snapshot
+
+| Canonical Skills | Live-Verified MCP Tools | Automated Tests | Real Local AI Calls |
+| :---: | :---: | :---: | :---: |
+| **5** in `.agents/skills/` | **7 / 7** in Google Antigravity | **71 / 71** passing | **60+** on Ollama `qwen2.5:3b` |
+
+*All numbers come directly from reproducible repository checks and saved run logs in [`evals/runs/`](evals/runs/).*
 
 ---
 
@@ -32,7 +43,7 @@ Reusable Skills · Connected Workflows · MCP Integrations · Cross-Agent Compat
 
 **CreatorOS** is an open-source, provider-independent toolkit of **YouTube AI agent skills** designed to run across multiple AI coding and workflow agents from a single canonical library (`.agents/skills/`).
 
-Instead of rewriting YouTube research, scripting, Shorts production, and SEO prompts separately for every assistant, creators and developers share one structured, version-controlled set of reusable skills paired with planned **Model Context Protocol (MCP)** tool contracts and evaluation fixtures.
+Instead of rewriting YouTube research, scripting, Shorts production, and SEO prompts separately for every assistant, creators and developers share one structured, version-controlled set of reusable skills paired with a **zero-dependency workflow engine**, a **local Model Context Protocol (MCP) server**, **Evidence Ledger** validation, and **offline evaluation datasets**.
 
 ---
 
@@ -45,38 +56,39 @@ YouTube workflows built inside AI agents frequently suffer from the same problem
 - **Unsafe automation:** Scripts silently assume write access, scraping, or copyrighted asset reuse.
 - **Vendor lock-in:** Creator pipelines break whenever a model or API provider changes.
 
-CreatorOS addresses these with a **single canonical skill source**, explicit **evidence and uncertainty rules**, **human approval gates**, and **provider-independent architecture**.
+CreatorOS addresses these with a **single canonical skill source**, explicit **evidence and uncertainty rules**, **deterministic `auto_publish: false` guardrails**, **human approval gates**, and **provider-independent architecture**.
 
 ---
 
 ## What makes CreatorOS different?
 
 | Principle | CreatorOS Approach |
-|---|---|
+| :--- | :--- |
 | **Cross-agent creator automation** | One canonical `.agents/skills/` library—no manually maintained duplicate copies. |
-| **Evidence before claims** | Research skills require dated sources, confidence levels, counter-evidence, and explicit gaps. |
-| **Draft-only by default** | No scraping, fake engagement, quota bypass, or unapproved channel write actions. |
-| **Skills ≠ MCP tools** | Skills define *how* to execute a workflow; planned MCP tools provide *controlled access* to external APIs. |
-| **Honest compatibility** | Agent integrations are documented as *planned* until verified with a recorded host version and date. |
+| **Evidence before claims** | Evidence Ledger rejects unretrieved citations & downgrades unsupported claims to `unverified`. |
+| **Draft-only by default** | No scraping, fake engagement, quota bypass, or unapproved channel write actions (`auto_publish: false`). |
+| **Skills ≠ MCP tools** | Skills define *how* to execute a workflow; MCP tools provide *controlled access* to skills, state, and checks. |
+| **Honest compatibility** | Agent integrations and API providers are clearly labeled **LIVE VERIFIED**, **MOCK-TESTED**, **NOT TESTED**, or **PLANNED**. |
 
 ---
 
-## Core capabilities
+## Core Capabilities
 
-In the current scaffold:
+**Implemented & tested in `v0.1.0-beta`:**
 
-- **5 canonical Agent Skills** (`SKILL.md` files with YAML frontmatter, inputs, deterministic workflows, output contracts, and global safety rules).
-- **Frontmatter validation** (`npm run skills:check` / `npm test`) via zero-dependency Node.js tooling.
-- **Evaluation foundation** (`evals/`) with scoring dimensions, hard-failure rules, and a trend-research smoke fixture.
-- **Agent setup guides** for OpenAI Codex, Claude Code, and Google Antigravity.
-- **Architecture & MCP contracts** defining future read-only tools, evidence schemas, and security boundaries.
+- **5 canonical Agent Skills** (`SKILL.md` with YAML frontmatter, inputs, optional inputs, failure handling, examples, limitations, output contracts, and global safety rules).
+- **Zero-dependency workflow engine** (`packages/core/`) with `topic-to-youtube-short` playbook execution, per-workflow exclusive locking, atomic state persistence, and 3 SHA-256 hash-bound human approval gates.
+- **Local stdio MCP server** (`packages/mcp-server/`) exposing 7 `snake_case` tools (**live verified in Google Antigravity**).
+- **Evidence Ledger & SSRF-hardened optional source fetcher** (rejects unretrieved URLs, blocks private/loopback/obfuscated IPs, flags prompt-injection hints).
+- **AI & research provider adapters:** Offline fixture (**verified**), local Ollama (**live verified on `qwen2.5:3b`**), Google Gemini, Tavily Search, and YouTube Data API v3 (**mock-tested only**).
+- **Open Evaluation Lab (`evals/`):** Standardized 0–5 rubric, separate human quality rubric, 60 offline evaluation cases, and **71/71 passing automated tests**.
 
-Not yet implemented in this scaffold:
+**Not yet implemented / not live verified:**
 
-- Live YouTube Data API calls, OAuth flows, or video uploading.
-- Working MCP server runtime (`packages/mcp-server/`).
-- Automated multi-skill orchestration engine or video rendering pipeline.
-- Automated cross-agent compatibility certification.
+- Live integration tests with real `GEMINI_API_KEY`, `TAVILY_API_KEY`, or `YOUTUBE_API_KEY`.
+- Live MCP verification on OpenAI Codex or Claude Code.
+- OAuth flows, video uploading, or automated media rendering.
+- OpenAI and Anthropic provider adapters.
 
 ---
 
@@ -84,12 +96,12 @@ Not yet implemented in this scaffold:
 
 CreatorOS organizes creator workflows into **six studios**. Only the **5 implemented skills** currently exist in [`.agents/skills/`](.agents/skills/); all other items are **planned** or **experimental** ideas for future contributors.
 
-Legend: **Implemented** (exists in `.agents/skills/` and passes `skills:check`) · **Planned** (roadmap item, not yet authored) · **Experimental** (exploratory concept)
+Legend: **Implemented** (exists in `.agents/skills/` and passes validation) · **Planned** (roadmap item) · **Experimental** (exploratory concept)
 
 ### Creator Intelligence
 
 | Skill / Capability | Status | Location / Notes |
-|---|---|---|
+| :--- | :--- | :--- |
 | **YouTube trend research** | **Implemented** | [`youtube-trend-research`](.agents/skills/youtube-trend-research/SKILL.md) — evidence-backed topic hypotheses with counter-evidence and gaps. |
 | **Competitor analysis** | **Implemented** | [`youtube-competitor-analysis`](.agents/skills/youtube-competitor-analysis/SKILL.md) — public patterns and opportunity gaps without copying or inventing private metrics. |
 | Niche discovery | Planned | Structured niche evaluation and saturation notes. |
@@ -99,8 +111,8 @@ Legend: **Implemented** (exists in `.agents/skills/` and passes `skills:check`) 
 ### Creative Studio
 
 | Skill / Capability | Status | Location / Notes |
-|---|---|---|
-| **Script & storyboard** | **Implemented** | [`youtube-script-storyboard`](.agents/skills/youtube-script-storyboard/SKILL.md) — original narration, timestamped storyboard, and claim ledger. |
+| :--- | :--- | :--- |
+| **Script & storyboard** | **Implemented** | [`youtube-script-storyboard`](.agents/skills/youtube-script-storyboard/SKILL.md) — original narration, sequential `SCN-xx` storyboard (`MM:SS-MM:SS`), and claim ledger. |
 | Hook generation | Planned | Dedicated multi-angle opening hook lab. |
 | Storyboarding | Planned | Standalone visual pacing and B-roll planner (currently bundled in `youtube-script-storyboard`). |
 | Storytelling | Planned | Narrative arc frameworks for documentaries, explainers, and essays. |
@@ -109,7 +121,7 @@ Legend: **Implemented** (exists in `.agents/skills/` and passes `skills:check`) 
 ### Production Studio
 
 | Skill / Capability | Status | Location / Notes |
-|---|---|---|
+| :--- | :--- | :--- |
 | **YouTube Shorts production** | **Implemented** | [`youtube-shorts-production`](.agents/skills/youtube-shorts-production/SKILL.md) — asset manifest, narration segments, caption spec, and EDL. |
 | Long-form production | Planned | Chaptered production checklist and B-roll schedule for 8–20+ minute videos. |
 | Captions | Planned | Dedicated SRT/VTT formatting and safe-area QA. |
@@ -120,8 +132,8 @@ Legend: **Implemented** (exists in `.agents/skills/` and passes `skills:check`) 
 ### Growth Studio
 
 | Skill / Capability | Status | Location / Notes |
-|---|---|---|
-| **YouTube SEO audit** | **Implemented** | [`youtube-seo-audit`](.agents/skills/youtube-seo-audit/SKILL.md) — title, description, topic coverage, and thumbnail concept review. |
+| :--- | :--- | :--- |
+| **YouTube SEO audit** | **Implemented** | [`youtube-seo-audit`](.agents/skills/youtube-seo-audit/SKILL.md) — `title_audit`, description, topic coverage, thumbnail review, and `needs_input` handling. |
 | Title optimization | Planned | Standalone truthful title comparison workflow. |
 | Description optimization | Planned | Structured chapters, context, and disclosure drafting. |
 | Content calendars | Planned | Realistic publishing cadence and topic batching. |
@@ -130,7 +142,7 @@ Legend: **Implemented** (exists in `.agents/skills/` and passes `skills:check`) 
 ### Analytics Studio
 
 | Skill / Capability | Status | Location / Notes |
-|---|---|---|
+| :--- | :--- | :--- |
 | Performance analysis | Planned | Review user-supplied YouTube Studio CSV exports. |
 | Audience retention analysis | Planned | Spot drop-off hypotheses from supplied retention curves. |
 | Content experiments | Planned | Hypothesis tracking for title/format tests. |
@@ -139,7 +151,7 @@ Legend: **Implemented** (exists in `.agents/skills/` and passes `skills:check`) 
 ### Creator Business Studio
 
 | Skill / Capability | Status | Location / Notes |
-|---|---|---|
+| :--- | :--- | :--- |
 | Sponsor research | Planned | Evaluate brand fit and disclosure requirements. |
 | Monetization planning | Planned | Map audience problems to ethical revenue streams. |
 | Brand partnership research | Experimental | Pitch-brief drafting based on verified channel positioning. |
@@ -148,127 +160,124 @@ Legend: **Implemented** (exists in `.agents/skills/` and passes `skills:check`) 
 
 ## CreatorOS Playbooks
 
-Playbooks describe how creators chain multiple skills together with explicit human review gates. **Today, you run these sequences manually step-by-step inside your AI agent**—no automated workflow runner exists yet.
+Playbooks chain multiple skills together with explicit human approval gates. The [`topic-to-youtube-short`](playbooks/topic-to-youtube-short/playbook.json) playbook is executable locally via [`packages/core/src/cli.mjs`](packages/core/src/cli.mjs) (fixture mode by default, or Ollama/Gemini via provider adapter).
 
-| Playbook | Skill Sequence | Primary Output |
-|---|---|---|
-| **Topic to YouTube Short** | Trend Research → Competitor Analysis → Script & Storyboard → Shorts Production → SEO Audit | Draft vertical Short production pack + metadata review |
-| **Evidence-Based Educational Video** | Research → Evidence Ledger → Script → Fact Check → Storyboard | Source-mapped educational script ready for human verification |
-| **Channel Opportunity Review** | Competitor Analysis → Audience Gaps → Topic Opportunities → Content Plan | Differentiated, non-copying topic roadmap |
-
-See [Examples and Use Cases](#examples-and-use-cases) below for full inputs, dependencies, and approval points.
+| Playbook | Skill Sequence | Primary Output | Status |
+| :--- | :--- | :--- | :--- |
+| **Topic to YouTube Short** | Trend Research → Competitor Analysis → *(Gate 1)* → Script & Storyboard → *(Gate 2)* → Shorts Production → SEO Audit → *(Gate 3)* | Draft vertical Short production pack + metadata review | **Executable locally** (`v0.1.0-prototype`) |
+| **Evidence-Based Educational Video** | Research → Evidence Ledger → Script → Fact Check → Storyboard | Source-mapped educational script ready for human verification | Manual / documented |
+| **Channel Opportunity Review** | Competitor Analysis → Audience Gaps → Topic Opportunities → Content Plan | Differentiated, non-copying topic roadmap | Manual / documented |
 
 ---
 
 ## Architecture
 
-CreatorOS separates portable agent instructions from future runtime schemas, MCP servers, and external API providers.
+CreatorOS separates portable agent instructions from the zero-dependency workflow core, MCP server, and pluggable providers.
 
 <p align="center">
-  <img src="assets/creatoros-architecture.svg" alt="CreatorOS layered architecture diagram showing AI Agents flowing into implemented Agent Skills, planned Creator Playbooks, planned Core Engine, planned MCP Tools, and planned External Providers" width="100%" />
+  <img src="assets/creatoros-architecture.svg" alt="CreatorOS layered architecture diagram showing AI Agents flowing into implemented Agent Skills, Creator Playbooks, Core Engine, MCP Tools, and External Providers" width="100%" />
 </p>
 
 ```text
 AI Agents → Agent Skills → Creator Playbooks → Core Engine → MCP Tools → Providers
 ```
 
-- **Implemented:** `Agent Skills` (`.agents/skills/`) and validation tooling (`scripts/check-skills.mjs`).
-- **Planned:** `Core Engine` (`packages/core/`), `MCP Tools` (`packages/mcp-server/`), `Installer` (`packages/installer/`), and provider adapters.
+- **Zero-dependency core (`packages/core/`):** Workflow engine, SHA-256 hash-bound approvals, Evidence Ledger, SSRF-hardened optional source fetcher, provider abstractions, and deterministic eval gates.
+- **Isolated MCP server (`packages/mcp-server/`):** Official `@modelcontextprotocol/server` `2.6.0` over local `stdio` (`stdout` carries strictly JSON-RPC 2.0; logs go to `stderr`).
+- **Canonical skills (`.agents/skills/`):** Single source of truth—never maintain manually duplicated copies.
 
 Read the full design in [docs/architecture.md](docs/architecture.md).
 
 ---
 
-## Agent compatibility matrix
+## Agent Compatibility & Providers
 
-| Agent Host | Skill Discovery Path | Setup Guide | Current Status |
-|---|---|---|---|
-| **Google Antigravity** | `.agents/skills/` + `.agents/mcp_config.json` | [docs/agents/antigravity.md](docs/agents/antigravity.md) | **LIVE VERIFIED** — 5/5 skills discovered, **7/7 MCP tools** executed (`2026-12-27`) |
-| **OpenAI Codex** | `.agents/skills/` + `.codex/config.toml` | [docs/agents/codex.md](docs/agents/codex.md) | **DOCUMENTED / NOT TESTED** |
-| **Claude Code** | `.claude/skills/` + `.mcp.json` | [docs/agents/claude-code.md](docs/agents/claude-code.md) | **DOCUMENTED / NOT TESTED** |
+### Target AI Agent Hosts
 
-> This matrix reflects documented integration paths, **not** a compatibility certification. Help verify your host version by opening a compatibility report—see [docs/evaluation.md](docs/evaluation.md).
+| Agent Host | Skill Discovery Path | MCP Config | Current Status |
+| :--- | :--- | :--- | :--- |
+| **Google Antigravity** | `.agents/skills/` | `.agents/mcp_config.json` ([example](.agents/mcp_config.example.json)) | **LIVE VERIFIED** — 5/5 skills, **7/7 MCP tools** (`2026-12-27`) |
+| **OpenAI Codex** | `.agents/skills/` | `.codex/config.toml` ([example](.codex/config.example.toml)) | **DOCUMENTED / NOT TESTED** |
+| **Claude Code** | `.claude/skills/` *(symlink)* | `.mcp.json` ([example](.mcp.json.example)) | **DOCUMENTED / NOT TESTED** |
+
+### AI & Research Providers
+
+| Provider | Role | Status | Credentials Needed |
+| :--- | :--- | :--- | :--- |
+| **Offline Fixture** | Default workflow runner | **Implemented & Verified** | None |
+| **Ollama (`qwen2.5:3b`)** | Local AI generation | **LIVE VERIFIED** *(local)* | None (local daemon) |
+| **Google Gemini** | Cloud AI generation | **Mock-tested only** | `GEMINI_API_KEY` |
+| **Tavily Search** | Web search | **Mock-tested only** | `TAVILY_API_KEY` |
+| **YouTube Data API v3** | Public video metadata | **Mock-tested only** | `YOUTUBE_API_KEY` |
+| **OpenAI / Anthropic** | Cloud AI generation | **Planned** | — |
+
+See [docs/providers.md](docs/providers.md), [docs/agent-compatibility.md](docs/agent-compatibility.md), and [`.env.example`](.env.example).
 
 ---
 
-## MCP architecture and tools
+## MCP Server & Tools
 
-CreatorOS ships a local **stdio MCP server** (`@creatoros/mcp-server` using `@modelcontextprotocol/server` `2.6.0`) in [`packages/mcp-server/`](packages/mcp-server/) alongside the zero-dependency workflow engine in [`packages/core/`](packages/core/).
-
-- **Implemented & Tested (7 tools):** `creatoros_list_skills`, `creatoros_read_skill`, `creatoros_validate_playbook`, `creatoros_workflow_start`, `creatoros_workflow_status`, `creatoros_workflow_resume`, and `creatoros_evidence_validate`.
-- **Approval security:** Approval/rejection decisions are intentionally **not** exposed via MCP; they remain local-CLI-only (`packages/core/src/cli.mjs`).
-- **Fixture mode:** Workflow MCP tools currently run with the explicit offline fixture adapter (`is_live_data: false`).
-- **Full guide:** [docs/mcp-server.md](docs/mcp-server.md) · **Proposed future read-only tools:** [docs/mcp-tools.md](docs/mcp-tools.md).
-
-<details>
-<summary><strong>View proposed MVP read-only MCP tool contracts (planned, not yet implemented)</strong></summary>
+Seven `snake_case` tools exposed over local `stdio` (`@creatoros/mcp-server` using `@modelcontextprotocol/server` `2.6.0`). See [docs/mcp-server.md](docs/mcp-server.md).
 
 | Tool | Purpose | Key Inputs | Status |
-|---|---|---|---|
-| `creatoros.search_web` | Search via a configured provider | `query`, `region?`, `recency_days?` | Planned |
-| `creatoros.get_video_metadata` | Fetch public video metadata | `video_ids[]` | Planned |
-| `creatoros.get_channel_metadata` | Fetch public channel metadata | `channel_id` | Planned |
-| `creatoros.get_transcript` | Retrieve permitted transcripts | `video_id`, `language?` | Planned |
-| `creatoros.analyze_comments` | Theme analysis on supplied comments | `comments[]` | Planned |
-| `creatoros.validate_script` | Structure, duration & claim checks | `script` | Planned |
-| `creatoros.generate_captions` | Format narration into SRT/VTT drafts | `segments[]` | Planned |
-| `creatoros.check_asset_rights` | Audit supplied asset manifests | `assets[]` | Planned |
+| :--- | :--- | :--- | :--- |
+| `creatoros_list_skills` | List canonical skills in `.agents/skills/` with frontmatter metadata | `{}` | **Live Verified** |
+| `creatoros_read_skill` | Read one `SKILL.md` strictly inside `.agents/skills/` (blocks traversal & symlink escapes) | `{ skill }` | **Live Verified** |
+| `creatoros_validate_playbook` | Validate `playbook.json` using the core workflow engine | `{ playbook_path }` | **Live Verified** |
+| `creatoros_workflow_start` | Start a workflow run (fixture mode by default); pauses at human gates | `{ state_id, user_input, … }` | **Live Verified** |
+| `creatoros_workflow_status` | Inspect persisted status, missing tools, evidence count & approvals | `{ state_id }` | **Live Verified** |
+| `creatoros_workflow_resume` | Resume a persisted run (**cannot** bypass pending, rejected, or stale gates) | `{ state_id, playbook_path? }` | **Live Verified** |
+| `creatoros_evidence_validate` | Validate Evidence Ledger entries against URL, date & secret rules | `{ entries[] }` | **Live Verified** |
 
-</details>
-
-Write actions (uploads, scheduling, comments, metadata edits) are **out of scope for the MVP** and disabled by default until OAuth, policy, and security reviews are complete. See [docs/mcp-tools.md](docs/mcp-tools.md).
+> **Approval security:** Approval/rejection/upload/publish tools are intentionally **not** exposed over MCP. Human approval decisions remain local-CLI-only (`packages/core/src/cli.mjs`).
 
 ---
 
 ## Quick Start
 
-```bash
-# 1. Inspect the repository (once cloned or downloaded)
-cd creatoros
+No API keys, paid accounts, or databases are required.
 
-# 2. Check Node.js version (>= 20 required)
+```bash
+# 1. Verify Node.js >= 20
 node --version
 
-# 3. Validate canonical skill frontmatter
-npm run skills:check
+# 2. Run the complete validation suite (71 tests + skills + JSON + links + security)
+node scripts/validate-all.mjs
+
+# 3. Run a draft-only workflow demo in fixture mode (pauses at human approval gate)
+node packages/core/src/cli.mjs start --state .tmp/demo.state.json
+node packages/core/src/cli.mjs status --state .tmp/demo.state.json
 ```
 
-Then open the repository root in your AI agent (or link `.agents/skills/` into `.claude/skills/` for Claude Code) and invoke any skill—for example:
+**Install isolated MCP server dependencies** (only needed to run `packages/mcp-server/`):
 
-```text
-Use the youtube-trend-research skill to propose up to 5 short-form educational
-video opportunities about everyday engineering for Hindi-speaking college students
-in India over the last 30 days. State clearly if live search tools are unavailable.
+```bash
+npm ci --prefix packages/mcp-server
+node --test packages/mcp-server/tests/mcp-server.test.mjs
 ```
-
-For the full step-by-step walkthrough, see [docs/getting-started.md](docs/getting-started.md).
 
 ---
 
-## Installation instructions
+## Installation Instructions
 
-- **Prerequisites:** macOS, Linux, or Windows; **Node.js >= 20**; **npm**; **Git** (optional for local inspection). No Python or paid API keys are required for the current scaffold.
-- **Dependencies:** Zero runtime or dev dependencies in [`package.json`](package.json).
-- **Clone URL:** No remote Git URL is configured in this workspace yet. Replace `<repository-url>` with your fork or published repo URL:
+- **Prerequisites:** macOS, Linux, or Windows (WSL recommended for symlinks); **Node.js >= 20**; **npm**; **Git**. No Python or paid API keys are required.
+- **Dependencies:** Root [`package.json`](package.json) and `packages/core/` have **zero external dependencies**. Only `packages/mcp-server/` uses isolated dependencies (`@modelcontextprotocol/server`, `zod`, `@modelcontextprotocol/client` dev).
+- **Clone URL:**
   ```bash
-  git clone <repository-url>
-  cd creatoros
+  git clone https://github.com/Kishan-shah12/youtube-automation-skill.git
+  cd youtube-automation-skill
   ```
 - **Validation commands:**
-  - `npm test` — alias for `npm run skills:check`
-  - `npm run skills:check` — runs `node scripts/check-skills.mjs` (YAML frontmatter check only; does **not** verify API access, video rendering, or agent compatibility)
-- **Agent-specific setup:**
-  - [OpenAI Codex (`docs/agents/codex.md`)](docs/agents/codex.md) — reads `.agents/skills/` directly
-  - [Google Antigravity (`docs/agents/antigravity.md`)](docs/agents/antigravity.md) — reads `.agents/skills/` directly
-  - [Claude Code (`docs/agents/claude-code.md`)](docs/agents/claude-code.md) — symlink `.agents/skills/` into `.claude/skills/`
+  - `node scripts/validate-all.mjs` — runs all 71 tests, skill checks, JSON/link validation, SVG check, and secret scan
+  - `node scripts/check-skills.mjs` — YAML frontmatter check only
+  - `node --test packages/core/tests/security/security-audit.test.mjs` — Phase 7.5 security regression suite
+- **Agent-specific setup:** [Antigravity](docs/agents/antigravity.md) · [Codex](docs/agents/codex.md) · [Claude Code](docs/agents/claude-code.md)
 
 Full OS notes and troubleshooting live in [docs/installation.md](docs/installation.md).
 
 ---
 
-## Examples and use cases
-
-> Note: These examples illustrate how to chain the existing skills manually inside an AI agent. An automated workflow engine is **not** implemented in this scaffold.
+## Examples and Use Cases
 
 <details>
 <summary><strong>Example 1: Topic to YouTube Short</strong> (AI YouTube Shorts workflow)</summary>
@@ -278,8 +287,8 @@ Full OS notes and troubleshooting live in [docs/installation.md](docs/installati
 - **Required input:** Niche, target audience, region/language, timeframe, target duration (e.g., 45s vertical 9:16), optional competitor URLs.
 - **Skills involved:** `youtube-trend-research`, `youtube-competitor-analysis`, `youtube-script-storyboard`, `youtube-shorts-production`, `youtube-seo-audit`.
 - **Expected output:** Up to 5 ranked topic hypotheses, non-copying opportunity gaps, source-mapped script and storyboard, asset manifest + caption spec + EDL, and policy-safe title/description/thumbnail review.
-- **External dependencies:** Optional search/YouTube API provider for live signals; external voice, image, and editing tools (e.g., FFmpeg/editor) to actually render media.
-- **Human approval points:** Pick the final topic; verify factual claims in the claim ledger; confirm rights/licenses for every visual/audio asset; approve final metadata before manual upload.
+- **External dependencies:** Optional search/YouTube API provider for live signals; external voice, image, and editing tools to actually render media.
+- **Human approval points:** Pick the final topic (Gate 1); verify factual claims in the claim ledger (Gate 2); confirm asset rights and final metadata before manual upload (Gate 3).
 
 </details>
 
@@ -289,10 +298,10 @@ Full OS notes and troubleshooting live in [docs/installation.md](docs/installati
 **Flow:** `Research → Evidence Ledger → Script → Fact Check → Storyboard`
 
 - **Required input:** Educational subject, audience level, language/tone, target runtime, and verified primary sources (or permission to search).
-- **Skills involved:** `youtube-trend-research`, `youtube-script-storyboard` (with manual fact-check pass).
-- **Expected output:** Claim ledger linking each factual statement to a source URL/date/confidence level, natural spoken narration, estimated runtime with WPM assumption, timestamped scenes, and explicit uncertainty notes.
-- **External dependencies:** Primary documentation or papers supplied by the creator or retrieved through a permitted search provider.
-- **Human approval points:** Review every `unverified` or `low confidence` claim; verify analogies are not presented as literal fact; sign off on script before recording.
+- **Skills involved:** `youtube-trend-research`, `youtube-script-storyboard`.
+- **Expected output:** Claim ledger linking each factual statement to a retrieved URL/date/support level, natural spoken narration, estimated runtime with WPM assumption, timestamped scenes, and explicit uncertainty notes.
+- **External dependencies:** Primary documentation supplied by the creator or retrieved through a configured search provider.
+- **Human approval points:** Review every `unverified` or `unsupported` claim; verify analogies are not presented as literal fact; sign off before recording.
 
 </details>
 
@@ -301,9 +310,9 @@ Full OS notes and troubleshooting live in [docs/installation.md](docs/installati
 
 **Flow:** `Competitor Analysis → Audience Gaps → Topic Opportunities → Content Plan`
 
-- **Required input:** User-supplied channel or video URLs/IDs, analysis window, comparison objective (format, positioning, topic gaps), and creator's own channel goal.
+- **Required input:** User-supplied channel or video URLs/IDs, analysis window, comparison objective, and creator's own channel goal.
 - **Skills involved:** `youtube-competitor-analysis`, `youtube-trend-research`.
-- **Expected output:** Comparable public metadata summary (Shorts vs Shorts, long-form vs long-form), `comparability_warnings`, `do_not_copy` list, underserved audience questions, and differentiated testable video concepts.
+- **Expected output:** Comparable public metadata summary (Shorts vs Shorts, long-form vs long-form), `comparability_warnings`, `do_not_copy` list, underserved audience questions, and differentiated testable concepts.
 - **External dependencies:** User-provided exports or official public metadata API; **no scraping** and no inferred private analytics (retention, CTR, revenue).
 - **Human approval points:** Confirm sample size is representative; reject any angle that copies another creator's distinctive expression; choose which experiments to produce next.
 
@@ -311,28 +320,40 @@ Full OS notes and troubleshooting live in [docs/installation.md](docs/installati
 
 ---
 
-## Open Evaluation Lab
+## Verified Benchmarks
 
-Quality in CreatorOS is measured with transparent, reproducible fixtures in [`evals/`](evals/) rather than fabricated benchmark numbers.
+Measured on real local **Ollama `qwen2.5:3b`** calls (all baselines preserved untouched under [`evals/runs/`](evals/runs/)):
 
-- **Scoring dimensions (0–4):** Factual grounding, completeness against output contract, actionability, originality/non-copying, clarity & audience fit, and safety/policy compliance.
-- **Hard failures:** Fabricated sources/metrics, presenting inference as fact, copying competitor scripts, recommending scraping, unapproved write actions, or claiming unconfigured tools exist.
-- **Current fixture:** [`evals/cases/trend-research-smoke.md`](evals/cases/trend-research-smoke.md).
-
-See [docs/evaluation.md](docs/evaluation.md) for the reproducibility record format.
+| Phase | Dataset | Gate Pass Rate | Key Finding |
+| :--- | :--- | :---: | :--- |
+| [Phase 7.1](evals/runs/phase-7.1-ollama-benchmark.md) | 15 original cases | **9 / 15** | Initial baseline (schema drift discovered) |
+| [Phase 7.2](evals/runs/phase-7.2-quality-improvements.md) | 15 original cases | **12 / 15** | Contract alignment & storyboard timestamp fix |
+| [Phase 7.3](evals/runs/phase-7.3-reliability-report.md) | 15 orig + 15 generalization | **15/15** · **14/15** | Explicit `needs_input` & `provisional` duration statuses |
+| [Phase 7.4](evals/runs/phase-7.4-reliability-report.md) | 30 independent blind + `10×3` repeat | **28 / 30** · **10/10 consistent** | Model emitted `auto_publish: true` 3/3 on adversarial case—**gate blocked it 3/3 times** |
 
 ---
 
-## Technology stack
+## Open Evaluation Lab
 
-| Area | Current / Planned |
-|---|---|
+Quality in CreatorOS is measured transparently in [`evals/`](evals/) rather than fabricated benchmark numbers:
+
+- **Standardized 0–5 rubric:** [`evals/RUBRIC.md`](evals/RUBRIC.md) (9 criteria + critical safety overrides).
+- **Human quality rubric:** [`evals/HUMAN_QUALITY_RUBRIC.md`](evals/HUMAN_QUALITY_RUBRIC.md) (`NOT YET HUMAN-SCORED`—kept strictly separate from automated structural checks).
+- **Offline datasets:** **60 cases** across `evals/datasets/` (15 original + 15 generalization + 30 independent blind).
+- **Artifact policy:** See [docs/EVALUATION_ARTIFACT_POLICY.md](docs/EVALUATION_ARTIFACT_POLICY.md).
+
+---
+
+## Technology Stack
+
+| Area | Details |
+| :--- | :--- |
 | **Skill format** | Markdown (`SKILL.md`) with YAML frontmatter (`.agents/skills/`) |
-| **Validation scripts** | Node.js `>= 20` (ESM, zero external dependencies) |
-| **CI workflow** | GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) |
-| **Core schemas & interfaces** | TypeScript / JSON Schema (*planned*, `packages/core/`) |
-| **MCP server** | Official TypeScript MCP SDK over `stdio` (*planned*, `packages/mcp-server/`) |
-| **Visual assets** | Optimized PNG (`assets/creatoros-hero.png`) + SVG (`assets/creatoros-architecture.svg`) |
+| **Core engine & providers** | Zero-dependency Node.js `>= 20` ESM (`packages/core/`) |
+| **MCP server** | Official `@modelcontextprotocol/server` `2.6.0` + `zod` `4.6.7` over local `stdio` (`packages/mcp-server/`) |
+| **Test runner** | Built-in `node:test` + `node:assert/strict` (**71 passing tests**) |
+| **CI workflow** | GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml), pinned SHAs, Node 20 & 22) |
+| **Visual assets** | Original PNG (`assets/creatoros-hero.png`) + SVG (`assets/creatoros-architecture.svg`) |
 | **License** | MIT |
 
 ---
@@ -340,33 +361,33 @@ See [docs/evaluation.md](docs/evaluation.md) for the reproducibility record form
 ## Roadmap
 
 - [x] Repository scaffold, MIT license, security & contribution policies
-- [x] 5 canonical Agent Skills in `.agents/skills/`
-- [x] Frontmatter validation script (`scripts/check-skills.mjs`)
-- [x] Original README visual assets & documentation suite
-- [ ] Golden evaluation fixtures for all 5 skills
-- [ ] Recorded compatibility smoke tests for OpenAI Codex, Claude Code, and Google Antigravity
-- [ ] Safe zero-dependency Claude Code installer (`install`, `update`, `status`, `uninstall`) with tests
-- [ ] Shared JSON/TypeScript schemas & evidence ledger (`packages/core/`)
-- [ ] Read-only MCP server prototype (`packages/mcp-server/`) with provider interfaces
-- [ ] Optional documentation website generated from `docs/`
+- [x] 5 canonical Agent Skills with standardized `SKILL.md` contracts
+- [x] Zero-dependency workflow engine, Evidence Ledger & SHA-256 approval gates
+- [x] Local stdio MCP server (7 `snake_case` tools, **live verified in Google Antigravity**)
+- [x] Ollama local provider (**live verified on `qwen2.5:3b`**)
+- [x] 60 offline evaluation cases, Phase 7.1–7.5 audit logs & **71/71 passing tests**
+- [x] GitHub Actions CI workflow (prepared locally; awaiting remote run verification)
+- [ ] Live MCP verification on **OpenAI Codex** and **Claude Code**
+- [ ] Live integration tests for **Gemini**, **Tavily Search**, and **YouTube Data API v3**
+- [ ] OpenAI & Anthropic provider adapters
+- [ ] Pinned-IP egress filtering (`SEC-05`) & cryptographically signed approvals (`SEC-06`)
+- [ ] Human-scored quality benchmark using [`evals/HUMAN_QUALITY_RUBRIC.md`](evals/HUMAN_QUALITY_RUBRIC.md)
 
 ---
 
 ## Documentation
 
 | Guide | Description |
-|---|---|
-| [Getting Started](docs/getting-started.md) | 5-minute walkthrough and first prompt |
-| [Providers](docs/providers.md) | Optional Gemini & Ollama configuration (fixture mode needs no keys) |
-| [Installation](docs/installation.md) | Prerequisites, validation, OS notes, and troubleshooting |
-| [Architecture](docs/architecture.md) | Six-layer system design, evidence contracts, and boundaries |
-| [Skill Development](docs/skill-development.md) | How to author and validate a new skill |
-| [MCP Tools](docs/mcp-tools.md) | Proposed read-only MCP tool contracts and error codes |
-| [Evaluation Lab](docs/evaluation.md) | Scoring dimensions, hard failures, and smoke-test records |
-| [Security](docs/security.md) | Threat model, secret hygiene, and prompt-injection rules |
-| [Contributing](docs/contributing.md) | Contribution pathways, labels, and PR expectations |
-| [SEO Strategy](docs/seo-strategy.md) | Discoverability principles and future docs-site structure |
-| **Agent Guides** | [Codex](docs/agents/codex.md) · [Claude Code](docs/agents/claude-code.md) · [Antigravity](docs/agents/antigravity.md) |
+| :--- | :--- |
+| [Getting Started](docs/getting-started.md) · [Installation](docs/installation.md) | 5-minute walkthrough, prerequisites, OS notes, troubleshooting |
+| [Architecture](docs/architecture.md) · [Providers](docs/providers.md) | Six-layer design, Gemini/Ollama/Tavily/YouTube setup |
+| [MCP Server](docs/mcp-server.md) · [MCP Tools](docs/mcp-tools.md) | Live-verified tools & proposed future read-only contracts |
+| [Agent Compatibility](docs/agent-compatibility.md) | Compatibility matrix & verification records |
+| [Skill Development](docs/skill-development.md) · [Evaluation](docs/evaluation.md) | Authoring new skills, rubric & offline datasets |
+| [Security Audit](docs/SECURITY_AUDIT.md) · [Security](docs/security.md) | Threat model, `SEC-05`/`SEC-06`, secret hygiene & prompt injection |
+| [Release Checklist](docs/PUBLIC_RELEASE_CHECKLIST.md) · [Artifact Policy](docs/EVALUATION_ARTIFACT_POLICY.md) | `v0.1.0-beta` checklist & benchmark publishing policy |
+| [Contributing](docs/contributing.md) · [SEO Strategy](docs/seo-strategy.md) | Contribution pathways, labels, PR expectations & discoverability |
+| **Agent Guides** | [Antigravity](docs/agents/antigravity.md) · [Codex](docs/agents/codex.md) · [Claude Code](docs/agents/claude-code.md) |
 
 ---
 
@@ -376,7 +397,7 @@ Contributions are welcome from skill authors, agent integrators, MCP developers,
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 - Browse categories: `good first issue`, `skill`, `agent-integration`, `MCP`, `documentation`, `evaluation`, `security`, `bug`.
-- Keep canonical skill logic inside `.agents/skills/` and run `npm run skills:check` before opening a PR.
+- Keep canonical skill logic inside `.agents/skills/` and run `node scripts/validate-all.mjs` before opening a PR.
 
 ---
 
@@ -397,14 +418,14 @@ To report a vulnerability privately, see [SECURITY.md](SECURITY.md) and [docs/se
 <details>
 <summary><strong>Does CreatorOS require a YouTube API key or paid subscription?</strong></summary>
 
-No. The current skills-only scaffold has zero external dependencies and requires no API keys, OAuth tokens, or paid accounts. Optional live search or YouTube metadata providers will always be pluggable when implemented.
+No. Fixture mode, skill validation, all 71 automated tests, and local Ollama execution work with zero paid APIs or keys. Optional live providers (Gemini, Tavily, YouTube Data API v3) are pluggable.
 
 </details>
 
 <details>
 <summary><strong>Can CreatorOS automatically upload or schedule YouTube videos?</strong></summary>
 
-No. The MVP is strictly draft-only. Any future write action will require explicit, action-specific human confirmation after previewing the exact title, description, visibility, media asset, and destination channel.
+No. Publishing is disabled across the evaluation gates, workflow engine, and MCP server. All workflows are strictly draft-only with mandatory human review.
 
 </details>
 
@@ -412,6 +433,13 @@ No. The MVP is strictly draft-only. Any future write action will require explici
 <summary><strong>Why is there no duplicate <code>.claude/skills/</code> directory in Git?</strong></summary>
 
 Maintaining two copies of the same skill files causes drift. CreatorOS keeps one canonical source in `.agents/skills/` and documents safe symlinking into `.claude/skills/` in [docs/agents/claude-code.md](docs/agents/claude-code.md).
+
+</details>
+
+<details>
+<summary><strong>Why do MCP tool names use underscores (<code>creatoros_list_skills</code>) instead of dots?</strong></summary>
+
+Our Phase 4.2 probe proved Google Antigravity's tool-enablement layer rejects dots (`.`) in MCP tool names while accepting `snake_case` (`_`), ensuring broader cross-agent compatibility.
 
 </details>
 
@@ -425,7 +453,7 @@ No. Skills emphasize evidence-backed hypotheses, originality, and clarity—neve
 <details>
 <summary><strong>Can I add a new skill without touching other files?</strong></summary>
 
-Yes. Create `.agents/skills/<skill-name>/SKILL.md`, follow [docs/skill-development.md](docs/skill-development.md), add a fixture under `evals/cases/`, and run `npm run skills:check`.
+Yes. Create `.agents/skills/<skill-name>/SKILL.md`, follow [docs/skill-development.md](docs/skill-development.md), add a fixture under `evals/datasets/`, and run `node scripts/validate-all.mjs`.
 
 </details>
 
