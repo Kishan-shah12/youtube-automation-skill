@@ -6,8 +6,9 @@
   "author": "Kishan Sah (@Kishan-shah12)",
   "license": "MIT",
   "scripts": {
-    "test": "node --test packages/core/tests/workflow-engine.test.mjs && node scripts/check-skills.mjs",
+    "test": "node --test packages/core/tests/workflow-engine.test.mjs packages/core/tests/providers.test.mjs && node scripts/check-skills.mjs",
     "test:engine": "node --test packages/core/tests/workflow-engine.test.mjs",
+    "test:providers": "node --test packages/core/tests/providers.test.mjs",
     "skills:check": "node scripts/check-skills.mjs",
     "validate:docs": "node scripts/validate-docs.mjs",
     "validate:playbook": "node scripts/validate-playbook.mjs",

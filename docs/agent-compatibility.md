@@ -18,7 +18,7 @@
 
 | Agent Host | Official Project Config | Skill Discovery | Live MCP Host Connection | Tool Execution Inside Host | Blocker / Notes |
 |---|---|---|---|---|---|
-| **Google Antigravity** (`Antigravity 2.app` / `Antigravity IDE.app`) | `.agents/mcp_config.json` (template: [`.agents/mcp_config.example.json`](../.agents/mcp_config.example.json)) | **Observed (5/5 skills)** | **NOT TESTED** in reloaded session | **NOT TESTED** inside host tool registry | Workspace config prepared locally (gitignored). Requires reloading/trusting workspace in Antigravity to populate MCP tools in a fresh session. |
+| **Google Antigravity** (`Antigravity 2.app` / `Antigravity IDE.app`) | `.agents/mcp_config.json` (template: [`.agents/mcp_config.example.json`](../.agents/mcp_config.example.json)) | **Observed (5/5 skills)** | **LIVE VERIFIED** | **LIVE VERIFIED — 7/7 MCP tools** | All 7 `snake_case` tools (`creatoros_*`) executed live via `call_mcp_tool` on `2026-12-27`. See [`evals/runs/2026-12-27-antigravity-live-mcp.md`](../evals/runs/2026-12-27-antigravity-live-mcp.md). |
 | **OpenAI Codex** | `.codex/config.toml` (template: [`.codex/config.example.toml`](../.codex/config.example.toml); requires `trust_level = "trusted"`) | **NOT TESTED** | **NOT TESTED** | **NOT TESTED** | `codex` CLI / app is not installed on this machine. |
 | **Claude Code** | `.mcp.json` (template: [`.mcp.json.example`](../.mcp.json.example)) | **NOT TESTED** | **NOT TESTED** | **NOT TESTED** | `claude` CLI is not installed on this machine. |
 

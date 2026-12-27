@@ -13,7 +13,7 @@ CreatorOS is designed as a provider-independent, cross-agent toolkit for YouTube
 | **3. Creator Playbooks** | Chained multi-skill recipes with explicit human approval gates (e.g., Topic → Short, Evidence Video, Channel Review). | Documented as example workflows; no automated engine |
 | **4. Core Engine** | Shared JSON/TypeScript schemas, evidence ledger validation, claim tracing, and provider interfaces (`packages/core/`). | Planned |
 | **5. MCP Tools** | Narrowly scoped, read-only tools exposed via the Model Context Protocol (`packages/mcp-server/`). | Proposed contract only |
-| **6. Providers** | Pluggable backends for search, YouTube Data API, transcripts, speech, images, and rendering. | Planned |
+| **6. Providers** | Pluggable backends for AI generation (`fixture`, `gemini`, `ollama` implemented with mocked unit tests; `openai`, `anthropic` planned) and future search/YouTube/media APIs. | Partially implemented (see [providers.md](providers.md)) |
 
 A **skill is not an MCP server**. A skill teaches an agent *how* to execute a creator workflow responsibly; an MCP tool gives the agent *controlled, validated access* to external data or utilities.
 

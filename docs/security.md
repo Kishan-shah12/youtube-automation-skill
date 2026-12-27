@@ -15,6 +15,8 @@ Do **not** open public GitHub issues containing exploitable vulnerabilities, API
 ### 1. Secrets & Credentials
 - Keep all credentials in environment variables or a local secret manager.
 - Never commit `.env`, API keys, OAuth client secrets, or refresh tokens.
+- Provider adapters send API keys in HTTP headers (e.g., `x-goog-api-key`), never in URL query strings.
+- `redactSecrets()` and `containsSecretPattern()` strip/reject known API key patterns from errors, provider outputs, and persisted workflow states.
 - Log operational metadata (status, latency, error code), never secrets or private user content.
 - Provide a clean way to disconnect credentials and remove locally stored user data.
 

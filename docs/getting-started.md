@@ -63,6 +63,7 @@ in India over the last 30 days. State clearly if live search tools are unavailab
 
 ## Next Steps
 
+- Read [providers.md](providers.md) to configure optional Google Gemini or local Ollama execution (fixture mode requires no keys).
 - Read [installation.md](installation.md) for OS-specific setup notes and troubleshooting.
 - Explore [architecture.md](architecture.md) to see how skills, playbooks, core schemas, and MCP tools fit together.
 - Learn how to author your own skill in [skill-development.md](skill-development.md).

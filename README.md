@@ -356,6 +356,7 @@ See [docs/evaluation.md](docs/evaluation.md) for the reproducibility record form
 | Guide | Description |
 |---|---|
 | [Getting Started](docs/getting-started.md) | 5-minute walkthrough and first prompt |
+| [Providers](docs/providers.md) | Optional Gemini & Ollama configuration (fixture mode needs no keys) |
 | [Installation](docs/installation.md) | Prerequisites, validation, OS notes, and troubleshooting |
 | [Architecture](docs/architecture.md) | Six-layer system design, evidence contracts, and boundaries |
 | [Skill Development](docs/skill-development.md) | How to author and validate a new skill |

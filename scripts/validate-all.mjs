@@ -11,6 +11,7 @@ const checks = [
   { name: "JSON & internal Markdown links/images", script: "scripts/validate-docs.mjs" },
   { name: "Playbook prototype schema & skill refs", script: "scripts/validate-playbook.mjs" },
   { name: "Workflow engine unit tests", args: ["--test", "packages/core/tests/workflow-engine.test.mjs"] },
+  { name: "AI provider abstraction tests (mocked HTTP)", args: ["--test", "packages/core/tests/providers.test.mjs"] },
   { name: "MCP server tests (in-memory + stdio)", args: ["--test", "packages/mcp-server/tests/mcp-server.test.mjs"] },
   { name: "Concurrency & state integrity tests", args: ["--test", "packages/mcp-server/tests/concurrency-integrity.test.mjs"] },
 ];
