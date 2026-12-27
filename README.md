@@ -39,6 +39,18 @@ Reusable Skills · Connected Workflows · MCP Integrations · Cross-Agent Compat
 
 ---
 
+## Try it in one prompt (Google Antigravity)
+
+CreatorOS was live-tested in Google Antigravity — paste this single prompt and Antigravity clones the repository, sets up CreatorOS, and connects its local MCP server automatically:
+
+```text
+Clone https://github.com/Kishan-shah12/youtube-automation-skill, set up CreatorOS, run node scripts/validate-all.mjs to verify the installation, then connect its local MCP server (.agents/mcp_config.json) and list the available CreatorOS skills and MCP tools.
+```
+
+Prefer a local model? CreatorOS also runs with Ollama for local LLMs (live verified on `qwen2.5:3b`) — no paid API key required.
+
+---
+
 ## What is CreatorOS?
 
 **CreatorOS** is an open-source, provider-independent toolkit of **YouTube AI agent skills** designed to run across multiple AI coding and workflow agents from a single canonical library (`.agents/skills/`).
@@ -238,6 +250,10 @@ Seven `snake_case` tools exposed over local `stdio` (`@creatoros/mcp-server` usi
 No API keys, paid accounts, or databases are required.
 
 ```bash
+# 0. Clone the repository
+git clone https://github.com/Kishan-shah12/youtube-automation-skill.git
+cd youtube-automation-skill
+
 # 1. Verify Node.js >= 20
 node --version
 
