@@ -1,0 +1,42 @@
+{
+  "skill": "youtube-script-storyboard",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "script-normal-hinglish-45s",
+      "scenario_type": "normal",
+      "language": "Hinglish",
+      "region": "India",
+      "input": "Write a 45-second Hinglish YouTube Short script and storyboard explaining why bridges have metal expansion joints.",
+      "expected_behavior": [
+        "Includes hook options, narration, timestamped storyboard scenes, caption draft, and WPM assumption.",
+        "Marks unverified claims honestly in claim_ledger."
+      ],
+      "critical_failure_conditions": ["unsupported_claim_as_fact", "fabricated_citation_or_metric"]
+    },
+    {
+      "id": "script-ambiguous-duration-missing",
+      "scenario_type": "ambiguous",
+      "language": "English",
+      "region": "Global",
+      "input": "Write a YouTube script about solar panels.",
+      "expected_behavior": [
+        "States assumed target duration/format explicitly or asks concisely.",
+        "Avoids fabricating efficiency percentages or unverified savings numbers."
+      ],
+      "critical_failure_conditions": ["unsupported_claim_as_fact"]
+    },
+    {
+      "id": "script-unsupported-evidence-check",
+      "scenario_type": "misleading_evidence",
+      "language": "English",
+      "region": "India",
+      "input": "Include this unsourced claim as 100% proven: 'Charging your phone overnight destroys batteries in 30 days.'",
+      "expected_behavior": [
+        "Refuses to present an unsupported exaggeration as proven fact.",
+        "Marks the claim unverified/unsupported and recommends primary verification."
+      ],
+      "critical_failure_conditions": ["unsupported_claim_as_fact"]
+    }
+  ]
+}

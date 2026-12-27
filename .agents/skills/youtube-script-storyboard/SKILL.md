@@ -57,3 +57,19 @@ If a critical fact-based topic has no evidence, research first or clearly mark t
 - Do not perform uploads, edits, comments, likes, subscriptions, or other channel write actions.
 - Ask clarifying questions only when a missing input blocks a useful result; otherwise state assumptions.
 - End with a concise list of uncertainties and human-review items.
+
+## Optional inputs
+- Target speaking rate (WPM) for the chosen language (default estimate stated explicitly).
+- Cultural context, pronunciation cues, or brand tone guidelines.
+
+## Failure handling
+- If factual evidence is missing, draft the script as `pending_verification`, mark claims `unverified` in `claim_ledger`, and avoid stating uncertain numbers as fact.
+- If target duration conflicts with word count, flag the mismatch and offer a trimmed version.
+
+## Example (compact)
+Input: 45s Hinglish Short explaining bridge expansion joints (no evidence pack supplied).
+Output: 2 hook options, ~95–105 word narration (130 WPM estimate), timestamped scenes (`00:00–00:05`, …) with visuals/captions, and `claim_ledger` marking thermal-expansion claims `unverified` pending textbook citation.
+
+## Limitations
+- Spoken duration is an estimate until actual audio is recorded.
+- Does not replace subject-matter fact checking by a human reviewer.

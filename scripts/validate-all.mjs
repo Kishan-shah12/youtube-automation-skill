@@ -14,6 +14,7 @@ const checks = [
   { name: "AI provider abstraction tests (mocked HTTP)", args: ["--test", "packages/core/tests/providers.test.mjs"] },
   { name: "Research & YouTube Data API tests (mocked HTTP)", args: ["--test", "packages/core/tests/research-providers.test.mjs"] },
   { name: "Safe source fetcher SSRF tests", args: ["--test", "packages/core/tests/safe-source-fetcher.test.mjs"] },
+  { name: "Skill quality & offline eval gates", args: ["--test", "packages/core/tests/skill-evals.test.mjs"] },
   { name: "MCP server tests (in-memory + stdio)", args: ["--test", "packages/mcp-server/tests/mcp-server.test.mjs"] },
   { name: "Concurrency & state integrity tests", args: ["--test", "packages/mcp-server/tests/concurrency-integrity.test.mjs"] },
 ];

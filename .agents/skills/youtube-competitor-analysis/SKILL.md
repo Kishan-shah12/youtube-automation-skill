@@ -54,3 +54,19 @@ Understand public positioning and content patterns without copying another creat
 - Do not perform uploads, edits, comments, likes, subscriptions, or other channel write actions.
 - Ask clarifying questions only when a missing input blocks a useful result; otherwise state assumptions.
 - End with a concise list of uncertainties and human-review items.
+
+## Optional inputs
+- User-supplied CSV metadata exports or public video lists.
+- Specific differentiation goal (format, audience level, or language gap).
+
+## Failure handling
+- If no real channel/video references or exports are supplied, stop before inventing examples and request user-supplied references.
+- If sample size is small, add an explicit `comparability_warnings` entry.
+
+## Example (offline-safe)
+Input: Two user-supplied public video lists covering English science explainers (no private analytics).
+Output: Topic cluster comparison, `do_not_copy` list of distinctive phrasing/thumbnails, and 2 differentiated Hinglish explainer angles—zero invented CTR, retention, or revenue figures.
+
+## Limitations
+- Public metadata cannot reveal retention, CTR, watch time, demographics, or revenue.
+- Observations describe correlation in the supplied sample, not causal growth guarantees.

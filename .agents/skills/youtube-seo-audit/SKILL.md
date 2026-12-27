@@ -52,3 +52,19 @@ Improve clarity and audience-topic alignment without deceptive metadata or ranki
 - Do not perform uploads, edits, comments, likes, subscriptions, or other channel write actions.
 - Ask clarifying questions only when a missing input blocks a useful result; otherwise state assumptions.
 - End with a concise list of uncertainties and human-review items.
+
+## Optional inputs
+- Supplied keyword research notes (from a permitted provider or user export).
+- Draft thumbnail image description or comparison options.
+
+## Failure handling
+- If title/description is missing, ask for the draft metadata rather than inventing the creator's video promise.
+- Clearly distinguish **editorial clarity recommendations** from **measurable ranking factors** (never imply a suggestion is a guaranteed algorithm boost).
+
+## Example (compact)
+Input: Draft Short title `"SECRET Bridge Gap Shocking Truth!! #viral"` and repetitive description.
+Output: Flags exaggerated/clickbait phrasing and keyword stuffing, proposes 3 accurate alternative titles with rationales, rewrites a concise description, and lists `limitations` (no search-volume or ranking guarantee).
+
+## Limitations
+- Does not have access to live search-volume or private YouTube Studio CTR/impression data unless supplied.
+- Cannot guarantee rankings, reach, impressions, or virality.

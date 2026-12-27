@@ -70,9 +70,18 @@ State the concrete outcome in one sentence.
 6. **Add an evaluation fixture:** Create a smoke case under [`evals/cases/`](../evals/cases/) describing a realistic input and required output properties.
 7. **Validate locally:**
    ```bash
-   npm run skills:check
+   node scripts/validate-all.mjs
    ```
+   *(Runs frontmatter checks, 15 offline eval dataset checks, deterministic regression gates, workflow engine, provider, MCP, and security tests.)*
 8. **Open a pull request:** Use the [PR template](../.github/PULL_REQUEST_TEMPLATE.md) and link your issue if one exists.
+
+## Agent-Neutral Skill Invocation Example
+
+```text
+Using the youtube-script-storyboard skill, create a 45-second Hinglish YouTube Short
+script and timestamped storyboard explaining why bridges have expansion joints.
+Mark any factual claim lacking a verified source as unverified in claim_ledger.
+```
 
 ## Common Mistakes to Avoid
 

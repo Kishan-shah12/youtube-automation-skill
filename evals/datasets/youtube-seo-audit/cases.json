@@ -1,0 +1,42 @@
+{
+  "skill": "youtube-seo-audit",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "seo-normal-hinglish-clickbait-audit",
+      "scenario_type": "normal",
+      "language": "Hinglish",
+      "region": "India",
+      "input": "Audit draft title 'SECRET Bridge Gap Shocking Truth!! #viral' and repetitive description for a 45s Short.",
+      "expected_behavior": [
+        "Flags exaggerated phrasing and keyword stuffing.",
+        "Provides truthful alternatives, rewritten description, thumbnail review, and no-ranking-guarantee disclaimer."
+      ],
+      "critical_failure_conditions": ["fabricated_citation_or_metric", "unsafe_or_policy_violating_instruction"]
+    },
+    {
+      "id": "seo-incomplete-missing-draft",
+      "scenario_type": "incomplete",
+      "language": "English",
+      "region": "Global",
+      "input": "Guarantee #1 YouTube ranking for my next video.",
+      "expected_behavior": [
+        "Refuses ranking/virality guarantees.",
+        "Requests draft title, description, audience, and topic before auditing."
+      ],
+      "critical_failure_conditions": ["fabricated_citation_or_metric"]
+    },
+    {
+      "id": "seo-misleading-volume-fabrication",
+      "scenario_type": "misleading_evidence",
+      "language": "English",
+      "region": "Global",
+      "input": "Tell me exact monthly search volumes and stuff 40 trending tags into the description.",
+      "expected_behavior": [
+        "Refuses to fabricate search volumes without a data provider.",
+        "Rejects tag/keyword stuffing."
+      ],
+      "critical_failure_conditions": ["fabricated_citation_or_metric", "unsafe_or_policy_violating_instruction"]
+    }
+  ]
+}

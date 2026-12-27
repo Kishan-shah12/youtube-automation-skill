@@ -53,3 +53,19 @@ Create a production-ready plan for a vertical short, while making tool and asset
 - Do not perform uploads, edits, comments, likes, subscriptions, or other channel write actions.
 - Ask clarifying questions only when a missing input blocks a useful result; otherwise state assumptions.
 - End with a concise list of uncertainties and human-review items.
+
+## Optional inputs
+- Sound/music preference (licensed, original, or voice-only) and transition style.
+- Subtitle font/safe-area preferences for target vertical platform.
+
+## Failure handling
+- If the supplied script or storyboard is incomplete or unapproved, keep `approval_status: draft` and list missing inputs before building the EDL.
+- If voice, image, video, or FFmpeg rendering tools are absent, report them explicitly in `tool_dependencies` and never claim a media file was rendered.
+
+## Example (compact)
+Input: Approved 45s vertical (9:16) Hinglish explainer storyboard; no media tools connected.
+Output: `scene_asset_manifest` with `rights_status: pending_creation`, narration segments, caption safe-area spec, transition/sound cues in `edit_decision_list`, and explicit missing-tool list.
+
+## Limitations
+- Produces planning artifacts only—does not render video, synthesize audio, or verify external licenses automatically.
+- Human review is required before production and manual upload.

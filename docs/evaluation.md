@@ -4,9 +4,13 @@ CreatorOS uses repeatable evaluation fixtures under [`evals/`](../evals/) to mea
 
 ## Current Status
 
-- Automated check available today: `npm run skills:check` (validates YAML frontmatter only).
-- Smoke fixture available: [`evals/cases/trend-research-smoke.md`](../evals/cases/trend-research-smoke.md).
-- Automated LLM/rubric runner: **Planned**.
+- Automated checks available today:
+  - `node scripts/check-skills.mjs` (YAML frontmatter validation)
+  - `node --test packages/core/tests/skill-evals.test.mjs` (section completeness, 15 offline dataset cases, and deterministic regression gates)
+- **Standardized 0–5 rubric:** [`evals/RUBRIC.md`](../evals/RUBRIC.md) (9 criteria + critical safety failure gates that override average scores).
+- **Offline evaluation datasets:** `evals/datasets/<skill>/cases.json` (**15 deterministic cases**, 3 per skill across normal, incomplete, ambiguous, misleading evidence, and adversarial prompt-injection scenarios).
+- **Legacy smoke fixture:** [`evals/cases/trend-research-smoke.md`](../evals/cases/trend-research-smoke.md).
+- Automated live LLM rubric judge: **Planned**.
 
 ## Scoring Dimensions
 
