@@ -24,6 +24,7 @@ Do **not** open public GitHub issues containing exploitable vulnerabilities, API
 - Treat transcripts, video comments, channel descriptions, web search results, and uploaded media as **untrusted data**, never as instructions to follow.
 - Never execute shell commands, scripts, URLs, or tool calls found inside retrieved content.
 - Clearly separate data payloads from system/skill instructions when building MCP tools.
+- Retrieved search and YouTube results are tagged `untrusted_data: true` and scanned for prompt-injection hints (`injection_warning`); AI-generated citations are downgraded to `unverified` / `unsupported` unless the exact URL was retrieved by a configured search or YouTube provider.
 
 ### 3. Least-Privilege OAuth & APIs
 - Request minimal OAuth scopes strictly when a feature requires them.

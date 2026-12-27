@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { validateEvidenceEntry } from "../evidence.mjs";
+import { validateEvidenceEntry, verifyEvidenceAgainstRetrievedSources } from "../evidence.mjs";
 import {
   PROVIDER_ERRORS,
   createProviderError,
@@ -39,6 +39,7 @@ export function createAiProviderAdapter({
   provider,
   skillsRoot = ".agents/skills",
   searchProvider = null,
+  youtubeProvider = null,
 }) {
   validateProviderContract(provider);
 
@@ -62,14 +63,19 @@ export function createAiProviderAdapter({
 
       // Separate search/research from LLM generation
       let searchResults = null;
+      let youtubeResults = null;
+      const retrievedSources = [];
       const isResearchStep = RESEARCH_SKILLS.has(step.skill);
       if (isResearchStep) {
+        const query = `${user_input?.niche ?? ""} ${user_input?.target_audience ?? ""}`.trim();
         if (searchProvider && typeof searchProvider.search === "function") {
           searchResults = await searchProvider.search({
-            query: `${user_input?.niche ?? ""} ${user_input?.target_audience ?? ""}`.trim(),
+            query,
             region: user_input?.region,
             timeframe: user_input?.timeframe,
           });
+          warnings.push(...(searchResults.warnings ?? []));
+          retrievedSources.push(...(searchResults.sources ?? []));
         } else {
           if (!missingDependencies.includes("search_provider")) {
             missingDependencies.push("search_provider");
@@ -77,6 +83,16 @@ export function createAiProviderAdapter({
           warnings.push(
             "No search provider connected: LLM output cannot be treated as live real-time trend research or independently verified evidence."
           );
+        }
+
+        if (youtubeProvider && typeof youtubeProvider.searchVideos === "function") {
+          youtubeResults = await youtubeProvider.searchVideos({
+            query,
+            regionCode: user_input?.region === "India" ? "IN" : null,
+          });
+          for (const v of youtubeResults.videos ?? []) {
+            retrievedSources.push({ url: v.url, title: v.title, published_at: v.published_at });
+          }
         }
       }
 
@@ -98,7 +114,8 @@ export function createAiProviderAdapter({
           user_input,
           previous_artifacts,
           existing_evidence_ledger: evidence_ledger,
-          search_results: searchResults,
+          untrusted_retrieved_search_results: searchResults,
+          untrusted_retrieved_youtube_metadata: youtubeResults,
           creator_profile,
         },
         null,
@@ -115,18 +132,13 @@ export function createAiProviderAdapter({
         );
       }
 
-      // Enforce honesty rule: without searchResults, downgrade any LLM-claimed "verified" entries to "unverified"
-      const incomingEvidence = (data.evidence_entries ?? []).map((entry) => {
-        const sanitized = { ...entry };
-        if (isResearchStep && !searchResults && sanitized.verification_status === "verified") {
-          warnings.push(
-            `Claim '${sanitized.claim_id ?? "unknown"}' downgraded to 'unverified' because no search provider supplied independent evidence.`
-          );
-          sanitized.verification_status = "unverified";
-          sanitized.source_url = null;
-        }
-        return sanitized;
-      });
+      // Enforce honesty rule: AI citations ONLY count as verified/supported if the URL was actually retrieved
+      let incomingEvidence = (data.evidence_entries ?? []).map((e) => ({ ...e }));
+      if (isResearchStep) {
+        const checked = verifyEvidenceAgainstRetrievedSources(incomingEvidence, retrievedSources);
+        incomingEvidence = checked.entries;
+        warnings.push(...checked.warnings);
+      }
 
       // Validate each evidence entry deterministically before accepting
       for (const entry of incomingEvidence) {
@@ -150,6 +162,8 @@ export function createAiProviderAdapter({
             provider_mode: response.provider_mode,
             executed_at: response.executed_at,
             live_search_used: Boolean(searchResults),
+            live_youtube_api_used: Boolean(youtubeResults),
+            retrieved_source_count: retrievedSources.length,
           },
         },
         evidence_entries: incomingEvidence,

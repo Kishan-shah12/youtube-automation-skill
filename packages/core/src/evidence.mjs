@@ -1,4 +1,5 @@
 const VALID_STATUSES = new Set(["verified", "unverified", "pending", "rejected"]);
+const VALID_SUPPORT_LEVELS = new Set(["supported", "partially_supported", "unsupported", "unverified"]);
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2}))?$/;
 
@@ -47,6 +48,10 @@ export function validateEvidenceEntry(entry) {
     errors.push(`Invalid verification_status '${entry.verification_status}'.`);
   }
 
+  if (entry.support_level !== undefined && entry.support_level !== null && !VALID_SUPPORT_LEVELS.has(entry.support_level)) {
+    errors.push(`Invalid support_level '${entry.support_level}'.`);
+  }
+
   if (entry.retrieval_date && !ISO_DATE_RE.test(entry.retrieval_date)) {
     errors.push(`Invalid retrieval_date '${entry.retrieval_date}' (expected ISO-8601).`);
   }
@@ -90,6 +95,7 @@ export function normalizeEvidenceEntry(entry) {
     publication_date: entry.publication_date ?? null,
     retrieval_date: entry.retrieval_date ?? null,
     verification_status: entry.verification_status,
+    support_level: entry.support_level ?? (entry.verification_status === "verified" ? "supported" : "unverified"),
     script_segment: entry.script_segment ?? null,
     storyboard_scene: entry.storyboard_scene ?? null,
   };
@@ -143,4 +149,46 @@ export function validateEvidenceReferences(ledger, refs = [], { requireAtLeastOn
   }
 
   return true;
+}
+
+/**
+ * Enforce that AI-generated citations ONLY count as supported/verified evidence
+ * when their source_url matches a URL actually retrieved from a search or YouTube provider.
+ */
+export function verifyEvidenceAgainstRetrievedSources(entries = [], retrievedSources = []) {
+  const retrievedUrls = new Set(
+    (retrievedSources ?? [])
+      .map((s) => (typeof s?.url === "string" ? s.url.trim().replace(/\/$/, "") : ""))
+      .filter(Boolean)
+  );
+  const warnings = [];
+  const seenClaimUrls = new Set();
+
+  const verifiedEntries = entries.map((raw) => {
+    const entry = { ...raw };
+    const normalizedUrl = typeof entry.source_url === "string" ? entry.source_url.trim().replace(/\/$/, "") : "";
+
+    if (normalizedUrl && seenClaimUrls.has(`${entry.claim_id}:${normalizedUrl}`)) {
+      warnings.push(`Duplicate source reference '${normalizedUrl}' detected for claim '${entry.claim_id}'.`);
+    } else if (normalizedUrl) {
+      seenClaimUrls.add(`${entry.claim_id}:${normalizedUrl}`);
+    }
+
+    if (entry.verification_status === "verified" || entry.support_level === "supported" || entry.support_level === "partially_supported") {
+      if (!normalizedUrl || !retrievedUrls.has(normalizedUrl)) {
+        warnings.push(
+          `Claim '${entry.claim_id ?? "unknown"}' cited unretrieved or missing source URL; downgraded to 'unverified' / 'unsupported'.`
+        );
+        entry.verification_status = "unverified";
+        entry.support_level = "unsupported";
+        entry.source_url = null;
+      }
+    } else if (!entry.support_level) {
+      entry.support_level = "unverified";
+    }
+
+    return entry;
+  });
+
+  return { entries: verifiedEntries, warnings };
 }

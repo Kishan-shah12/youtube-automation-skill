@@ -8,9 +8,11 @@ CreatorOS uses a zero-dependency, provider-independent execution layer in [`pack
 |---|---|---|
 | **Offline Fixture (`fixture`)** | **Implemented & Tested** | None required (default) |
 | **Google Gemini (`gemini`)** | **Implemented & unit-tested (mocked HTTP)** — *not live integration-tested* | `GEMINI_API_KEY`, optional `GEMINI_MODEL` |
-| **Ollama local (`ollama`)** | **Implemented & unit-tested (mocked HTTP)** — *not live integration-tested* | Local Ollama daemon, `OLLAMA_BASE_URL`, optional `OLLAMA_MODEL` |
+| **Ollama local (`ollama`)** | **LIVE VERIFIED (local `qwen2.5:3b`)** — see [`evals/runs/2026-12-27-ollama-live-integration.md`](../evals/runs/2026-12-27-ollama-live-integration.md) | Local Ollama daemon, `OLLAMA_BASE_URL`, optional `OLLAMA_MODEL` |
 | **OpenAI (`openai`)** | **Planned** | Throws `UNSUPPORTED_PROVIDER` (no silent fallback) |
 | **Anthropic (`anthropic`)** | **Planned** | Throws `UNSUPPORTED_PROVIDER` (no silent fallback) |
+| **Tavily Search (`tavily`)** | **Mock-tested only** (*not live integration-tested*) | `TAVILY_API_KEY` (free developer tier) |
+| **YouTube Data API v3 (`youtube-data-api-v3`)** | **Mock-tested only** (*not live integration-tested*) | `YOUTUBE_API_KEY` (public metadata only; `quota_units_estimated`: `100` search / `1` videos) |
 
 > **Important:** Automated tests use mocked HTTP responses with zero paid API calls. Mocked unit tests are **not** live provider integration tests.
 
